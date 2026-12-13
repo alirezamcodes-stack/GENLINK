@@ -1,5 +1,11 @@
 # GENLINK — Patch Notes (یادداشت تغییرات)
 
+## Version 0.9.1 (2026-12-13)
+
+- **بازطراحی کاملاً مینیمال پنجره‌ی «درباره (About)» (`desktop/MainWindow.xaml`, `desktop/App.xaml`):** حذف تمام کادرهای تودرتو و دکمه‌های اضافه؛ نمایش متمرکز لوگو، خط زنده‌ی اطلاعات GitHub (`نسخه · MIT License · تاریخ/ستاره`)، دو دکمه‌ی اصلی (`بررسی آپدیت` و `گیت‌هاب`) و لینک‌های متنی آرام و بدون کادر.
+
+---
+
 ## Version 0.9.0 — Pre-1.0 Field-Test Candidate (2026-12-13)
 
 Repository: `https://github.com/alirezamcodes-stack/GENLINK` · License: **MIT**

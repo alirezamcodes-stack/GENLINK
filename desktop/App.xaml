@@ -262,6 +262,35 @@
    <Setter Property="Foreground" Value="#D6DFEE"/>
   </Style>
 
+  <Style x:Key="LinkBtn" TargetType="Button">
+   <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="6,4"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Bg" CornerRadius="6" Padding="{TemplateBinding Padding}" Background="Transparent">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+        <Setter TargetName="Bg" Property="Background" Value="#14FFFFFF"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="Bg" Property="Opacity" Value="0.72"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
   <Style x:Key="TitleBtn" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
    <Setter Property="Background" Value="Transparent"/>
    <Setter Property="BorderBrush" Value="Transparent"/>

@@ -133,8 +133,7 @@ public partial class MainWindow : Window
         Exe.Text = p?.Game ?? "";
         Ini.Text = p?.Ini ?? "";
         HeaderVerText.Text = Updater.CurrentVersionText;
-        AboutVerText.Text = Updater.CurrentVersionText;
-        AboutStatLatest.Text = Updater.CurrentVersionText;
+        AboutMetaLine.Text = $"{Updater.CurrentVersionText}  ·  MIT License";
 
         ApplyTheme(themeId, save: false);
         SelectSettingsTabIndex(0, animate: false);
@@ -1430,12 +1429,9 @@ public partial class MainWindow : Window
 
     void RenderRepoInfo(RepoInfo info)
     {
-        AboutRepoName.Text = info.FullName;
-        AboutLicensePill.Text = info.LicenseSpdx;
-        AboutStatLicense.Text = info.LicenseName;
-        AboutStatLatest.Text = pendingUpdate?.Tag ?? Updater.CurrentVersionText;
-        var updated = info.UpdatedAt.HasValue ? info.UpdatedAt.Value.LocalDateTime.ToString("yyyy-MM-dd") : "Live";
-        AboutStatUpdated.Text = info.Stars > 0 ? $"★ {info.Stars} · {updated}" : updated;
+        var stars = info.Stars > 0 ? $"  ·  ★ {info.Stars}" : "";
+        var updated = info.UpdatedAt.HasValue ? $"  ·  {info.UpdatedAt.Value.LocalDateTime:yyyy-MM-dd}" : "";
+        AboutMetaLine.Text = $"{Updater.CurrentVersionText}  ·  {info.LicenseName}{stars}{updated}";
     }
 
     // 2-Step First-Run Setup Wizard
@@ -1525,10 +1521,8 @@ public partial class MainWindow : Window
         if (pendingUpdate == null)
         {
             UpdatePillBtn.Visibility = Visibility.Collapsed;
-            AboutStatLatest.Text = Updater.CurrentVersionText;
             return;
         }
-        AboutStatLatest.Text = pendingUpdate.Tag;
         UpdatePillBtn.Visibility = Visibility.Visible;
         UpdatePillText.Text = L($"Update {pendingUpdate.Tag}", $"آپدیت {pendingUpdate.Tag}");
         UpdateVersionLine.Text = $"{Updater.CurrentVersionText}  →  {pendingUpdate.Tag}";
