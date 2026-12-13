@@ -7,11 +7,12 @@
 **Private Virtual LAN for *Command & Conquer: Generals – Zero Hour 1.04***  
 *Engineered for high-latency & unstable networks · Zero port forwarding · Auto-updating*
 
-[![Latest Release](https://img.shields.io/github/v/release/alirezamcodes-stack/GENLINK?color=FF8A3D&label=Download&style=for-the-badge)](https://github.com/alirezamcodes-stack/GENLINK/releases/latest)
-[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-1D273B?style=for-the-badge&logo=windows)](https://github.com/alirezamcodes-stack/GENLINK/releases/latest)
+[![Website](https://img.shields.io/badge/Download%20Page-Live-FF8A3D?style=for-the-badge)](https://alirezamcodes-stack.github.io/GENLINK/)
+[![Latest Release](https://img.shields.io/github/v/release/alirezamcodes-stack/GENLINK?color=1D273B&label=Release&style=for-the-badge)](https://github.com/alirezamcodes-stack/GENLINK/releases/latest)
+[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-1D273B?style=for-the-badge&logo=windows)](https://alirezamcodes-stack.github.io/GENLINK/)
 [![License](https://img.shields.io/badge/Copyright-Alireza%20(2026)-102A24?style=for-the-badge)](LICENSE)
 
-[Download Latest Installer](https://github.com/alirezamcodes-stack/GENLINK/releases/latest) · [راهنمای کامل فارسی (Persian Guide)](docs/INSTALL-FA.md) · [Patch Notes](docs/PATCHNOTES.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+[Download Website](https://alirezamcodes-stack.github.io/GENLINK/) · [Latest Release](https://github.com/alirezamcodes-stack/GENLINK/releases/latest) · [راهنمای کامل فارسی (Persian Guide)](docs/INSTALL-FA.md) · [Patch Notes](docs/PATCHNOTES.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
 </div>
 
