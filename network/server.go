@@ -56,12 +56,19 @@ func (s *socket) push(m Signal) {
 var tokenRE = regexp.MustCompile("^[A-Z2-7]{26}$")
 var digestRE = regexp.MustCompile("^[0-9a-f]{64}$")
 
+func validFaction(f string) bool {
+	switch f {
+	case "", "ember", "usa", "china", "gla":
+		return true
+	}
+	return false
+}
 func valid(m Signal) bool {
 	hw, err := net.ParseMAC(m.User.MAC)
 	return err == nil && len(hw) == 6 && hw[0]&1 == 0 && tokenRE.MatchString(m.Token) &&
 		tokenRE.MatchString(m.User.Session) && (m.User.Instance == "" || tokenRE.MatchString(m.User.Instance)) &&
 		digestRE.MatchString(m.Room) && digestRE.MatchString(m.Proof) &&
-		len(m.User.Build) <= 64 && len(m.User.Faction) <= 16 && strings.IndexFunc(m.User.Faction, unicode.IsControl) < 0 &&
+		len(m.User.Build) <= 64 && validFaction(m.User.Faction) &&
 		len(m.User.Name) <= 64 && strings.TrimSpace(m.User.Name) != "" && strings.IndexFunc(m.User.Name, unicode.IsControl) < 0
 }
 func (r *room) update() {

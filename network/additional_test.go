@@ -338,3 +338,46 @@ func TestTunnelCloseKeepsDirectAlive(t *testing.T) {
 	guest.w.out <- f2
 	receive(t, host, f2)
 }
+
+func TestFactionValidationAndPropagation(t *testing.T) {
+	if !validFaction("") || !validFaction("ember") || !validFaction("usa") || !validFaction("china") || !validFaction("gla") {
+		t.Fatal("valid factions rejected")
+	}
+	for _, bad := range []string{"admin", "USA", "gla;rm", "x", "aaaaaaaaaaaaaaaaaa"} {
+		if validFaction(bad) {
+			t.Fatalf("invalid faction %q accepted", bad)
+		}
+	}
+	ts := httptest.NewServer(&Hub{HostKey: "secret"})
+	defer ts.Close()
+	url := "ws" + strings.TrimPrefix(ts.URL, "http") + "/v1"
+
+	launch := func(id int, create bool, invite, faction string) *station {
+		ctx, cancel := context.WithCancel(context.Background())
+		t.Cleanup(cancel)
+		p := &station{w: &wire{make(chan []byte, 32), make(chan []byte, 32), make(chan struct{}), byte(id)}, stop: cancel, kick: make(chan int, 4)}
+		c := Client{
+			Settings: Settings{Server: url, Name: "P" + string(rune('0'+id)), Create: create, Invite: invite, HostKey: "secret", Faction: faction},
+			Adapter:  p.w,
+			loopback: true,
+			Report:   func(s Status) { p.Lock(); p.s = s; p.Unlock() },
+		}
+		go func() {
+			err := c.Run(ctx)
+			if ctx.Err() == nil {
+				c.Report(Status{State: "Error", Detail: err.Error()})
+			}
+		}()
+		return p
+	}
+
+	host := launch(1, true, "", "usa")
+	wait(t, host, online)
+	guest := launch(2, false, host.view().Invite, "gla")
+	wait(t, guest, func(s Status) bool { return len(s.Players) == 2 && s.Players[0].Faction == "usa" && s.Players[1].Faction == "gla" })
+	wait(t, host, func(s Status) bool { return len(s.Players) == 2 && s.Players[0].Faction == "usa" && s.Players[1].Faction == "gla" })
+
+	// Invalid faction string must be rejected by Hub
+	bad := launch(3, false, host.view().Invite, "evil<script>")
+	wait(t, bad, func(s Status) bool { return s.State == "Error" })
+}

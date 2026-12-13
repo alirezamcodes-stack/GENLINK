@@ -67,8 +67,12 @@ static class Game
     public static string EnsureOptions(string path, string ip = "0.0.0.0", int width = 1920, int height = 1080)
     {
         var target = string.IsNullOrWhiteSpace(path) ? DefaultOptionsPath() : path;
+        if (!Path.GetFileName(target).Equals("Options.ini", StringComparison.OrdinalIgnoreCase))
+            throw new IOException("Target file must be named Options.ini.");
         if (File.Exists(target))
         {
+            if (File.GetAttributes(target).HasFlag(FileAttributes.ReparsePoint))
+                throw new IOException("Refusing to modify a symlinked Options.ini.");
             try
             {
                 var raw = File.ReadAllBytes(target);
@@ -127,6 +131,8 @@ static class Game
             : Path.GetDirectoryName(optionsPath)!;
         var netIni = Path.Combine(dir, "Network.ini");
         if (!File.Exists(netIni)) return false;
+        if (File.GetAttributes(netIni).HasFlag(FileAttributes.ReparsePoint))
+            throw new IOException("Refusing to remove a symlinked Network.ini.");
         try { File.Copy(netIni, netIni + ".genlink.bak", true); } catch { }
         File.Delete(netIni);
         return true;

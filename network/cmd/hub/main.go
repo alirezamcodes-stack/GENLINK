@@ -18,7 +18,7 @@ func main() {
 	if addr == "" {
 		addr = "127.0.0.1:8093"
 	}
-	log.Print("WARFYNX signaling on ", addr)
+	log.Print("GENLINK signaling on ", addr)
 	srv := &http.Server{Addr: addr, Handler: h, ReadHeaderTimeout: 5 * time.Second, MaxHeaderBytes: 16384}
 	log.Fatal(srv.ListenAndServe())
 }

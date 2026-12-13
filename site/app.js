@@ -102,8 +102,8 @@
 
   let lang = localStorage.getItem("genlink_lang") === "en" ? "en" : "fa";
   let releaseData = {
-    tag: "v0.6.1",
-    name: "GENLINK v0.6.1",
+    tag: "v0.9.0",
+    name: "GENLINK v0.9.0",
     body: "",
     date: "",
     pageUrl: `https://github.com/${OWNER}/${REPO}/releases/latest`,
@@ -186,6 +186,21 @@
     renderRelease();
   }
 
+  const SAFE_HOSTS = new Set([
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com",
+    "github-releases.githubusercontent.com"
+  ]);
+
+  function safeUrl(raw, fallback) {
+    try {
+      const u = new URL(raw);
+      if (u.protocol === "https:" && SAFE_HOSTS.has(u.hostname.toLowerCase())) return u.href;
+    } catch {}
+    return fallback;
+  }
+
   function parseApiRelease(json) {
     if (!json || !json.tag_name) return null;
     const assets = Array.isArray(json.assets) ? json.assets : [];
@@ -204,10 +219,10 @@
       name: json.name || `GENLINK ${json.tag_name}`,
       body: json.body || "",
       date: json.published_at ? String(json.published_at).slice(0, 10) : "",
-      pageUrl: json.html_url || `https://github.com/${OWNER}/${REPO}/releases/latest`,
-      installerUrl: installer?.browser_download_url || FALLBACK_DL,
+      pageUrl: safeUrl(json.html_url, `https://github.com/${OWNER}/${REPO}/releases/latest`),
+      installerUrl: safeUrl(installer?.browser_download_url, FALLBACK_DL),
       installerSize: installer?.size || 0,
-      shaUrl: shaAsset?.browser_download_url || FALLBACK_SHA,
+      shaUrl: safeUrl(shaAsset?.browser_download_url, FALLBACK_SHA),
       sha256
     };
   }

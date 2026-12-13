@@ -72,6 +72,21 @@ static class Updater
 
     public static bool IsNewer(Version candidate, Version current) => candidate > current;
 
+    static readonly string[] TrustedWebHosts = [
+        "github.com",
+        $"{RepoOwner}.github.io"
+    ];
+
+    public static bool IsTrustedWebUrl(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return false;
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
+        if (!string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) return false;
+        foreach (var h in TrustedWebHosts)
+            if (string.Equals(uri.Host, h, StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
+    }
+
     public static bool IsTrustedDownloadUrl(string? url)
     {
         if (string.IsNullOrWhiteSpace(url)) return false;
@@ -171,8 +186,11 @@ static class Updater
 
             if (installerUrl == "")
                 return new UpdateCheckResult(false, null, "Release has no Windows installer asset");
+            if (shaUrl == "")
+                return new UpdateCheckResult(false, null, "Release is missing required SHA256SUMS.txt");
 
-            var info = new ReleaseInfo(tag, ver, name, notes, pageUrl, installerUrl, installerSize, shaUrl, published);
+            var safePage = IsTrustedWebUrl(pageUrl) ? pageUrl : RepoUrl;
+            var info = new ReleaseInfo(tag, ver, name, notes, safePage, installerUrl, installerSize, shaUrl, published);
             return new UpdateCheckResult(IsNewer(ver, CurrentVersion), info);
         }
         catch (OperationCanceledException) { throw; }
@@ -195,7 +213,7 @@ static class Updater
             var full = r.TryGetProperty("full_name", out var fn) ? fn.GetString() ?? $"{RepoOwner}/{RepoName}" : $"{RepoOwner}/{RepoName}";
             var desc = r.TryGetProperty("description", out var ds) ? ds.GetString() ?? "" : "";
             var stars = r.TryGetProperty("stargazers_count", out var st) ? st.GetInt32() : 0;
-            var home = r.TryGetProperty("homepage", out var hp) && !string.IsNullOrWhiteSpace(hp.GetString()) ? hp.GetString()! : WebsiteUrl;
+            var home = r.TryGetProperty("homepage", out var hp) && IsTrustedWebUrl(hp.GetString()) ? hp.GetString()! : WebsiteUrl;
             string spdx = "MIT", licName = "MIT License";
             if (r.TryGetProperty("license", out var lic) && lic.ValueKind == JsonValueKind.Object)
             {
@@ -230,12 +248,12 @@ static class Updater
         string? expectedHash = null;
         using var http = CreateHttp(TimeSpan.FromMinutes(10));
 
-        if (!string.IsNullOrEmpty(release.Sha256Url))
+        if (string.IsNullOrEmpty(release.Sha256Url) || !IsTrustedDownloadUrl(release.Sha256Url))
+            throw new InvalidOperationException("Release is missing a trusted SHA256SUMS.txt checksum.");
+
+        progress?.Report(new DownloadProgress(0, release.InstallerSize, 2, "Fetching SHA-256 checksum…", "دریافت امضای SHA-256 فایل…"));
+        using (var shaResp = await http.GetAsync(release.Sha256Url, ct))
         {
-            if (!IsTrustedDownloadUrl(release.Sha256Url))
-                throw new InvalidOperationException("Untrusted SHA-256 checksum URL.");
-            progress?.Report(new DownloadProgress(0, release.InstallerSize, 2, "Fetching SHA-256 checksum…", "دریافت امضای SHA-256 فایل…"));
-            using var shaResp = await http.GetAsync(release.Sha256Url, ct);
             shaResp.EnsureSuccessStatusCode();
             if (shaResp.RequestMessage?.RequestUri != null && !IsTrustedDownloadUrl(shaResp.RequestMessage.RequestUri.ToString()))
                 throw new InvalidOperationException("Checksum redirected to untrusted host.");

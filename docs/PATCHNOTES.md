@@ -1,5 +1,25 @@
 # GENLINK — Patch Notes (یادداشت تغییرات)
 
+## Version 0.9.0 — Pre-1.0 Field-Test Candidate (2026-12-13)
+
+Repository: `https://github.com/alirezamcodes-stack/GENLINK` · License: **MIT**
+
+### بازبینی کامل امنیتی، پاکسازی پروژه، رفع باگ‌های نهایی و آماده‌سازی برای تست واقعی
+
+- **سخت‌سازی امنیتی (Security Hardening):**
+  - **الزامی شدن تأیید `SHA256SUMS.txt` در Auto-Updater (`desktop/Updater.cs`):** از این پس هر نسخه بدون فایل رسمی `SHA256SUMS.txt` رد می‌شود (بستن امکان Downgrade بدون هش).
+  - **اعتبارسنجی سخت‌گیرانه‌ی لینک‌های بیرونی (`Updater.IsTrustedWebUrl` و `site/app.js`):** تمامی URLهای دریافتی از GitHub API پیش از باز شدن در مرورگر یا قرار گرفتن در دکمه‌های سایت روی دامنه‌های مجاز HTTPS بررسی می‌شوند.
+  - **محافظت در برابر Symlink / مسیر نامعتبر (`desktop/Game.cs`):** بررسی `ReparsePoint` و نام دقیق `Options.ini` در `EnsureOptions` و `ClearNetworkCache` + بررسی فرمت کلید `ergc` پیش از ثبت در رجیستری.
+  - **لیست سفید دقیق `Faction` در سرور سیگنالینگ (`network/server.go`):** پذیرش انحصاری مقادیر معتبر (`ember`، `usa`، `china`، `gla`) و رد هر ورودی غیرمجاز همراه با تست یکپارچه‌ی `TestFactionValidationAndPropagation`.
+- **رفع باگ‌های واقعی و پولیش UX (`desktop/MainWindow.xaml.cs`):**
+  - به‌روزرسانی آنی نشان جناح بازیکن محلی در لیست اتاق به محض تغییر تم هنگام اتصال فعال.
+  - حفظ بسته‌ماندن بنر هشدار VPN پس از کلیک روی `✕` تا اتصال بعدی (جلوگیری از بازگشت مجدد در رندر بعدی).
+  - پشتیبانی از کلید `Enter` در فرم ساخت/ورود اتاق برای شروع سریع‌تر.
+- **پاکسازی فایل‌های اضافه و یکدست‌سازی مخزن:**
+  - حذف اسکریپت قدیمی و منسوخ `packaging/Icon.ps1` و فایل‌های موقت روت + اصلاح لاگ سرور `genlink-hub`.
+
+---
+
 ## Version 0.6.2 (2026-12-13)
 
 Repository: `https://github.com/alirezamcodes-stack/GENLINK` · License: **MIT**

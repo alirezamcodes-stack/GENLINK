@@ -76,7 +76,7 @@ public partial class MainWindow : Window
     }
 
     bool fa, creating = true, stopping, lastHome, scanned, preflightBusy, connectFailed, wizardDone;
-    bool wasActive, wasOnline, pulseActive;
+    bool wasActive, wasOnline, pulseActive, vpnNoteDismissed;
     int lastPlayerCount, settingsTab;
     string themeId = "ember";
     string server = "", roomDomain = "", invitation = "", ipApplied = "", notice = "", gameNote = "", vpnNote = "", connectErr = "", autoFixMode = "";
@@ -418,9 +418,9 @@ public partial class MainWindow : Window
             TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 128, ToolTip = p.Name
         });
 
-        // Faction Crest Badge (shown for self & peers who report their chosen Zero Hour faction)
-        var fId = !string.IsNullOrWhiteSpace(p.Faction) ? p.Faction : (p.Path == "Local" ? themeId : "");
-        if (fId != "")
+        // Faction Crest Badge (local slot always reflects active theme live; remote peers show their reported faction)
+        var fId = p.Path == "Local" ? themeId : p.Faction;
+        if (!string.IsNullOrWhiteSpace(fId))
         {
             var (tag, fText, fBg, fBd, fIcon) = Themes.BadgeFor(fId);
             var crestStack = new StackPanel { Orientation = Orientation.Horizontal, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center };
@@ -552,6 +552,7 @@ public partial class MainWindow : Window
 
     void RefreshVpnNote()
     {
+        if (vpnNoteDismissed) { vpnNote = ""; return; }
         var vpns = CompetingVpns();
         vpnNote = vpns.Count == 0 ? "" : L($"Other VPN active ({string.Join(", ", vpns)}): disable it or click Fix LAN visibility if lobbies stay empty.",
             $"VPN فعال دیگر شناسایی شد ({string.Join("، ", vpns)}): اگر لابی دیده نمی‌شود آن را خاموش کن یا «تنظیم شبکه بازی» را بزن.");
@@ -586,6 +587,7 @@ public partial class MainWindow : Window
 
     void DismissNote(object o, RoutedEventArgs e)
     {
+        if (vpnNote != "") vpnNoteDismissed = true;
         notice = ""; gameNote = ""; vpnNote = "";
         NoteBanner.Visibility = Visibility.Collapsed;
     }
@@ -1154,7 +1156,7 @@ public partial class MainWindow : Window
             if (creating && !home && Key.Password.Length == 0) throw new FormatException(L("Enter your server host key.", "کلید میزبان سرور را وارد کن."));
             var extraPort = Extra();
 
-            preflightBusy = true; stopping = false; ipApplied = ""; gameNote = ""; ShowNote("");
+            preflightBusy = true; stopping = false; ipApplied = ""; gameNote = ""; vpnNoteDismissed = false; ShowNote("");
             preflightCts = new CancellationTokenSource();
             var ct = preflightCts.Token;
             ResetStages(creating, home);
@@ -1393,6 +1395,15 @@ public partial class MainWindow : Window
             else if (AboutPane.Visibility == Visibility.Visible) UiFx.HideModal(AboutPane, AboutCard);
             else if (SettingsPane.Visibility == Visibility.Visible) UiFx.HideModal(SettingsPane, SettingsCard);
         }
+        else if (e.Key == System.Windows.Input.Key.Enter &&
+                 Form.Visibility == Visibility.Visible && Connect.IsEnabled &&
+                 SettingsPane.Visibility != Visibility.Visible && AboutPane.Visibility != Visibility.Visible &&
+                 UpdatePane.Visibility != Visibility.Visible && DiagPane.Visibility != Visibility.Visible &&
+                 WizardPane.Visibility != Visibility.Visible &&
+                 (Nickname.IsKeyboardFocused || Endpoint.IsKeyboardFocused || Password.IsKeyboardFocused || Key.IsKeyboardFocused))
+        {
+            Start(this, new RoutedEventArgs());
+        }
     }
 
     void SettingsClick(object o, RoutedEventArgs e) { SyncAltMouseCheck(); UiFx.ShowModal(SettingsPane, SettingsCard); }
@@ -1500,22 +1511,15 @@ public partial class MainWindow : Window
         UiFx.HideModal(WizardPane, WizardCard);
     }
 
-    void OpenGitHub(object o, RoutedEventArgs e)
+    static void OpenSafeUrl(string? url, string fallback)
     {
-        try { Process.Start(new ProcessStartInfo(Updater.RepoUrl) { UseShellExecute = true }); } catch { }
+        var target = Updater.IsTrustedWebUrl(url) ? url! : fallback;
+        try { Process.Start(new ProcessStartInfo(target) { UseShellExecute = true }); } catch { }
     }
-    void OpenWebsite(object o, RoutedEventArgs e)
-    {
-        try { Process.Start(new ProcessStartInfo(cachedRepoInfo?.Homepage ?? Updater.WebsiteUrl) { UseShellExecute = true }); } catch { }
-    }
-    void OpenIssues(object o, RoutedEventArgs e)
-    {
-        try { Process.Start(new ProcessStartInfo(Updater.IssuesUrl) { UseShellExecute = true }); } catch { }
-    }
-    void OpenLicenseWeb(object o, RoutedEventArgs e)
-    {
-        try { Process.Start(new ProcessStartInfo(Updater.LicenseUrl) { UseShellExecute = true }); } catch { }
-    }
+    void OpenGitHub(object o, RoutedEventArgs e) => OpenSafeUrl(Updater.RepoUrl, Updater.RepoUrl);
+    void OpenWebsite(object o, RoutedEventArgs e) => OpenSafeUrl(cachedRepoInfo?.Homepage, Updater.WebsiteUrl);
+    void OpenIssues(object o, RoutedEventArgs e) => OpenSafeUrl(Updater.IssuesUrl, Updater.IssuesUrl);
+    void OpenLicenseWeb(object o, RoutedEventArgs e) => OpenSafeUrl(Updater.LicenseUrl, Updater.LicenseUrl);
     void RefreshUpdateLabels()
     {
         if (pendingUpdate == null)
@@ -1607,8 +1611,7 @@ public partial class MainWindow : Window
             try { updateCts?.Cancel(); } catch { }
             return;
         }
-        var url = pendingUpdate?.PageUrl ?? Updater.RepoUrl;
-        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { }
+        OpenSafeUrl(pendingUpdate?.PageUrl, Updater.RepoUrl);
     }
     async void InstallUpdateClick(object o, RoutedEventArgs e)
     {
@@ -1804,6 +1807,8 @@ public partial class MainWindow : Window
             var backupFile = Path.Combine(Folder, "ergc.backup.txt");
             if (oldKey != "" && !File.Exists(backupFile)) File.WriteAllText(backupFile, oldKey);
             var newKey = Game.GenerateSerial();
+            if (!System.Text.RegularExpressions.Regex.IsMatch(newKey, "^[A-Z0-9]{20}$"))
+                throw new InvalidOperationException("Invalid generated serial format.");
             var sb = new StringBuilder();
             sb.AppendLine("$ErrorActionPreference='Stop'");
             sb.AppendLine("$p='HKLM:\\SOFTWARE\\WOW6432Node\\Electronic Arts\\EA Games\\Command and Conquer Generals Zero Hour\\ergc'");
@@ -1888,6 +1893,7 @@ public partial class MainWindow : Window
                 UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden
             });
             if (proc != null) await proc.WaitForExitAsync();
+            vpnNoteDismissed = false;
             RefreshVpnNote();
             ShowNote(L($"Applied LAN broadcast priority on {nicName} (metric 1, broadcast route 0), Private profile, and Windows Firewall rules ✓",
                 $"اولویت Broadcast بازی روی {nicName} (metric 1 و route 0)، پروفایل Private و قوانین فایروال ویندوز با موفقیت اعمال شد ✓"));
