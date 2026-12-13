@@ -547,6 +547,38 @@
    </Setter>
   </Style>
 
+  <!-- Flush Right/End Toggle Switch for Clean Settings Rows -->
+  <Style x:Key="SwitchOnly" TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="CheckBox">
+      <Grid Width="38" Height="21" VerticalAlignment="Center" FlowDirection="LeftToRight">
+       <Border x:Name="TrackOff" CornerRadius="10.5" Background="#171E2E" BorderBrush="#2E3B56" BorderThickness="1"/>
+       <Border x:Name="TrackOn" CornerRadius="10.5" Background="{DynamicResource Orange}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" Opacity="0"/>
+       <Border x:Name="Knob" Width="15" Height="15" CornerRadius="7.5" Background="#97A4BE" HorizontalAlignment="Left" Margin="3,0,0,0" VerticalAlignment="Center">
+        <Border.RenderTransform>
+         <TranslateTransform x:Name="KnobSlide" X="0"/>
+        </Border.RenderTransform>
+       </Border>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="TrackOn" Property="Opacity" Value="1"/>
+        <Setter TargetName="Knob" Property="Background" Value="{DynamicResource AccentFg}"/>
+        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+        <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+       </Trigger>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="TrackOff" Property="BorderBrush" Value="{DynamicResource Orange}"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
   <!-- Soft Layered Cards -->
   <Style x:Key="Card" TargetType="Border">
    <Setter Property="Background" Value="{StaticResource CardSurfaceGrad}"/>

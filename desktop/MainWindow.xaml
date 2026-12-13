@@ -439,199 +439,237 @@
      </Grid>
     </ScrollViewer>
 
-    <!-- Clean 3-Tab Settings Modal -->
+    <!-- Calm Minimal 3-Tab Settings Modal (Zero Nested Boxes) -->
     <Border x:Name="SettingsPane" Grid.RowSpan="2" Background="#CC05070B" Visibility="Collapsed">
-     <Border x:Name="SettingsCard" Style="{StaticResource Card}" Width="612" VerticalAlignment="Center" Margin="20" Padding="24,20">
+     <Border x:Name="SettingsCard" Style="{StaticResource Card}" Width="540" VerticalAlignment="Center" Margin="20" Padding="26,20,26,22">
       <StackPanel>
        <DockPanel Margin="0,0,0,14">
-        <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="✕" Width="32" Height="32" Padding="0" Click="CloseSettings"/>
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-         <Path Data="{StaticResource IconSettings}" Stroke="{DynamicResource Orange}" StrokeThickness="1.7" Width="17" Height="17" Stretch="Uniform" Margin="0,0,9,0"/>
-         <TextBlock Tag="Settings|تنظیمات" FontSize="18.5" FontWeight="Bold"/>
-        </StackPanel>
+        <Button DockPanel.Dock="Right" Style="{StaticResource ChromeBtn}" Content="✕" Width="30" Height="30" FontSize="12" Click="CloseSettings"/>
+        <TextBlock Tag="Settings|تنظیمات" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
        </DockPanel>
 
-       <!-- 3-Tab Segmented Switcher -->
-       <Border Background="{StaticResource Inset}" BorderBrush="#1E283B" BorderThickness="1" CornerRadius="11" Padding="4" Margin="0,0,0,16">
+       <!-- Clean 3-Tab Segmented Bar -->
+       <Border Background="{StaticResource Inset}" BorderBrush="#1C2536" BorderThickness="1" CornerRadius="10" Padding="3.5" Margin="0,0,0,16">
         <UniformGrid Columns="3">
-         <Button x:Name="TabGameBtn" Click="SelectSettingsTab" BorderThickness="0" Padding="10,8" FontSize="12.5">
-          <TextBlock x:Name="TabGameTxt" Tag="Game|تنظیمات بازی" FontWeight="SemiBold"/>
+         <Button x:Name="TabGameBtn" Click="SelectSettingsTab" BorderThickness="0" Padding="10,7" FontSize="12.5">
+          <TextBlock x:Name="TabGameTxt" Tag="Game|بازی" FontWeight="SemiBold"/>
          </Button>
-         <Button x:Name="TabNetBtn" Click="SelectSettingsTab" BorderThickness="0" Padding="10,8" FontSize="12.5">
-          <TextBlock x:Name="TabNetTxt" Tag="Network|شبکه و میزبانی" FontWeight="SemiBold"/>
+         <Button x:Name="TabNetBtn" Click="SelectSettingsTab" BorderThickness="0" Padding="10,7" FontSize="12.5">
+          <TextBlock x:Name="TabNetTxt" Tag="Network|شبکه" FontWeight="SemiBold"/>
          </Button>
-         <Button x:Name="TabThemeBtn" Click="SelectSettingsTab" BorderThickness="0" Padding="10,8" FontSize="12.5">
-          <TextBlock x:Name="TabThemeTxt" Tag="Theme &amp; App|ظاهر و برنامه" FontWeight="SemiBold"/>
+         <Button x:Name="TabThemeBtn" Click="SelectSettingsTab" BorderThickness="0" Padding="10,7" FontSize="12.5">
+          <TextBlock x:Name="TabThemeTxt" Tag="Appearance|ظاهر" FontWeight="SemiBold"/>
          </Button>
         </UniformGrid>
        </Border>
 
        <!-- Tab 1: Game -->
        <StackPanel x:Name="SettingsTabGame">
-        <TextBlock Style="{StaticResource Label}" Margin="0,0,0,4" Tag="Zero Hour executable (generals.exe)|فایل اجرایی بازی (generals.exe)"/>
-        <DockPanel>
-         <Button DockPanel.Dock="Right" Click="BrowseExe" Margin="8,0,0,0" Height="36" Padding="13,0">
-          <TextBlock Tag="Browse|انتخاب"/>
+        <TextBlock Tag="Zero Hour executable|مسیر فایل بازی (generals.exe)" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Dim}" Margin="0,0,0,5"/>
+        <DockPanel Margin="0,0,0,10">
+         <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="BrowseExe" Margin="8,0,0,0" Height="34" Padding="12,0">
+          <TextBlock Tag="Browse|انتخاب" FontSize="12"/>
          </Button>
-         <TextBox x:Name="Exe" Height="36" FlowDirection="LeftToRight"/>
+         <TextBox x:Name="Exe" Height="34" FontSize="12.5" FlowDirection="LeftToRight"/>
         </DockPanel>
 
-        <TextBlock Style="{StaticResource Label}" Margin="0,10,0,4" Tag="Options.ini in Documents|فایل Options.ini در پوشه Documents"/>
-        <DockPanel>
-         <Button DockPanel.Dock="Right" Click="BrowseIni" Margin="8,0,0,0" Height="36" Padding="13,0">
-          <TextBlock Tag="Browse|انتخاب"/>
+        <TextBlock Tag="Options.ini path|فایل Options.ini" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Dim}" Margin="0,0,0,5"/>
+        <DockPanel Margin="0,0,0,8">
+         <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="BrowseIni" Margin="8,0,0,0" Height="34" Padding="12,0">
+          <TextBlock Tag="Browse|انتخاب" FontSize="12"/>
          </Button>
-         <TextBox x:Name="Ini" Height="36" FlowDirection="LeftToRight"/>
+         <TextBox x:Name="Ini" Height="34" FontSize="12.5" FlowDirection="LeftToRight"/>
         </DockPanel>
 
-        <UniformGrid Columns="3" Margin="0,10,0,12">
-         <Button Click="Detect" Margin="0,0,4,0" Padding="8,7" FontSize="12">
-          <TextBlock Tag="Detect again|تشخیص خودکار"/>
+        <!-- Quiet Borderless Maintenance Links (Replaces 4 noisy boxed buttons) -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+         <Button Style="{StaticResource LinkBtn}" Click="Detect" Padding="4,3">
+          <TextBlock Tag="Auto-detect|تشخیص خودکار" FontSize="11.5"/>
          </Button>
-         <Button Click="RepairIni" Margin="2,0,2,0" Padding="8,7" FontSize="12">
-          <TextBlock Tag="Repair INI|تعمیر Options"/>
+         <TextBlock Text="·" Foreground="#32405B" Margin="3,0"/>
+         <Button Style="{StaticResource LinkBtn}" Click="RepairIni" Padding="4,3">
+          <TextBlock Tag="Repair INI|تعمیر Options" FontSize="11.5"/>
          </Button>
-         <Button Click="Restore" Margin="4,0,0,0" Padding="8,7" FontSize="12">
-          <TextBlock Tag="Restore original|بازیابی اولیه"/>
+         <TextBlock Text="·" Foreground="#32405B" Margin="3,0"/>
+         <Button Style="{StaticResource LinkBtn}" Click="BoostGraphics" Padding="4,3">
+          <TextBlock Tag="Sharp textures|گرافیک شارپ" FontSize="11.5" Foreground="{StaticResource Emerald}"/>
          </Button>
-        </UniformGrid>
+         <TextBlock Text="·" Foreground="#32405B" Margin="3,0"/>
+         <Button Style="{StaticResource LinkBtn}" Click="Restore" Padding="4,3">
+          <TextBlock Tag="Restore original|بازیابی اولیه" FontSize="11.5"/>
+         </Button>
+        </StackPanel>
 
-        <CheckBox x:Name="WindowedOpt" Margin="0,2,0,8" Click="ToggleWindowed" Tag="Windowed mode (-win) — prevents Alt+Tab disconnects|حالت پنجره‌ای (-win) — ضدقطعی هنگام &#x200E;Alt+Tab"/>
-        <CheckBox x:Name="QuickstartOpt" Margin="0,2,0,8" Tag="Quickstart (-quickstart) — skip EA intro videos on launch|شروع سریع (-quickstart) — حذف ویدیوهای اول بازی"/>
-        <CheckBox x:Name="AltMouseOpt" Margin="0,2,0,12" Click="ToggleAltMouse" Tag="Modern Right-Click movement (UseAlternateMouse in Options.ini)|کنترل مدرن با کلیک راست (تغییر UseAlternateMouse در بازی)"/>
+        <Border Height="1" Background="#1A2334" Margin="0,2,0,12"/>
 
-        <Border Style="{StaticResource SubCard}" Padding="13,10" Margin="0,0,0,10">
-         <DockPanel>
-          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-           <Button Style="{StaticResource Ghost}" Click="BoostGraphics" Padding="11,6" Margin="0,0,6,0">
-            <StackPanel Orientation="Horizontal">
-             <Path Data="{StaticResource IconSparkle}" Stroke="{StaticResource Emerald}" StrokeThickness="1.5" Width="12.5" Height="12.5" Stretch="Uniform" Margin="0,0,5,0"/>
-             <TextBlock Tag="Sharp GFX|گرافیک شارپ" FontSize="11.5" FontWeight="SemiBold"/>
-            </StackPanel>
-           </Button>
-           <Button Style="{StaticResource Ghost}" Click="GenerateCdKey" Padding="11,6">
-            <StackPanel Orientation="Horizontal">
-             <Path Data="{StaticResource IconKey}" Stroke="{DynamicResource GoldLight}" StrokeThickness="1.6" Width="12.5" Height="12.5" Stretch="Uniform" Margin="0,0,5,0"/>
-             <TextBlock Tag="New CD key|سریال یکتا" FontSize="11.5" FontWeight="SemiBold"/>
-            </StackPanel>
-           </Button>
-          </StackPanel>
-          <StackPanel VerticalAlignment="Center">
-           <TextBlock Tag="LAN Serial Key &amp; Graphics|سریال‌کی لن و کیفیت تکسچر" FontWeight="SemiBold" FontSize="12.5"/>
-           <TextBlock x:Name="SerialStatusText" FontSize="11" Foreground="{StaticResource Dim}" Margin="0,2,0,0" TextWrapping="Wrap"/>
-          </StackPanel>
-         </DockPanel>
-        </Border>
+        <!-- Row: Alt+Tab safe -->
+        <DockPanel Margin="0,0,0,12">
+         <CheckBox x:Name="WindowedOpt" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}" Click="ToggleWindowed"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Alt+Tab safe mode|ضدقطعی هنگام &#x200E;Alt+Tab" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Launches windowed (-win) so switching apps won't drop matches|اجرا در حالت پنجره‌ای برای جلوگیری از قطع اتصال" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <!-- Row: Quickstart -->
+        <DockPanel Margin="0,0,0,12">
+         <CheckBox x:Name="QuickstartOpt" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Quickstart launch|شروع سریع بازی" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Skips EA intro videos (-quickstart)|حذف ویدیوهای اول بازی هنگام اجرا" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <!-- Row: Modern Right-Click -->
+        <DockPanel Margin="0,0,0,12">
+         <CheckBox x:Name="AltMouseOpt" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}" Click="ToggleAltMouse"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Modern right-click controls|کنترل مدرن با کلیک راست" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Move units with right-click (UseAlternateMouse)|فرمان حرکت و حمله با کلیک راست" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,12"/>
+
+        <!-- Row: LAN Serial Key -->
+        <DockPanel Margin="0,0,0,4">
+         <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="GenerateCdKey" Height="32" Padding="12,0" Margin="10,0,0,0">
+          <TextBlock Tag="New key|ساخت سریال" FontSize="12" FontWeight="SemiBold"/>
+         </Button>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="LAN Serial Key (ergc)|سریال‌کی شبکه لن" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock x:Name="SerialStatusText" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+         </StackPanel>
+        </DockPanel>
        </StackPanel>
 
        <!-- Tab 2: Network -->
        <StackPanel x:Name="SettingsTabNet" Visibility="Collapsed">
-        <CheckBox x:Name="Auto" Margin="0,2,0,10" Tag="Back up and set both game IP fields automatically when connected|پشتیبان‌گیری و تنظیم خودکار آدرس بازی در Options.ini پس از اتصال"/>
-        <CheckBox x:Name="Dedicated" Margin="0,2,0,10" Tag="Create rooms on my own VPS instead of this PC|ساخت اتاق روی سرور اختصاصی (VPS) به‌جای همین کامپیوتر"/>
-        <CheckBox x:Name="Relay" Margin="0,2,0,12" Tag="Relay only (disable direct P2P attempts)|فقط حالت رله (غیرفعال کردن تلاش اتصال مستقیم)"/>
-
-        <Grid Margin="0,2,0,14">
-         <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="170"/>
-          <ColumnDefinition Width="14"/>
-          <ColumnDefinition Width="*"/>
-         </Grid.ColumnDefinitions>
-         <StackPanel Grid.Column="0">
-          <TextBlock Style="{StaticResource Label}" Margin="0,0,0,4" Tag="Extra port (optional)|پورت اضافی (اختیاری)"/>
-          <TextBox x:Name="Port" Height="36" MaxLength="5" FlowDirection="LeftToRight"/>
+        <DockPanel Margin="0,2,0,14">
+         <CheckBox x:Name="Auto" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Auto-sync LAN IP in Options.ini|تنظیم خودکار IP در فایل بازی" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Backs up Options.ini and writes your virtual IP on connect|از تنظیمات بکاپ گرفته و آدرس مجازی را ذخیره می‌کند" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
          </StackPanel>
-         <TextBlock Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,3" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Tag="Game UDP 8086–8094, ICMP ping, and FirewallPortOverride are allowed automatically.|پورت‌های بازی UDP 8086–8094، پینگ ICMP و FirewallPortOverride خودکار مجاز هستند."/>
-        </Grid>
+        </DockPanel>
 
-        <Border Style="{StaticResource SubCard}" Padding="14,11" Margin="0,0,0,10">
-         <DockPanel>
-          <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="FixNetwork" Padding="13,7" Margin="10,0,0,0">
-           <StackPanel Orientation="Horizontal">
-            <Path Data="{StaticResource IconWrench}" Stroke="{DynamicResource GoldLight}" StrokeThickness="1.6" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"/>
-            <TextBlock Tag="Apply now|اعمال الان" FontSize="12" FontWeight="SemiBold"/>
-           </StackPanel>
-          </Button>
-          <StackPanel VerticalAlignment="Center">
-           <TextBlock Tag="Windows LAN broadcast &amp; firewall setup|تنظیم اولویت Broadcast و فایروال ویندوز" FontWeight="SemiBold" FontSize="12.5"/>
-           <TextBlock Tag="Sets GENLINK LAN metric 1, broadcast route 0, Private profile, and allows Zero Hour.|اولویت کارت شبکه و مسیر Broadcast بازی را تنظیم و فایروال زیرو آور را باز می‌کند." FontSize="11" Foreground="{StaticResource Dim}" Margin="0,2,0,0" TextWrapping="Wrap"/>
-          </StackPanel>
-         </DockPanel>
-        </Border>
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,14"/>
+
+        <DockPanel Margin="0,0,0,14">
+         <CheckBox x:Name="Dedicated" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Use dedicated VPS server|استفاده از سرور اختصاصی (VPS)" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Host rooms on your own Linux server instead of this PC|ساخت اتاق روی سرور شخصی به‌جای همین سیستم" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,14"/>
+
+        <DockPanel Margin="0,0,0,14">
+         <CheckBox x:Name="Relay" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Relay-only mode|فقط حالت رله" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Disable direct P2P attempts if your ISP blocks UDP|غیرفعال کردن تلاش اتصال مستقیم در صورت محدودیت UDP" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,14"/>
+
+        <DockPanel Margin="0,0,0,14">
+         <TextBox x:Name="Port" DockPanel.Dock="Right" Width="96" Height="34" FontSize="12.5" MaxLength="5" FlowDirection="LeftToRight" Margin="12,0,0,0"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Extra port (optional)|پورت اضافی (اختیاری)" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="UDP 8086–8094 and ICMP are already open automatically|پورت‌های بازی 8086–8094 و ICMP خودکار باز هستند" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,14"/>
+
+        <DockPanel Margin="0,0,0,4">
+         <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="FixNetwork" Height="32" Padding="12,0" Margin="10,0,0,0">
+          <TextBlock Tag="Apply now|اعمال الان" FontSize="12" FontWeight="SemiBold"/>
+         </Button>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="LAN broadcast &amp; firewall rules|اولویت شبکه و فایروال ویندوز" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Sets GENLINK LAN metric 1 and allows Zero Hour traffic|تنظیم مسیر Broadcast و باز کردن فایروال بازی" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
        </StackPanel>
 
-       <!-- Tab 3: Faction Themes & App -->
+       <!-- Tab 3: Appearance & App -->
        <StackPanel x:Name="SettingsTabTheme" Visibility="Collapsed">
-        <TextBlock Style="{StaticResource Label}" Margin="0,0,0,8" Tag="Faction Theme &amp; Player Crest (visible in Squad Roster)|تم جناح زیرو آور و نشان بازیکن (نمایش کنار اسم شما در اتاق)"/>
+        <TextBlock Tag="Faction theme &amp; room crest|تم جناح و نشان شما در اتاق" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Dim}" Margin="0,0,0,10"/>
 
-        <!-- 4 Faction Theme Cards (2x2 Grid) -->
-        <UniformGrid Columns="2" Margin="0,0,0,14">
-         <Button x:Name="ThemeCardEmber" Click="PickTheme" Tag="ember" Padding="13,11" Margin="0,0,5,8" HorizontalContentAlignment="Stretch">
-          <StackPanel Orientation="Horizontal">
-           <Border Width="28" Height="28" CornerRadius="8" Background="#261B14" BorderBrush="#FF8A3D" BorderThickness="1.2" Margin="0,0,10,0">
-            <Ellipse Width="10" Height="10" Fill="#FF8A3D"/>
-           </Border>
-           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="Ember Tactical" FontWeight="Bold" FontSize="13" Foreground="#F4F7FC"/>
-            <TextBlock Tag="Classic GENLINK · GEN Crest|نارنجی تاکتیکال · نشان GEN" FontSize="11" Foreground="{StaticResource Dim}"/>
-           </StackPanel>
+        <!-- 4 Sleek Compact Theme Pills in 1 Clean Row -->
+        <UniformGrid Columns="4" Margin="0,0,0,18">
+         <Button x:Name="ThemeCardEmber" Click="PickTheme" Tag="ember" Padding="6,11" Margin="0,0,4,0">
+          <StackPanel HorizontalAlignment="Center">
+           <Ellipse Width="14" Height="14" Fill="#FF8A3D" Margin="0,0,0,6"/>
+           <TextBlock Text="Ember" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+           <TextBlock Text="GEN" FontFamily="{StaticResource MonoFont}" FontSize="10" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
           </StackPanel>
          </Button>
 
-         <Button x:Name="ThemeCardUsa" Click="PickTheme" Tag="usa" Padding="13,11" Margin="5,0,0,8" HorizontalContentAlignment="Stretch">
-          <StackPanel Orientation="Horizontal">
-           <Border Width="28" Height="28" CornerRadius="8" Background="#142038" BorderBrush="#3B82F6" BorderThickness="1.2" Margin="0,0,10,0">
-            <Ellipse Width="10" Height="10" Fill="#3B82F6"/>
-           </Border>
-           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="USA Cobalt" FontWeight="Bold" FontSize="13" Foreground="#F4F7FC"/>
-            <TextBlock Tag="Tactical Blue · USA Star|آبی تاکتیکال · نشان USA" FontSize="11" Foreground="{StaticResource Dim}"/>
-           </StackPanel>
+         <Button x:Name="ThemeCardUsa" Click="PickTheme" Tag="usa" Padding="6,11" Margin="2,0,2,0">
+          <StackPanel HorizontalAlignment="Center">
+           <Ellipse Width="14" Height="14" Fill="#3B82F6" Margin="0,0,0,6"/>
+           <TextBlock Text="USA" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+           <TextBlock Text="Cobalt" FontSize="10" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
           </StackPanel>
          </Button>
 
-         <Button x:Name="ThemeCardChina" Click="PickTheme" Tag="china" Padding="13,11" Margin="0,0,5,0" HorizontalContentAlignment="Stretch">
-          <StackPanel Orientation="Horizontal">
-           <Border Width="28" Height="28" CornerRadius="8" Background="#2E141A" BorderBrush="#EF4444" BorderThickness="1.2" Margin="0,0,10,0">
-            <Ellipse Width="10" Height="10" Fill="#EF4444"/>
-           </Border>
-           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="China Crimson" FontWeight="Bold" FontSize="13" Foreground="#F4F7FC"/>
-            <TextBlock Tag="Tactical Red · CHN Star|قرمز تاکتیکال · نشان CHN" FontSize="11" Foreground="{StaticResource Dim}"/>
-           </StackPanel>
+         <Button x:Name="ThemeCardChina" Click="PickTheme" Tag="china" Padding="6,11" Margin="2,0,2,0">
+          <StackPanel HorizontalAlignment="Center">
+           <Ellipse Width="14" Height="14" Fill="#EF4444" Margin="0,0,0,6"/>
+           <TextBlock Text="China" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+           <TextBlock Text="Crimson" FontSize="10" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
           </StackPanel>
          </Button>
 
-         <Button x:Name="ThemeCardGla" Click="PickTheme" Tag="gla" Padding="13,11" Margin="5,0,0,0" HorizontalContentAlignment="Stretch">
-          <StackPanel Orientation="Horizontal">
-           <Border Width="28" Height="28" CornerRadius="8" Background="#102A22" BorderBrush="#10B981" BorderThickness="1.2" Margin="0,0,10,0">
-            <Ellipse Width="10" Height="10" Fill="#10B981"/>
-           </Border>
-           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="GLA Emerald" FontWeight="Bold" FontSize="13" Foreground="#F4F7FC"/>
-            <TextBlock Tag="Tactical Green · GLA Crest|سبز تاکتیکال · نشان GLA" FontSize="11" Foreground="{StaticResource Dim}"/>
-           </StackPanel>
+         <Button x:Name="ThemeCardGla" Click="PickTheme" Tag="gla" Padding="6,11" Margin="4,0,0,0">
+          <StackPanel HorizontalAlignment="Center">
+           <Ellipse Width="14" Height="14" Fill="#10B981" Margin="0,0,0,6"/>
+           <TextBlock Text="GLA" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+           <TextBlock Text="Emerald" FontSize="10" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
           </StackPanel>
          </Button>
         </UniformGrid>
 
-        <CheckBox x:Name="AutoUpdateOpt" Margin="0,2,0,9" Tag="Check for GENLINK updates automatically on startup|بررسی خودکار آپدیت GENLINK هنگام باز شدن برنامه"/>
-        <CheckBox x:Name="SoundOpt" Margin="0,2,0,14" Tag="Subtle chime sound when room connects or a friend joins|صدای زنگ ظریف هنگام آنلاین شدن اتاق یا ورود دوست"/>
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,14"/>
 
-        <UniformGrid Columns="2" Margin="0,0,0,10">
-         <Button Style="{StaticResource Ghost}" Height="38" Click="OpenWizardFromSettings" Margin="0,0,5,0">
-          <TextBlock Tag="Run Setup Wizard|اجرای ویزارد راه‌اندازی" FontSize="12.5" FontWeight="SemiBold"/>
+        <DockPanel Margin="0,0,0,14">
+         <CheckBox x:Name="AutoUpdateOpt" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Automatic updates|بررسی خودکار آپدیت" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Check GitHub Releases when GENLINK opens|چک کردن نسخه‌ی جدید هنگام باز شدن برنامه" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,14"/>
+
+        <DockPanel Margin="0,0,0,14">
+         <CheckBox x:Name="SoundOpt" DockPanel.Dock="Right" Style="{StaticResource SwitchOnly}"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Tag="Subtle sound cues|صدای اعلان ظریف" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock Tag="Play a soft chime when room connects or friends join|زنگ کوتاه هنگام آنلاین شدن اتاق یا ورود دوست" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+         </StackPanel>
+        </DockPanel>
+
+        <Border Height="1" Background="#1A2334" Margin="0,0,0,12"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+         <Button Style="{StaticResource LinkBtn}" Click="OpenWizardFromSettings">
+          <TextBlock Tag="Run Setup Wizard|اجرای ویزارد راه‌اندازی"/>
          </Button>
-         <Button Style="{StaticResource Danger}" Height="38" Click="UninstallApp" Margin="5,0,0,0">
-          <StackPanel Orientation="Horizontal">
-           <Path Data="{StaticResource IconTrash}" Stroke="#FCA5A5" StrokeThickness="1.6" Width="12.5" Height="12.5" Stretch="Uniform" Margin="0,0,6,0"/>
-           <TextBlock Tag="Uninstall GENLINK|حذف کامل GENLINK" FontSize="12.5" FontWeight="SemiBold" Foreground="#FCA5A5"/>
-          </StackPanel>
+         <TextBlock Text="·" Foreground="#32405B" Margin="4,0"/>
+         <Button Style="{StaticResource LinkBtn}" Click="UninstallApp">
+          <TextBlock Tag="Uninstall GENLINK|حذف کامل GENLINK" Foreground="#F87171"/>
          </Button>
-        </UniformGrid>
+        </StackPanel>
        </StackPanel>
 
-       <Button Style="{StaticResource Accent}" Height="42" Click="SaveSettings" Margin="0,8,0,0">
-        <TextBlock Tag="Save and close|ذخیره و بستن" FontWeight="Bold" FontSize="13.5" Foreground="{DynamicResource AccentFg}"/>
+       <Button Style="{StaticResource Accent}" Height="40" Click="SaveSettings" Margin="0,16,0,0">
+        <TextBlock Tag="Save &amp; close|ذخیره و بستن" FontWeight="Bold" FontSize="13.5" Foreground="{DynamicResource AccentFg}"/>
        </Button>
       </StackPanel>
      </Border>
