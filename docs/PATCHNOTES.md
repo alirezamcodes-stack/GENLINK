@@ -1,8 +1,16 @@
 # GENLINK — Patch Notes (یادداشت تغییرات)
 
+## Version 0.6.1 (2026-12-13)
+
+Repository: `https://github.com/alirezamcodes-stack/GENLINK` · License: **MIT**
+
+- **استانداردسازی لایسنس رسمی MIT و همگام‌سازی کامل با GitHub:**
+  - جایگزینی فایل `LICENSE` با متن استاندارد رسمی **MIT License** برای شناسایی خودکار لایسنس توسط GitHub و همگام‌سازی متادیتای پروژه، نصاب (`Setup.iss`)، بنر نصاب، پنجره‌ی **درباره (About)**، وب‌سایت و مستندات با مخزن رسمی `alirezamcodes-stack/GENLINK`.
+
+---
+
 ## Version 0.6.0 (2026-12-13)
 
-Author / License Owner: **Alireza (علیرضا)**  
 Official Download Website: `https://alirezamcodes-stack.github.io/GENLINK/`
 
 ### پالیش بصری AAA، انیمیشن‌های نرم، تم‌های ۴ جناح Zero Hour و ویزارد اولین اجرا
@@ -25,8 +33,7 @@ Official Download Website: `https://alirezamcodes-stack.github.io/GENLINK/`
 
 ## Version 0.5.0 (2026-12-13)
 
-Author / License Owner: **Alireza (علیرضا)**  
-Official GitHub Repository: `https://github.com/alirezamcodes-stack/GENLINK`
+Repository: `https://github.com/alirezamcodes-stack/GENLINK`
 
 ### سیستم آپدیت خودکار امن از گیت‌هاب (Auto-Updater) و آماده‌سازی کامل مخزن GitHub
 
@@ -42,13 +49,11 @@ Official GitHub Repository: `https://github.com/alirezamcodes-stack/GENLINK`
   - افزودن دکمه‌های **«بررسی آپدیت»** و **«گیت‌هاب»** در پنجره‌ی **درباره** و رفع تراز عمودی تمام کادرهای متنی چندخطی (`UpdateNotesBox`، `DiagOutput`، `InviteBox`).
 - **پایش انتشار خودکار و مستندات کامل گیت‌هاب** (`build.ps1`, `LICENSE`, `README.md`, `docs/*.md`, `.gitignore`):
   - تولید خودکار `release/SHA256SUMS.txt` در `build.ps1` در کنار `release/GENLINK-Setup.exe`.
-  - بازنویسی کامل `README.md`، `LICENSE` (با مالکیت رسمی Alireza و لایسنس اجزای متن‌باز)، `docs/INSTALL-FA.md`، `docs/ARCHITECTURE.md`، `docs/TROUBLESHOOTING.md`، `docs/SERVER.md` و `docs/TESTS.md` متناسب با **GENLINK v0.5.0**.
+  - بازنویسی کامل `README.md`، `LICENSE`، `docs/INSTALL-FA.md`، `docs/ARCHITECTURE.md`، `docs/TROUBLESHOOTING.md`، `docs/SERVER.md` و `docs/TESTS.md` متناسب با **GENLINK**.
 
 ---
 
 ## Version 0.4.1 (2026-12-13)
-
-Author / License Owner: **Alireza (علیرضا)**
 
 ### بررسی پیش‌نیاز ۶مرحله‌ای، پاکسازی خودکار و رفع تداخل کارت شبکه قدیمی
 
@@ -68,8 +73,6 @@ Author / License Owner: **Alireza (علیرضا)**
 ---
 
 ## Version 0.4.0 (2026-12-13)
-
-Author / License Owner: **Alireza (علیرضا)**
 
 ### بازطراحی کامل برند، آیکون و رابط کاربری (GENLINK Tactical Esports Edition)
 
@@ -91,8 +94,6 @@ Author / License Owner: **Alireza (علیرضا)**
 ---
 
 ## Version 0.3.2 (2026-12-13)
-
-Author / License Owner: **Alireza (علیرضا)**
 
 ### بهینه‌سازی جامع پایداری شبکه برای اینترنت ناپایدار ایران (Iran ISP Resilience Update)
 
@@ -130,8 +131,6 @@ Author / License Owner: **Alireza (علیرضا)**
 
 ## Version 0.3.1 (2026-12-12)
 
-Author / License Owner: **Alireza (علیرضا)**
-
 - **رفع قطعی اتصال هنگام Alt+Tab در بازی (`-win` Alt+Tab Safe Mode)** (`desktop/MainWindow.xaml`, `desktop/MainWindow.xaml.cs`):
   - در حالت تمام‌صفحه‌ی کلاسیک Direct3D8، با زدن Alt+Tab حلقه‌ی شبکه در موتور بازی Zero Hour متوقف می‌شود و باعث تایم‌اوت/دیسکانکت در بازی می‌شود.
   - افزودن گزینه‌ی **«ضدقطعی Alt+Tab (`-win`)»** هم کنار دکمه‌ی اجرای بازی و هم در تنظیمات (فعال به‌صورت پیش‌فرض) که بازی را با پارامتر `-win` اجرا می‌کند تا هنگام Alt+Tab اتصال داخل بازی قطع نشود (با GenTool می‌توانید با کلید `Home` حالت Borderless تمام‌صفحه را فعال کنید).
@@ -145,8 +144,6 @@ Author / License Owner: **Alireza (علیرضا)**
 ---
 
 ## Version 0.3.0 (2026-12-12)
-
-Author / License Owner: **Alireza (علیرضا)**
 
 ---
 
@@ -199,7 +196,7 @@ Author / License Owner: **Alireza (علیرضا)**
   - بج‌های رنگی وضعیت مسیر (`مستقیم`، `رله میزبان`، `رله`، `شما`) و رنگ‌بندی هوشمند پینگ.
   - دکمه‌ی یک‌کلیکی **تنظیم شبکه بازی (Fix LAN visibility)** در داشبورد و تنظیمات.
   - پنجره‌ی اختصاصی **عیب‌یابی شبکه** با دکمه‌ی **کپی گزارش** + بستن پنجره‌ها با کلید `Esc`.
-  - پنجره‌ی **درباره برنامه (About)** با مشخصات مالکیت و لایسنس (**Alireza / علیرضا**)، دسترسی سریع به یادداشت تغییرات، پوشه لایسنس‌ها و حذف برنامه.
+  - پنجره‌ی **درباره برنامه (About)** با اطلاعات پروژه، لایسنس MIT و دسترسی سریع به یادداشت تغییرات، پوشه لایسنس‌ها و حذف برنامه.
 
 ---
 

@@ -9,10 +9,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>GENLINK</AssemblyName>
     <Product>GENLINK</Product>
-    <Authors>Alireza</Authors>
-    <Company>Alireza</Company>
-    <Copyright>Copyright © 2026 Alireza</Copyright>
-    <Version>0.6.0</Version>
+    <Authors>alirezamcodes-stack</Authors>
+    <Company>GENLINK</Company>
+    <Copyright>Copyright © 2026 GENLINK (MIT License)</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/alirezamcodes-stack/GENLINK</RepositoryUrl>
+    <Version>0.6.1</Version>
     <ApplicationIcon>mark.ico</ApplicationIcon>
     <SatelliteResourceLanguages>en;fa</SatelliteResourceLanguages>
   </PropertyGroup>

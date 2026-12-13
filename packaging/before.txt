@@ -1,4 +1,4 @@
-GENLINK 0.6.0   |   Zero Hour Virtual LAN   |   Windows x64   |   By Alireza
+GENLINK 0.6.1   |   Zero Hour Virtual LAN   |   MIT License   |   github.com/alirezamcodes-stack/GENLINK
 
 What Setup installs:
 - GENLINK desktop launcher + Start Menu & Desktop shortcuts.

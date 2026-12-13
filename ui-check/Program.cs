@@ -90,13 +90,17 @@ class UiTest
             // Reset to Ember for modal audits
             mApplyTheme.Invoke(w, ["ember", false]);
 
-            // 3-Tab Settings Modal (Game tab + Theme tab)
+            // 3-Tab Settings Modal (Game tab + Theme tab) & About Modal
             ((Border)w.FindName("SettingsPane")).Visibility = Visibility.Visible;
             mTab.Invoke(w, [0, false]);
             Save(Path.Combine(audit, "ui-settings-game-fa.png"));
             mTab.Invoke(w, [2, false]);
             Save(Path.Combine(audit, "ui-settings-theme-fa.png"));
             ((Border)w.FindName("SettingsPane")).Visibility = Visibility.Collapsed;
+
+            ((Border)w.FindName("AboutPane")).Visibility = Visibility.Visible;
+            Save(Path.Combine(audit, "ui-about-fa.png"));
+            ((Border)w.FindName("AboutPane")).Visibility = Visibility.Collapsed;
 
             // 2-Step First-Run Setup Wizard (Step 1 + Step 2)
             ((Border)w.FindName("WizardPane")).Visibility = Visibility.Visible;

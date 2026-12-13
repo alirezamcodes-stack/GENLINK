@@ -10,7 +10,7 @@
 [![Website](https://img.shields.io/badge/Download%20Page-Live-FF8A3D?style=for-the-badge)](https://alirezamcodes-stack.github.io/GENLINK/)
 [![Latest Release](https://img.shields.io/github/v/release/alirezamcodes-stack/GENLINK?color=1D273B&label=Release&style=for-the-badge)](https://github.com/alirezamcodes-stack/GENLINK/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-1D273B?style=for-the-badge&logo=windows)](https://alirezamcodes-stack.github.io/GENLINK/)
-[![License](https://img.shields.io/badge/Copyright-Alireza%20(2026)-102A24?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/github/license/alirezamcodes-stack/GENLINK?color=102A24&style=for-the-badge)](LICENSE)
 
 [Download Website](https://alirezamcodes-stack.github.io/GENLINK/) · [Latest Release](https://github.com/alirezamcodes-stack/GENLINK/releases/latest) · [راهنمای کامل فارسی (Persian Guide)](docs/INSTALL-FA.md) · [Patch Notes](docs/PATCHNOTES.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
@@ -22,7 +22,7 @@
 
 **GENLINK** is a dedicated Windows x64 virtual LAN launcher built specifically for *Command & Conquer: Generals – Zero Hour (1.04)*. Unlike general-purpose VPNs that hijack your routing table or stall on packet loss, GENLINK creates a strictly scoped Layer-2 game subnet (`10.214.73.0/28`, slots 1–8) with **zero internet rerouting**, automatic **Cloudflare Quick Tunnel** room hosting, and automatic upgrade to **encrypted Direct WebRTC P2P**.
 
-> **فارسی:** نرم‌افزار **GENLINK** (ساخته‌ی علیرضا) یک شبکه‌ی محلی مجازی (LAN) اختصاصی برای بازی *Generals: Zero Hour 1.04* است که بدون نیاز به خرید سرور، باز کردن پورت یا VPNهای سنگین، با سیستم ضدپکت‌لاس برای اینترنت ناپایدار ایران، ضدقطعی `Alt+Tab`، چک‌لیست زنده‌ی ۶مرحله‌ای و **آپدیت خودکار از گیت‌هاب** کار می‌کند. برای راهنمای گام‌به‌گام فارسی به [INSTALL-FA.md](docs/INSTALL-FA.md) مراجعه کنید.
+> **فارسی:** نرم‌افزار متن‌باز **GENLINK** یک شبکه‌ی محلی مجازی (LAN) اختصاصی برای بازی *Generals: Zero Hour 1.04* است که بدون نیاز به خرید سرور، باز کردن پورت یا VPNهای سنگین، با سیستم ضدپکت‌لاس برای اینترنت ناپایدار ایران، ضدقطعی `Alt+Tab`، چک‌لیست زنده‌ی ۶مرحله‌ای، تم‌های ۴ جناح و **آپدیت خودکار از گیت‌هاب** کار می‌کند. برای راهنمای گام‌به‌گام فارسی به [INSTALL-FA.md](docs/INSTALL-FA.md) مراجعه کنید.
 
 ---
 
@@ -123,7 +123,7 @@ All installed GENLINK clients automatically detect the new release, verify `SHA2
 
 ---
 
-## Ownership & Disclaimer
+## License & Disclaimer
 
-Created and owned by **Alireza** — see [LICENSE](LICENSE).  
-GENLINK is an independent project and is not affiliated with Electronic Arts Inc. No game binaries or copyrighted game assets are distributed. All third-party open-source components retain their respective licenses under `redist/licenses/`.
+**GENLINK** is open-source software distributed under the [MIT License](LICENSE) — maintained at [github.com/alirezamcodes-stack/GENLINK](https://github.com/alirezamcodes-stack/GENLINK).  
+GENLINK is an independent community project and is not affiliated with Electronic Arts Inc. No game binaries or copyrighted game assets are distributed. Bundled third-party components (TAP-Windows6, tapctl, cloudflared, Pion WebRTC, Vazirmatn font, .NET 8, Go) retain their respective licenses under `redist/licenses/`.

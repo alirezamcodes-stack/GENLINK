@@ -1,6 +1,6 @@
-# راهنمای نصب و استفاده از GENLINK (نسخه ۰٫۵٫۰)
+# راهنمای نصب و استفاده از GENLINK
 
-ساخته و متعلق به **علیرضا (Alireza)**.  
+نرم‌افزار متن‌باز تحت لایسنس **MIT** · [صفحه دانلود رسمی](https://alirezamcodes-stack.github.io/GENLINK/) · [مخزن GitHub](https://github.com/alirezamcodes-stack/GENLINK)  
 **GENLINK** یک شبکه‌ی محلی مجازی (Virtual LAN) اختصاصی برای *Command & Conquer: Generals – Zero Hour 1.04* روی ویندوز ۱۰ و ۱۱ (۶۴ بیتی) است.
 
 - بدون نیاز به خرید سرور، دامنه، باز کردن پورت مودم یا نصب VPNهای متفرقه

@@ -42,7 +42,7 @@
       s2Desc: "میزبان اتاق می‌سازد و کد دعوت‌نامه‌ی GL2 را برای دوستانش می‌فرستد.",
       s3Title: "اجرای زیرو آور",
       s3Desc: "روی اجرای زیرو آور بزنید و از منوی Multiplayer → Network وارد لابی شوید.",
-      copyright: "ساخته و متعلق به <strong>علیرضا (Alireza)</strong> · © 2026 GENLINK",
+      copyright: '© 2026 <strong>GENLINK</strong> · متن‌باز تحت لایسنس <a href="https://github.com/alirezamcodes-stack/GENLINK/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> · <a href="https://github.com/alirezamcodes-stack/GENLINK" target="_blank" rel="noopener noreferrer" dir="ltr">@alirezamcodes-stack</a>',
       navGuide: "راهنمای فارسی",
       navTrouble: "رفع اشکال",
       navPatch: "تغییرات",
@@ -87,7 +87,7 @@
       s2Desc: "Host creates a private room and shares the GL2 invite code with friends.",
       s3Title: "Launch Zero Hour",
       s3Desc: "Click Launch Zero Hour and open Multiplayer → Network to see your squad.",
-      copyright: "Created & owned by <strong>Alireza</strong> · © 2026 GENLINK",
+      copyright: '© 2026 <strong>GENLINK</strong> · Open-source under <a href="https://github.com/alirezamcodes-stack/GENLINK/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · <a href="https://github.com/alirezamcodes-stack/GENLINK" target="_blank" rel="noopener noreferrer">@alirezamcodes-stack</a>',
       navGuide: "Persian Guide",
       navTrouble: "Troubleshooting",
       navPatch: "Patch Notes",
@@ -102,8 +102,8 @@
 
   let lang = localStorage.getItem("genlink_lang") === "en" ? "en" : "fa";
   let releaseData = {
-    tag: "v0.5.0",
-    name: "GENLINK v0.5.0",
+    tag: "v0.6.1",
+    name: "GENLINK v0.6.1",
     body: "",
     date: "",
     pageUrl: `https://github.com/${OWNER}/${REPO}/releases/latest`,

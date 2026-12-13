@@ -1,10 +1,13 @@
 ﻿[Setup]
 AppId=GENLINK.LAN.1
 AppName=GENLINK
-AppVersion=0.6.0
-AppVerName=GENLINK 0.6.0
-AppPublisher=Alireza
-AppCopyright=Copyright (C) 2026 Alireza
+AppVersion=0.6.1
+AppVerName=GENLINK 0.6.1
+AppPublisher=GENLINK
+AppPublisherURL=https://alirezamcodes-stack.github.io/GENLINK/
+AppSupportURL=https://github.com/alirezamcodes-stack/GENLINK/issues
+AppUpdatesURL=https://github.com/alirezamcodes-stack/GENLINK/releases
+AppCopyright=Copyright (C) 2026 GENLINK (MIT License)
 DefaultDirName={autopf}\GENLINK
 DefaultGroupName=GENLINK
 DisableWelcomePage=no
@@ -428,7 +431,7 @@ begin
   RightW := WizardForm.ClientWidth - RightL - ScaleX(24);
 
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(24), RightW, ScaleY(18),
-    'ZERO HOUR VIRTUAL LAN  ·  v0.6.0', 8, COL_EMBER, True, False);
+    'ZERO HOUR VIRTUAL LAN  ·  v0.6.1', 8, COL_EMBER, True, False);
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(46), RightW, ScaleY(32),
     'Welcome to GENLINK', 17, COL_TEXT, True, False);
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(84), RightW, ScaleY(44),
@@ -448,7 +451,7 @@ begin
     '✓  Runs as standard user after setup · Safe Options.ini backup', 8, COL_EMERALD, False, False);
 
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(330), RightW, ScaleY(28),
-    'Created & licensed by Alireza  ·  Options.ini safely backed up', 8, COL_MUTED, False, True);
+    'Open-source (MIT License)  ·  github.com/alirezamcodes-stack/GENLINK', 8, COL_MUTED, False, True);
 
   // ===================== PAGE 2: SELECT DIR & OPTIONS =====================
   WizardForm.SelectDirBitmapImage.Visible := False;

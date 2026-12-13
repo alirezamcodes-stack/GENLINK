@@ -766,9 +766,9 @@
         <DockPanel>
          <Border DockPanel.Dock="Left" Width="3" Background="{DynamicResource Orange}"/>
          <StackPanel Margin="16,13">
-          <TextBlock Tag="AUTHOR &amp; SOFTWARE LICENSE|سازنده و مالک لایسنس" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Orange}"/>
-          <TextBlock Tag="Created &amp; owned by Alireza|ساخته‌شده توسط علیرضا (Alireza)" FontSize="16" FontWeight="Bold" Margin="0,4,0,4"/>
-          <TextBlock Tag="Copyright © 2026 Alireza. All rights reserved. GENLINK is licensed exclusively under Alireza's ownership.|تمامی حقوق و لایسنس نرم‌افزار GENLINK متعلق به علیرضا (Alireza) است. © ۲۰۲۶ Alireza" FontSize="12" Foreground="{StaticResource Dim}" TextWrapping="Wrap"/>
+          <TextBlock Tag="OPEN SOURCE  ·  MIT LICENSE|پروژه‌ی متن‌باز  ·  لایسنس MIT" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Orange}"/>
+          <TextBlock Text="github.com/alirezamcodes-stack/GENLINK" FontFamily="{StaticResource MonoFont}" FontSize="14.5" FontWeight="Bold" FlowDirection="LeftToRight" HorizontalAlignment="Left" Margin="0,5,0,5"/>
+          <TextBlock Tag="Open-source private virtual LAN for C&amp;C Generals: Zero Hour, licensed under the MIT License.|شبکه‌ی محلی مجازی متن‌باز برای جنرالز زیرو آور، منتشرشده تحت لایسنس رسمی MIT روی گیت‌هاب." FontSize="12" Foreground="{StaticResource Dim}" TextWrapping="Wrap"/>
          </StackPanel>
         </DockPanel>
        </Border>

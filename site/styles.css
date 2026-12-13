@@ -557,6 +557,16 @@ body {
   font-weight: 600;
 }
 
+.copyright a {
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.copyright a:hover {
+  color: var(--ember);
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
