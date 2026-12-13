@@ -228,6 +228,42 @@ static class Game
         }catch{}
         return 0;
     }
+    public static string ReadOption(string path, string key)
+    {
+        try{
+            if(!File.Exists(path)||new FileInfo(path).Length>1024*1024)return "";
+            var bytes=File.ReadAllBytes(path);
+            var enc=DetectEncoding(bytes);
+            var prefix=enc.GetPreamble();
+            var text=enc.GetString(bytes,prefix.Length,bytes.Length-prefix.Length);
+            var m=Regex.Match(text,$@"(?im)^[ \t]*{Regex.Escape(key)}[ \t]*=[ \t]*([^\r\n]+)");
+            return m.Success?m.Groups[1].Value.Trim():"";
+        }catch{}
+        return "";
+    }
+    public static void SetOption(string path, string key, string value)
+    {
+        Check(path);
+        var original=File.ReadAllBytes(path);
+        var enc=DetectEncoding(original);
+        var prefix=enc.GetPreamble();
+        var text=enc.GetString(original,prefix.Length,original.Length-prefix.Length);
+        if(!text.Contains('='))throw new IOException("Options.ini does not contain game settings.");
+        var rx=new Regex($@"(?im)^([ \t]*{Regex.Escape(key)}[ \t]*=[ \t]*)[^\r\n]*");
+        var edited=rx.IsMatch(text)?rx.Replace(text,m=>m.Groups[1].Value+value):text.TrimEnd()+"\r\n"+key+" = "+value+"\r\n";
+        var outBytes=prefix.Concat(enc.GetBytes(edited)).ToArray();
+        if(original.SequenceEqual(outBytes))return;
+        if(!File.Exists(Backup(path)))File.Copy(path,Backup(path));
+        Replace(path,outBytes);
+    }
+    public static void ApplyQualityPreset(string path)
+    {
+        SetOption(path,"TextureReduction","0");
+        SetOption(path,"MaxParticleCount","5000");
+        SetOption(path,"IdealStaticGameLOD","High");
+        SetOption(path,"StaticGameLOD","High");
+        SetOption(path,"AntiAliasing","2");
+    }
     static byte[] Edit(byte[] bytes,string ip)
     {
         Encoding enc=DetectEncoding(bytes);

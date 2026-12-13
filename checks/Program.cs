@@ -37,6 +37,11 @@ try{
     if(Updater.IsTrustedDownloadUrl("http://github.com/a/b.exe")||Updater.IsTrustedDownloadUrl("https://evil-github.com/a/b.exe"))throw new Exception("Updater untrusted host accepted");
     var sampleSums="a7e8f174f798b096b678cc47d8b6636cc82df91c7db7016666fe5ac1ad6312b9  GENLINK-Setup.exe\n0000000000000000000000000000000000000000000000000000000000000000  other.zip\n";
     if(Updater.ParseSha256Sums(sampleSums,"GENLINK-Setup.exe")!="a7e8f174f798b096b678cc47d8b6636cc82df91c7db7016666fe5ac1ad6312b9")throw new Exception("Updater SHA256SUMS parse");
-    Console.WriteLine("Updater unit checks passed");
+    Game.SetOption(freshIni,"UseAlternateMouse","yes");
+    if(Game.ReadOption(freshIni,"UseAlternateMouse")!="yes")throw new Exception("SetOption/ReadOption failed");
+    Game.SetOption(freshIni,"TextureReduction","2");
+    Game.ApplyQualityPreset(freshIni);
+    if(Game.ReadOption(freshIni,"TextureReduction")!="0")throw new Exception("ApplyQualityPreset failed");
+    Console.WriteLine("Updater & Game option checks passed");
     if(real!=null&&!File.ReadAllBytes(source).SequenceEqual(real))throw new Exception("original changed");
 }finally{root.Delete(true);}

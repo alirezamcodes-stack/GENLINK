@@ -23,10 +23,10 @@ import (
 )
 
 type Settings struct {
-	Home                                           bool
-	Server, Name, Invite, Password, HostKey, Build string
-	Create, RelayOnly                              bool
-	ExtraPort                                      int
+	Home                                                    bool
+	Server, Name, Invite, Password, HostKey, Build, Faction string
+	Create, RelayOnly                                       bool
+	ExtraPort                                               int
 }
 type Player struct {
 	Member
@@ -1177,6 +1177,7 @@ func (c *Client) Run(ctx context.Context) error {
 			Name:     c.Name,
 			MAC:      c.Adapter.MAC().String(),
 			Build:    c.Build,
+			Faction:  c.Faction,
 			Instance: instance,
 		},
 	}

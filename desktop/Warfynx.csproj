@@ -12,7 +12,7 @@
     <Authors>Alireza</Authors>
     <Company>Alireza</Company>
     <Copyright>Copyright © 2026 Alireza</Copyright>
-    <Version>0.5.0</Version>
+    <Version>0.6.0</Version>
     <ApplicationIcon>mark.ico</ApplicationIcon>
     <SatelliteResourceLanguages>en;fa</SatelliteResourceLanguages>
   </PropertyGroup>

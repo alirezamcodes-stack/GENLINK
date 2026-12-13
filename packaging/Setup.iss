@@ -1,8 +1,8 @@
 ﻿[Setup]
 AppId=GENLINK.LAN.1
 AppName=GENLINK
-AppVersion=0.5.0
-AppVerName=GENLINK 0.5.0
+AppVersion=0.6.0
+AppVerName=GENLINK 0.6.0
 AppPublisher=Alireza
 AppCopyright=Copyright (C) 2026 Alireza
 DefaultDirName={autopf}\GENLINK
@@ -428,7 +428,7 @@ begin
   RightW := WizardForm.ClientWidth - RightL - ScaleX(24);
 
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(24), RightW, ScaleY(18),
-    'ZERO HOUR VIRTUAL LAN  ·  v0.5.0', 8, COL_EMBER, True, False);
+    'ZERO HOUR VIRTUAL LAN  ·  v0.6.0', 8, COL_EMBER, True, False);
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(46), RightW, ScaleY(32),
     'Welcome to GENLINK', 17, COL_TEXT, True, False);
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(84), RightW, ScaleY(44),

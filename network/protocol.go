@@ -18,6 +18,7 @@ import (
 type Member struct {
 	Slot                                int
 	Name, MAC, Build, Session, Instance string
+	Faction                             string `json:",omitempty"`
 }
 
 type Signal struct {
