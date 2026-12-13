@@ -4,8 +4,9 @@
   const API_URL = `https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`;
   const FALLBACK_DL = `https://github.com/${OWNER}/${REPO}/releases/latest/download/GENLINK-Setup.exe`;
   const FALLBACK_SHA = `https://github.com/${OWNER}/${REPO}/releases/latest/download/SHA256SUMS.txt`;
-  const CACHE_KEY = "genlink_latest_release_v1";
+  const CACHE_KEY = "genlink_latest_release_v2";
   const CACHE_TTL_MS = 10 * 60 * 1000;
+  const VALID_THEMES = new Set(["ember", "usa", "china", "gla"]);
 
   const I18N = {
     fa: {
@@ -16,33 +17,47 @@
       platform: "ویندوز ۱۰ و ۱۱ (۶۴ بیتی)",
       headline: 'شبکه‌ی محلی اختصاصی <span class="accent">جنرالز زیرو آور</span>',
       subtitle:
-        "بدون نیاز به سرور، پورت‌فورواردینگ یا VPN — ساخته‌شده برای اینترنت ایران با اتصال مستقیم P2P، ضدپکت‌لاس هوشمند و آپدیت خودکار.",
+        "بدون نیاز به سرور، پورت‌فورواردینگ یا VPN — اتصال مستقیم P2P ساخته‌شده برای اینترنت ایران با ضدپکت‌لاس هوشمند و آپدیت خودکار.",
       downloadCta: "دانلود آخرین نسخه GENLINK",
       releaseNotes: "تغییرات نسخه",
       copySha: "کپی SHA-256",
       shaCopied: "SHA-256 کپی شد ✓",
       allReleases: "همه‌ی نسخه‌ها",
+      previewLive: "آنلاین",
+      previewSquad: "بازیکنان اتاق",
+      previewCount: "۳ / ۸",
+      previewHost: "میزبان",
+      previewInviteLabel: "کد دعوت‌نامه‌ی اتاق",
+      previewCopy: "کپی",
+      previewCopied: "کپی شد ✓",
+      previewC1: "ضدپکت‌لاس ۲× فعال",
+      previewC2: "ضدقطعی Alt+Tab",
+      previewLaunch: "اجرای زیرو آور",
+      themeLabel: "تم جناح‌ها",
+      tEmber: "اخگر",
       f1Title: "مقاوم برای اینترنت ایران",
       f1Desc:
-        "ضدپکت‌لاس هوشمند ۲ برابری، سوییچ ۲٫۵ ثانیه‌ای به رله میزبان در اختلال UDP و حفظ اتصال Direct بدون فریز.",
+        "ضدپکت‌لاس هوشمند ۲ برابری، سوییچ ۲٫۵ ثانیه‌ای به رله در اختلال UDP و حفظ اتصال Direct بدون فریز.",
       f2Title: "ابزار کامل Zero Hour",
       f2Desc:
-        "اجرای ضدقطعی Alt+Tab (حالت -win)، ساخت سریال‌کی یکتا با یک کلیک، تعمیر خودکار Options.ini و تنظیم فایروال.",
-      f3Title: "چک‌لیست زنده‌ی ۶مرحله‌ای",
+        "اجرای ضدقطعی Alt+Tab، ساخت سریال‌کی یکتا با یک کلیک، تعمیر خودکار Options.ini و تنظیم فایروال.",
+      f3Title: "چک‌لیست زنده‌ی ۶ مرحله‌ای",
       f3Desc:
-        "پاکسازی خودکار پردازش‌های بازمانده، بررسی کارت شبکه GENLINK LAN قبل از اتصال و رفع خودکار تداخل با یک کلیک.",
+        "پاکسازی پردازش‌های بازمانده، بررسی کارت شبکه پیش از اتصال و رفع خودکار تداخل با یک کلیک.",
       f4Title: "آپدیت خودکار با SHA-256",
       f4Desc:
         "دریافت مستقیم نسخه‌های جدید از GitHub، بررسی اصالت فایل با SHA-256 و نصب + اجرای مجدد خودکار.",
       stepsKicker: "شروع در ۶۰ ثانیه",
       fullGuide: "راهنمای کامل ←",
       s1Title: "نصب سریع",
-      s1Desc: "فایل GENLINK-Setup.exe را نصب کنید تا کارت شبکه‌ی اختصاصی خودکار آماده شود.",
+      s1Desc: "نصاب GENLINK-Setup.exe را اجرا کنید تا کارت شبکه‌ی مجازی خودکار آماده شود.",
       s2Title: "ساخت یا ورود به اتاق",
       s2Desc: "میزبان اتاق می‌سازد و کد دعوت‌نامه‌ی GL2 را برای دوستانش می‌فرستد.",
       s3Title: "اجرای زیرو آور",
       s3Desc: "روی اجرای زیرو آور بزنید و از منوی Multiplayer → Network وارد لابی شوید.",
-      copyright: '© 2026 <strong>GENLINK</strong> · متن‌باز تحت لایسنس <a href="https://github.com/alirezamcodes-stack/GENLINK/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> · <a href="https://github.com/alirezamcodes-stack/GENLINK" target="_blank" rel="noopener noreferrer" dir="ltr">@alirezamcodes-stack</a>',
+      builtBy: "ساخته‌شده توسط",
+      licenseNote:
+        'متن‌باز تحت <a href="https://github.com/alirezamcodes-stack/GENLINK/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>',
       navGuide: "راهنمای فارسی",
       navTrouble: "رفع اشکال",
       navPatch: "تغییرات",
@@ -50,7 +65,7 @@
       openGithub: "مشاهده در گیت‌هاب",
       downloadShort: "دانلود نصاب",
       defaultNotes:
-        "• سیستم آپدیت خودکار با بررسی امنیتی SHA-256 و اجرای مجدد خودکار\n• چک‌لیست زنده‌ی ۶مرحله‌ای با رفع خودکار تداخل کارت شبکه\n• موتور ضدپکت‌لاس اینترنت ایران و سوییچ ۲٫۵ ثانیه‌ای به رله میزبان\n• ضدقطعی Alt+Tab (-win) و ساخت سریال‌کی یکتای Zero Hour",
+        "• بازطراحی خلوت و مینیمال پنجره‌ی تنظیمات و درباره\n• سیستم آپدیت خودکار با بررسی امنیتی SHA-256 و اجرای مجدد خودکار\n• ۴ تم جناح Zero Hour (اخگر، USA، China و GLA) + نشان بازیکن\n• موتور ضدپکت‌لاس اینترنت ایران و ضدقطعی Alt+Tab (-win)",
       publishedPrefix: "تاریخ انتشار: "
     },
     en: {
@@ -61,33 +76,47 @@
       platform: "Windows 10 / 11 x64",
       headline: 'Private Virtual LAN for <span class="accent">Zero Hour 1.04</span>',
       subtitle:
-        "Zero port forwarding, zero VPS fees, and no full-tunnel VPN. Engineered for high-latency networks with Direct WebRTC P2P, anti-packet-loss redundancy, and SHA-256 auto-updates.",
+        "No servers, no port forwarding, and no full-tunnel VPN. Engineered for high-latency links with Direct WebRTC P2P, anti-packet-loss redundancy, and SHA-256 auto-updates.",
       downloadCta: "Download Latest GENLINK",
       releaseNotes: "Release notes",
       copySha: "Copy SHA-256",
       shaCopied: "SHA-256 copied ✓",
       allReleases: "All releases",
-      f1Title: "Built for Unstable Networks",
+      previewLive: "Online",
+      previewSquad: "Squad Roster",
+      previewCount: "3 / 8",
+      previewHost: "Host",
+      previewInviteLabel: "Room Invite Code",
+      previewCopy: "Copy",
+      previewCopied: "Copied ✓",
+      previewC1: "2× Anti-Loss Active",
+      previewC2: "Alt+Tab Safe",
+      previewLaunch: "Launch Zero Hour",
+      themeLabel: "Faction theme",
+      tEmber: "Ember",
+      f1Title: "Built for Unstable Links",
       f1Desc:
-        "Adaptive 2× anti-packet-loss redundancy, 2.5s Direct-to-Relay failover on UDP drops, and zero-freeze 180s signaling recovery.",
+        "Adaptive 2× anti-packet-loss redundancy, 2.5s Direct-to-Relay failover on UDP drops, and zero-freeze signaling recovery.",
       f2Title: "Complete Zero Hour Toolkit",
       f2Desc:
-        "Alt+Tab safe windowed launch (-win), one-click unique serial key generator, automatic Options.ini repair, and scoped Firewall rules.",
+        "Alt+Tab safe windowed launch (-win), one-click unique serial key generator, automatic Options.ini repair, and Firewall rules.",
       f3Title: "6-Stage Live Pre-Flight",
       f3Desc:
-        "Cleans stale processes, checks GENLINK LAN adapter and IP subnet before starting the tunnel, and fixes legacy conflicts in one click.",
+        "Cleans stale processes, checks the GENLINK LAN adapter before connecting, and resolves legacy conflicts in one click.",
       f4Title: "SHA-256 Auto-Updater",
       f4Desc:
         "Checks GitHub Releases automatically, verifies installer integrity against SHA256SUMS.txt, and silently upgrades & relaunches.",
       stepsKicker: "READY IN 60 SECONDS",
       fullGuide: "Full guide →",
       s1Title: "Quick Install",
-      s1Desc: "Run GENLINK-Setup.exe to install the signed virtual LAN adapter automatically.",
+      s1Desc: "Run GENLINK-Setup.exe to configure the signed virtual LAN adapter automatically.",
       s2Title: "Create or Join Room",
       s2Desc: "Host creates a private room and shares the GL2 invite code with friends.",
       s3Title: "Launch Zero Hour",
       s3Desc: "Click Launch Zero Hour and open Multiplayer → Network to see your squad.",
-      copyright: '© 2026 <strong>GENLINK</strong> · Open-source under <a href="https://github.com/alirezamcodes-stack/GENLINK/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · <a href="https://github.com/alirezamcodes-stack/GENLINK" target="_blank" rel="noopener noreferrer">@alirezamcodes-stack</a>',
+      builtBy: "Built by",
+      licenseNote:
+        'Open-source under <a href="https://github.com/alirezamcodes-stack/GENLINK/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>',
       navGuide: "Persian Guide",
       navTrouble: "Troubleshooting",
       navPatch: "Patch Notes",
@@ -95,15 +124,25 @@
       openGithub: "View on GitHub",
       downloadShort: "Download Setup",
       defaultNotes:
-        "• Built-in SHA-256 Auto-Updater with silent upgrade and relaunch\n• 6-stage live pre-flight checklist with 1-click adapter auto-fix\n• Iran-ISP resilience engine (adaptive 2× anti-loss & 2.5s failover)\n• Alt+Tab safe (-win) & 1-click Zero Hour serial key generator",
+        "• Calm minimal redesign across Settings and About dialogs\n• Built-in SHA-256 Auto-Updater with silent upgrade and relaunch\n• 4 Zero Hour Faction Themes (Ember, USA, China, GLA) + player crests\n• Adaptive 2× anti-packet-loss & Alt+Tab safe (-win) launch",
       publishedPrefix: "Released: "
     }
   };
 
-  let lang = localStorage.getItem("genlink_lang") === "en" ? "en" : "fa";
+  let lang = "fa";
+  try {
+    if (localStorage.getItem("genlink_lang") === "en") lang = "en";
+  } catch {}
+
+  let activeTheme = "ember";
+  try {
+    const savedTheme = localStorage.getItem("genlink_site_theme");
+    if (savedTheme && VALID_THEMES.has(savedTheme)) activeTheme = savedTheme;
+  } catch {}
+
   let releaseData = {
-    tag: "v0.9.0",
-    name: "GENLINK v0.9.0",
+    tag: "v0.9.2",
+    name: "GENLINK v0.9.2",
     body: "",
     date: "",
     pageUrl: `https://github.com/${OWNER}/${REPO}/releases/latest`,
@@ -114,6 +153,20 @@
   };
 
   const $ = (id) => document.getElementById(id);
+
+  function applyTheme(id) {
+    const next = VALID_THEMES.has(id) ? id : "ember";
+    activeTheme = next;
+    document.documentElement.setAttribute("data-theme", next);
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      const match = btn.getAttribute("data-set-theme") === next;
+      btn.classList.toggle("is-active", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+    try {
+      localStorage.setItem("genlink_site_theme", next);
+    } catch {}
+  }
 
   function formatSize(bytes) {
     if (!bytes || bytes <= 0) return "";
@@ -169,7 +222,7 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (!key || !(key in t)) return;
-      if (key === "headline" || key === "copyright") {
+      if (key === "headline" || key === "licenseNote") {
         el.innerHTML = t[key];
       } else {
         el.textContent = t[key];
@@ -254,11 +307,43 @@
         localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: parsed }));
       } catch {}
     } catch {
-      // Static fallback download link remains fully functional
+      // Static fallback remains fully functional
     }
   }
 
-  // Events
+  // Subtle Cursor Spotlight on Feature Grid
+  const grid = $("featuresGrid");
+  if (grid) {
+    grid.addEventListener("pointermove", (e) => {
+      const cell = e.target.closest(".feature-cell");
+      if (!cell) return;
+      const r = cell.getBoundingClientRect();
+      cell.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      cell.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  }
+
+  // Interactive Faction Theme Switcher
+  document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-set-theme")));
+  });
+
+  // Sample Invite Micro-Interaction in App Preview
+  const demoInviteBtn = $("demoInviteBtn");
+  if (demoInviteBtn) {
+    let demoTimer = 0;
+    demoInviteBtn.addEventListener("click", () => {
+      clearTimeout(demoTimer);
+      demoInviteBtn.classList.add("copied");
+      $("demoInviteStatus").textContent = I18N[lang].previewCopied;
+      demoTimer = setTimeout(() => {
+        demoInviteBtn.classList.remove("copied");
+        $("demoInviteStatus").textContent = I18N[lang].previewCopy;
+      }, 1500);
+    });
+  }
+
+  // Language Toggle
   $("langToggle").addEventListener("click", () => {
     lang = lang === "fa" ? "en" : "fa";
     try {
@@ -267,6 +352,7 @@
     applyLanguage();
   });
 
+  // SHA-256 Copy
   $("shaBtn").addEventListener("click", async () => {
     if (!releaseData.sha256) return;
     try {
@@ -284,6 +370,7 @@
     }
   });
 
+  // Release Notes Modal
   const modal = $("notesModal");
   const openModal = () => {
     renderRelease();
@@ -295,6 +382,7 @@
     document.body.style.overflow = "";
   };
 
+  $("releasePill").addEventListener("click", openModal);
   $("notesBtn").addEventListener("click", openModal);
   $("closeModal").addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => {
@@ -304,6 +392,7 @@
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
 
+  applyTheme(activeTheme);
   applyLanguage();
   loadLatestRelease();
 })();
