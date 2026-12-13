@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><Compile Include="../desktop/Game.cs" Link="Game.cs"/><Compile Include="../desktop/Updater.cs" Link="Updater.cs"/></ItemGroup></Project>

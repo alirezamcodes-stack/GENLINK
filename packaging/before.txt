@@ -1,0 +1,11 @@
+GENLINK 0.5.0   |   Zero Hour Virtual LAN   |   Windows x64   |   By Alireza
+
+What Setup installs:
+- GENLINK desktop launcher + Start Menu & Desktop shortcuts.
+- Dedicated Microsoft-signed TAP-Windows6 virtual LAN adapter ("GENLINK LAN").
+- Automatic LAN broadcast priority (metric 1) and narrowly scoped Windows Firewall allow rules for GENLINK and Zero Hour LAN traffic (UDP 8086-8094 and ICMP on 10.214.73.0/28).
+
+Built for real-world stability:
+- No router port forwarding, static IP or VPS is required.
+- Create room opens a private Cloudflare Quick Tunnel and upgrades automatically to direct encrypted P2P with adaptive anti-packet-loss protection and 2.5-second relay failover.
+- GENLINK backs up your Zero Hour Options.ini before updating the game's LAN IP, and you can restore the original file anytime from Settings.

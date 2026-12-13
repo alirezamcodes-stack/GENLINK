@@ -1,0 +1,37 @@
+GENLINK — Software License & Ownership Notice
+
+Copyright (c) 2026 Alireza (https://github.com/alirezamcodes-stack/GENLINK)
+All Rights Reserved.
+
+1. Ownership
+   GENLINK (including its desktop client source code, visual assets, icons,
+   installer scripts, Go networking engine extensions, and documentation) is
+   created and owned by Alireza.
+
+2. Permitted Use
+   You may download, install, and use official GENLINK releases free of charge
+   for personal, non-commercial private LAN gaming sessions with friends.
+
+3. Restrictions
+   Without prior written permission from the copyright holder (Alireza), you may
+   not redistribute modified builds under the GENLINK name/branding, sell or
+   sublicense the software, or represent it as your own work.
+
+4. Third-Party Open-Source Components
+   GENLINK bundles or links third-party open-source components that remain
+   governed by their own respective licenses (included under `redist/licenses/`
+   and installed alongside the application in `licenses/`):
+   - TAP-Windows6 9.27.0 & tapctl (OpenVPN) — GPLv2 / MIT (matching upstream
+     source tarballs included in `redist/source/`)
+   - cloudflared — Apache License 2.0 (`redist/cloudflare/LICENSE.txt`)
+   - Pion WebRTC & coder/websocket — MIT / ISC (Go module licenses packaged
+     during build)
+   - Vazirmatn Persian font — SIL Open Font License 1.1 (`redist/licenses/Vazirmatn-OFL.txt`)
+   - Microsoft .NET 8 Runtime, Go Runtime, Inno Setup 6 — respective notices in
+     `redist/licenses/`
+
+5. Disclaimer
+   GENLINK is an independent community tool and is not affiliated with,
+   endorsed by, or sponsored by Electronic Arts Inc. No game files are included.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED.

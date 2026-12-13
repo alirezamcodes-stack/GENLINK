@@ -1,0 +1,59 @@
+name: genlink
+services:
+  hub:
+    build: ../network
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      HOST_KEY: ${HOST_KEY:?configure HOST_KEY}
+      TURN_SECRET: ${TURN_SECRET:?configure TURN_SECRET}
+      STUN_URLS: stun:${DOMAIN:?configure DOMAIN}:3478
+      TURN_URLS: turn:${DOMAIN}:3478?transport=udp turn:${DOMAIN}:3478?transport=tcp
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - config:/config
+  relay:
+    image: coturn/coturn:4
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - -n
+      - --log-file=stdout
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-tcp-relay
+      - --no-multicast-peers
+      - --fingerprint
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRET}
+      - --realm=${DOMAIN}
+      - --listening-ip=${PUBLIC_IP:?configure PUBLIC_IP}
+      - --relay-ip=${PUBLIC_IP}
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49559
+      - --user-quota=32
+      - --total-quota=360
+      - --max-bps=512000
+      - --denied-peer-ip=0.0.0.0-0.255.255.255
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=100.64.0.0-100.127.255.255
+      - --denied-peer-ip=127.0.0.0-127.255.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+      - --denied-peer-ip=224.0.0.0-255.255.255.255
+volumes:
+  certificates:
+  config:

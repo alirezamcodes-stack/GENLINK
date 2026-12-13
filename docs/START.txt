@@ -1,0 +1,6 @@
+GENLINK — Zero Hour Virtual LAN (Created by Alireza)
+GitHub & Updates: https://github.com/alirezamcodes-stack/GENLINK
+
+- English documentation: README.md & docs/
+- راهنمای کامل فارسی: docs/INSTALL-FA.md
+- Patch Notes: docs/PATCHNOTES.md

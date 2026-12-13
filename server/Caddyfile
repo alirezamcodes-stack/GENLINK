@@ -1,0 +1,9 @@
+{
+    admin off
+    servers {
+        protocols h1 h2
+    }
+}
+{$DOMAIN} {
+    reverse_proxy 127.0.0.1:8093
+}
