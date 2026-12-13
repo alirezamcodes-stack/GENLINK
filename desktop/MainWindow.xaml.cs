@@ -95,7 +95,8 @@ public partial class MainWindow : Window
 
     CancellationTokenSource? preflightCts, updateCts;
     ReleaseInfo? pendingUpdate;
-    bool updateDownloading, updateChecking;
+    RepoInfo? cachedRepoInfo;
+    bool updateDownloading, updateChecking, repoFetching;
     Inspection inspection = new("", "", false);
     Snapshot current = new();
     Process? engine;
@@ -133,6 +134,7 @@ public partial class MainWindow : Window
         Ini.Text = p?.Ini ?? "";
         HeaderVerText.Text = Updater.CurrentVersionText;
         AboutVerText.Text = Updater.CurrentVersionText;
+        AboutStatLatest.Text = Updater.CurrentVersionText;
 
         ApplyTheme(themeId, save: false);
         SelectSettingsTabIndex(0, animate: false);
@@ -1395,8 +1397,35 @@ public partial class MainWindow : Window
 
     void SettingsClick(object o, RoutedEventArgs e) { SyncAltMouseCheck(); UiFx.ShowModal(SettingsPane, SettingsCard); }
     void CloseSettings(object o, RoutedEventArgs e) => UiFx.HideModal(SettingsPane, SettingsCard);
-    void AboutClick(object o, RoutedEventArgs e) => UiFx.ShowModal(AboutPane, AboutCard);
+    void AboutClick(object o, RoutedEventArgs e) { UiFx.ShowModal(AboutPane, AboutCard); _ = RefreshGitHubInfoAsync(); }
     void CloseAbout(object o, RoutedEventArgs e) => UiFx.HideModal(AboutPane, AboutCard);
+
+    async Task RefreshGitHubInfoAsync()
+    {
+        if (cachedRepoInfo != null) { RenderRepoInfo(cachedRepoInfo); return; }
+        if (repoFetching) return;
+        repoFetching = true;
+        try
+        {
+            var info = await Updater.FetchRepoInfoAsync();
+            if (info != null)
+            {
+                cachedRepoInfo = info;
+                RenderRepoInfo(info);
+            }
+        }
+        finally { repoFetching = false; }
+    }
+
+    void RenderRepoInfo(RepoInfo info)
+    {
+        AboutRepoName.Text = info.FullName;
+        AboutLicensePill.Text = info.LicenseSpdx;
+        AboutStatLicense.Text = info.LicenseName;
+        AboutStatLatest.Text = pendingUpdate?.Tag ?? Updater.CurrentVersionText;
+        var updated = info.UpdatedAt.HasValue ? info.UpdatedAt.Value.LocalDateTime.ToString("yyyy-MM-dd") : "Live";
+        AboutStatUpdated.Text = info.Stars > 0 ? $"★ {info.Stars} · {updated}" : updated;
+    }
 
     // 2-Step First-Run Setup Wizard
     void OpenWizard(int step = 1)
@@ -1475,13 +1504,27 @@ public partial class MainWindow : Window
     {
         try { Process.Start(new ProcessStartInfo(Updater.RepoUrl) { UseShellExecute = true }); } catch { }
     }
+    void OpenWebsite(object o, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(cachedRepoInfo?.Homepage ?? Updater.WebsiteUrl) { UseShellExecute = true }); } catch { }
+    }
+    void OpenIssues(object o, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(Updater.IssuesUrl) { UseShellExecute = true }); } catch { }
+    }
+    void OpenLicenseWeb(object o, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(Updater.LicenseUrl) { UseShellExecute = true }); } catch { }
+    }
     void RefreshUpdateLabels()
     {
         if (pendingUpdate == null)
         {
             UpdatePillBtn.Visibility = Visibility.Collapsed;
+            AboutStatLatest.Text = Updater.CurrentVersionText;
             return;
         }
+        AboutStatLatest.Text = pendingUpdate.Tag;
         UpdatePillBtn.Visibility = Visibility.Visible;
         UpdatePillText.Text = L($"Update {pendingUpdate.Tag}", $"آپدیت {pendingUpdate.Tag}");
         UpdateVersionLine.Text = $"{Updater.CurrentVersionText}  →  {pendingUpdate.Tag}";

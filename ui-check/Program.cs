@@ -98,6 +98,10 @@ class UiTest
             Save(Path.Combine(audit, "ui-settings-theme-fa.png"));
             ((Border)w.FindName("SettingsPane")).Visibility = Visibility.Collapsed;
 
+            var repoType = t.Assembly.GetType("Warfynx.RepoInfo")!;
+            var sampleRepo = Activator.CreateInstance(repoType, "alirezamcodes-stack/GENLINK", "Zero Hour Virtual LAN", "MIT", "MIT License", 12, "https://alirezamcodes-stack.github.io/GENLINK/", (DateTimeOffset?)new DateTimeOffset(2026, 12, 13, 14, 0, 0, TimeSpan.Zero));
+            var mRenderRepo = t.GetMethod("RenderRepoInfo", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            mRenderRepo.Invoke(w, [sampleRepo]);
             ((Border)w.FindName("AboutPane")).Visibility = Visibility.Visible;
             Save(Path.Combine(audit, "ui-about-fa.png"));
             ((Border)w.FindName("AboutPane")).Visibility = Visibility.Collapsed;

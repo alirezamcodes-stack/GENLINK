@@ -21,12 +21,17 @@ record ReleaseInfo(
 
 record UpdateCheckResult(bool UpdateAvailable, ReleaseInfo? Release, string? Error = null);
 record DownloadProgress(long BytesDone, long BytesTotal, int Percent, string StageEn, string StageFa);
+record RepoInfo(string FullName, string Description, string LicenseSpdx, string LicenseName, int Stars, string Homepage, DateTimeOffset? UpdatedAt);
 
 static class Updater
 {
     public const string RepoOwner = "alirezamcodes-stack";
     public const string RepoName = "GENLINK";
     public const string RepoUrl = $"https://github.com/{RepoOwner}/{RepoName}";
+    public const string WebsiteUrl = $"https://{RepoOwner}.github.io/{RepoName}/";
+    public const string IssuesUrl = $"{RepoUrl}/issues";
+    public const string LicenseUrl = $"{RepoUrl}/blob/main/LICENSE";
+    public const string ApiRepoUrl = $"https://api.github.com/repos/{RepoOwner}/{RepoName}";
     public const string ApiLatestUrl = $"https://api.github.com/repos/{RepoOwner}/{RepoName}/releases/latest";
 
     static readonly string[] TrustedHosts = [
@@ -175,6 +180,33 @@ static class Updater
         {
             return new UpdateCheckResult(false, null, ex.Message);
         }
+    }
+
+    public static async Task<RepoInfo?> FetchRepoInfoAsync(CancellationToken ct = default)
+    {
+        try
+        {
+            using var http = CreateHttp(TimeSpan.FromSeconds(8));
+            using var resp = await http.GetAsync(ApiRepoUrl, ct);
+            if (!resp.IsSuccessStatusCode) return null;
+            await using var stream = await resp.Content.ReadAsStreamAsync(ct);
+            using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
+            var r = doc.RootElement;
+            var full = r.TryGetProperty("full_name", out var fn) ? fn.GetString() ?? $"{RepoOwner}/{RepoName}" : $"{RepoOwner}/{RepoName}";
+            var desc = r.TryGetProperty("description", out var ds) ? ds.GetString() ?? "" : "";
+            var stars = r.TryGetProperty("stargazers_count", out var st) ? st.GetInt32() : 0;
+            var home = r.TryGetProperty("homepage", out var hp) && !string.IsNullOrWhiteSpace(hp.GetString()) ? hp.GetString()! : WebsiteUrl;
+            string spdx = "MIT", licName = "MIT License";
+            if (r.TryGetProperty("license", out var lic) && lic.ValueKind == JsonValueKind.Object)
+            {
+                if (lic.TryGetProperty("spdx_id", out var sp) && !string.IsNullOrWhiteSpace(sp.GetString())) spdx = sp.GetString()!;
+                if (lic.TryGetProperty("name", out var ln) && !string.IsNullOrWhiteSpace(ln.GetString())) licName = ln.GetString()!;
+            }
+            DateTimeOffset? updated = null;
+            if (r.TryGetProperty("pushed_at", out var pu) && DateTimeOffset.TryParse(pu.GetString(), out var dt)) updated = dt;
+            return new RepoInfo(full, desc, spdx, licName, stars, home, updated);
+        }
+        catch { return null; }
     }
 
     public static async Task<string> DownloadAndVerifyAsync(ReleaseInfo release, IProgress<DownloadProgress>? progress, CancellationToken ct)

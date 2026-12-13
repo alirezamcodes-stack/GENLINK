@@ -1,5 +1,15 @@
 # GENLINK — Patch Notes (یادداشت تغییرات)
 
+## Version 0.6.2 (2026-12-13)
+
+Repository: `https://github.com/alirezamcodes-stack/GENLINK` · License: **MIT**
+
+- **بازطراحی پنجره‌ی «درباره (About)» با همگام‌سازی زنده از GitHub API (`desktop/Updater.cs`, `desktop/MainWindow.xaml`, `desktop/MainWindow.xaml.cs`):**
+  - دریافت زنده‌ی اطلاعات مخزن مستقیم از GitHub (`License`، `Latest Release`، تاریخ آخرین به‌روزرسانی و `Stars`).
+  - افزودن کارت اختصاصی مخزن گیت‌هاب همراه با دسترسی مستقیم یک‌کلیکی به **صفحه‌ی دانلود آنلاین**، **گزارش مشکل (Issues)**، **متن لایسنس MIT** و **بررسی آپدیت**.
+
+---
+
 ## Version 0.6.1 (2026-12-13)
 
 Repository: `https://github.com/alirezamcodes-stack/GENLINK` · License: **MIT**
