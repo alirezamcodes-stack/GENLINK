@@ -19,7 +19,7 @@ namespace Warfynx;
 record Preferences(
     string Nick, string Server, string Game, string Ini,
     bool Fa, bool Auto, bool Relay, string Port,
-    bool Dedicated = false, bool Windowed = true, bool AutoUpdate = true,
+    bool Dedicated = false, bool Windowed = false, bool AutoUpdate = true,
     string Theme = "ember", bool Quickstart = true, bool Sound = true, bool WizardDone = false);
 
 record Player(int Slot, string Name, string IP, string Path, string Build, int Ping, int Jitter, int Loss, string Faction = "");
@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GENLINK");
     static readonly string LegacyFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WARFYNX LAN");
     static readonly string PrefFile = Path.Combine(Folder, "settings.json");
+    const string DefaultHubDomain = "genlink-hub.onrender.com";
 
     static readonly Brush Emerald = BrushOf(52, 211, 153);
     static readonly Brush EmeraldBg = BrushOf(16, 42, 36);
@@ -126,7 +127,7 @@ public partial class MainWindow : Window
         QuickstartOpt.IsChecked = p?.Quickstart ?? true;
         Relay.IsChecked = p?.Relay ?? false;
         Dedicated.IsChecked = p?.Dedicated ?? false;
-        var win = p?.Windowed ?? true;
+        var win = p?.Windowed ?? false;
         WindowedQuick.IsChecked = win;
         WindowedOpt.IsChecked = win;
         Port.Text = p?.Port ?? "";
@@ -348,7 +349,7 @@ public partial class MainWindow : Window
         ConnectIcon.Data = (Geometry)FindResource(creating ? "IconRadar" : "IconLink");
         Help.Text = home ? L("After the room opens, copy the invitation and share it privately with friends.", "بعد از ساخت اتاق، دعوت‌نامه را کپی کن و خصوصی برای دوستانت بفرست.") :
             creating ? L("Use the domain and host key from your VPS setup.", "دامنه و کلید میزبان را از تنظیمات سرور اختصاصی وارد کن.") :
-            L("Paste the full GL2 / WF2 invitation from your host.", "دعوت‌نامهٔ کامل GL2 یا WF2 را از میزبان جایگذاری کن.");
+            L("Paste the full GL1 / GL2 invitation from your host.", "دعوت‌نامهٔ کامل GL1 یا GL2 را از میزبان جایگذاری کن.");
     }
 
     static readonly double[] Cols = [1.0, 110, 102, 86, 56, 48, 28];
@@ -671,7 +672,9 @@ public partial class MainWindow : Window
 
         Address.Text = online ? s.IP : "—";
         CopyIpButton.IsEnabled = online;
-        SessionModeText.Text = lastHome ? L("Home Tunnel", "تانل محلی") : L("Dedicated VPS", "سرور اختصاصی");
+        SessionModeText.Text = lastHome ? L("Home Tunnel", "تانل محلی") :
+            string.Equals(roomDomain, DefaultHubDomain, StringComparison.OrdinalIgnoreCase) ? L("Frankfurt Hub", "سرور فرانکفورت") :
+            L("Dedicated VPS", "سرور اختصاصی");
 
         var ticket = online ? (s.Invite.StartsWith("GL2-") || s.Invite.StartsWith("WF2-") ? s.Invite : "GL1-" + s.Invite + "@" + roomDomain) : "";
         if (Share.Text != ticket) Share.Text = ticket;
@@ -746,6 +749,16 @@ public partial class MainWindow : Window
         ShowNote(notice);
     }
 
+    (int Width, int Height) PhysicalScreenSize()
+    {
+        double sx = 1.0, sy = 1.0;
+        var m = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformToDevice;
+        if (m.HasValue) { sx = m.Value.M11; sy = m.Value.M22; }
+        int w = (int)Math.Round(SystemParameters.PrimaryScreenWidth * sx);
+        int h = (int)Math.Round(SystemParameters.PrimaryScreenHeight * sy);
+        return (w >= 800 ? w : 1920, h >= 600 ? h : 1080);
+    }
+
     void ConfigureIP(string ip)
     {
         try
@@ -753,7 +766,8 @@ public partial class MainWindow : Window
             if (Game.Running) throw new IOException(L("Close the game before setting the LAN IP.", "برای تنظیم آدرس شبکه، ابتدا بازی را ببند."));
             if (string.IsNullOrWhiteSpace(Ini.Text) || !File.Exists(Ini.Text))
             {
-                Ini.Text = Game.EnsureOptions(Ini.Text, "0.0.0.0", (int)SystemParameters.PrimaryScreenWidth, (int)SystemParameters.PrimaryScreenHeight);
+                var (sw, sh) = PhysicalScreenSize();
+                Ini.Text = Game.EnsureOptions(Ini.Text, "0.0.0.0", sw, sh);
                 Save();
             }
             Game.Apply(Ini.Text, ip); ipApplied = ip; gameNote = "";
@@ -778,8 +792,13 @@ public partial class MainWindow : Window
 
     void ResetStages(bool isCreate, bool isHome)
     {
-        stages[3].En = isCreate ? (isHome ? "Open private Cloudflare tunnel & room" : "Create room on VPS server") : (isHome ? "Connect to host Cloudflare tunnel" : "Connect to VPS signaling server");
-        stages[3].Fa = isCreate ? (isHome ? "ساخت تانل امن Cloudflare و اتاق خصوصی" : "ساخت اتاق روی سرور اختصاصی (VPS)") : (isHome ? "اتصال به تانل میزبان و ورود به اتاق" : "اتصال به سرور اختصاصی و ورود به اتاق");
+        bool cloudHub = !isHome && string.Equals(roomDomain, DefaultHubDomain, StringComparison.OrdinalIgnoreCase);
+        stages[3].En = isCreate
+            ? (isHome ? "Open private Cloudflare tunnel & room" : cloudHub ? "Create room on GENLINK Frankfurt Hub" : "Create room on VPS server")
+            : (isHome ? "Connect to host Cloudflare tunnel" : cloudHub ? "Connect to GENLINK Frankfurt Hub" : "Connect to VPS signaling server");
+        stages[3].Fa = isCreate
+            ? (isHome ? "ساخت تانل امن Cloudflare و اتاق خصوصی" : cloudHub ? "ساخت اتاق روی سرور فرانکفورت GENLINK" : "ساخت اتاق روی سرور اختصاصی (VPS)")
+            : (isHome ? "اتصال به تانل میزبان و ورود به اتاق" : cloudHub ? "اتصال به سرور فرانکفورت و ورود به اتاق" : "اتصال به سرور اختصاصی و ورود به اتاق");
         foreach (var st in stages) { st.State = StageState.Pending; st.DetailEn = ""; st.DetailFa = ""; }
         connectFailed = false; connectErr = ""; autoFixMode = ""; connectPct = 0;
     }
@@ -1023,7 +1042,8 @@ public partial class MainWindow : Window
                     "فایل تانل موقت (cloudflared.exe) پیدا نشد. لطفاً GENLINK را مجدد نصب کنید.");
             }
         }
-        using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(5) };
+        bool cloudHub = !home && string.Equals(domain, DefaultHubDomain, StringComparison.OrdinalIgnoreCase);
+        using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(cloudHub ? 40 : 8) };
         var sw = Stopwatch.StartNew();
         if (!home)
         {
@@ -1031,15 +1051,17 @@ public partial class MainWindow : Window
             {
                 var res = await http.GetStringAsync("https://" + domain + "/health", ct);
                 if (res.Trim() != "ok") return (false, "Bad server response", "پاسخ نامعتبر سرور",
-                    $"VPS server https://{domain}/health returned unexpected response.",
-                    $"سرور اختصاصی {domain} پاسخ معتبر نداد.");
-                return (true, $"VPS online ({sw.ElapsedMilliseconds} ms) ✓", $"سرور در دسترس ({sw.ElapsedMilliseconds} ms) ✓", "", "");
+                    $"Server https://{domain}/health returned unexpected response.",
+                    $"سرور {domain} پاسخ معتبر نداد.");
+                return (true,
+                    cloudHub ? $"Frankfurt Hub online ({sw.ElapsedMilliseconds} ms) ✓" : $"VPS online ({sw.ElapsedMilliseconds} ms) ✓",
+                    cloudHub ? $"سرور فرانکفورت آماده ({sw.ElapsedMilliseconds} ms) ✓" : $"سرور در دسترس ({sw.ElapsedMilliseconds} ms) ✓", "", "");
             }
             catch (Exception ex)
             {
-                return (false, "VPS unreachable", "سرور در دسترس نیست",
-                    $"Cannot reach VPS server https://{domain}: {ex.Message}",
-                    $"اتصال به سرور اختصاصی {domain} برقرار نشد: {ex.Message}");
+                return (false, cloudHub ? "Hub unreachable" : "VPS unreachable", "سرور در دسترس نیست",
+                    $"Cannot reach server https://{domain}: {ex.Message}",
+                    $"اتصال به سرور {domain} برقرار نشد: {ex.Message}");
             }
         }
         foreach (var url in new[] { "https://1.1.1.1/cdn-cgi/trace", "https://cloudflare-dns.com/dns-query?name=trycloudflare.com&type=A" })
@@ -1140,9 +1162,11 @@ public partial class MainWindow : Window
         try
         {
             var input = Endpoint.Text.Trim(); string code = "";
-            bool home = creating ? Dedicated.IsChecked != true : (input.StartsWith("GL2-") || input.StartsWith("WF2-"));
+            bool customVps = Dedicated.IsChecked == true;
+            bool home = !creating && (input.StartsWith("GL2-") || input.StartsWith("WF2-"));
             lastHome = home;
-            if (home) { code = creating ? "" : input; roomDomain = ""; }
+            if (creating && !customVps) { code = ""; roomDomain = DefaultHubDomain; }
+            else if (home) { code = input; roomDomain = ""; }
             else if (!creating)
             {
                 var parts = input.Split('@');
@@ -1152,7 +1176,7 @@ public partial class MainWindow : Window
             }
             else roomDomain = Domain(input);
             if (string.IsNullOrWhiteSpace(Nickname.Text)) throw new FormatException(L("Enter a player name.", "نام بازیکن را وارد کن."));
-            if (creating && !home && Key.Password.Length == 0) throw new FormatException(L("Enter your server host key.", "کلید میزبان سرور را وارد کن."));
+            if (creating && customVps && Key.Password.Length == 0) throw new FormatException(L("Enter your server host key.", "کلید میزبان سرور را وارد کن."));
             var extraPort = Extra();
 
             preflightBusy = true; stopping = false; ipApplied = ""; gameNote = ""; vpnNoteDismissed = false; ShowNote("");
@@ -1183,7 +1207,10 @@ public partial class MainWindow : Window
 
             // Stage 3: Verify internet & components
             curStage = 2;
-            SetStage(2, StageState.Active, "Testing network…", "بررسی دسترسی شبکه…", 46);
+            bool wakingHub = !home && string.Equals(roomDomain, DefaultHubDomain, StringComparison.OrdinalIgnoreCase);
+            SetStage(2, StageState.Active,
+                wakingHub ? "Connecting to Frankfurt Hub…" : "Testing network…",
+                wakingHub ? "اتصال به سرور فرانکفورت GENLINK…" : "بررسی دسترسی شبکه…", 46);
             var net = await CheckNetworkReadinessAsync(home, creating, roomDomain, ct);
             if (!net.Ok)
             {
@@ -1205,7 +1232,7 @@ public partial class MainWindow : Window
                 Create = creating,
                 Invite = code,
                 Password = Password.Password,
-                HostKey = creating && !home ? Key.Password : "",
+                HostKey = creating && customVps ? Key.Password : "",
                 Build = BuildTag(),
                 Faction = themeId,
                 RelayOnly = Relay.IsChecked == true,
@@ -1482,7 +1509,8 @@ public partial class MainWindow : Window
     {
         try
         {
-            var path = Game.EnsureOptions(Ini.Text, "0.0.0.0", (int)SystemParameters.PrimaryScreenWidth, (int)SystemParameters.PrimaryScreenHeight);
+            var (sw, sh) = PhysicalScreenSize();
+            var path = Game.EnsureOptions(Ini.Text, "0.0.0.0", sw, sh);
             Ini.Text = path;
             SyncAltMouseCheck();
             RefreshWizardStatus();
@@ -1743,7 +1771,8 @@ public partial class MainWindow : Window
             if (Game.Running) throw new IOException(L("Close Zero Hour before changing Options.ini.", "قبل از تغییر Options.ini ابتدا بازی را ببند."));
             if (!File.Exists(Ini.Text))
             {
-                Ini.Text = Game.EnsureOptions(Ini.Text, "0.0.0.0", (int)SystemParameters.PrimaryScreenWidth, (int)SystemParameters.PrimaryScreenHeight);
+                var (sw, sh) = PhysicalScreenSize();
+                Ini.Text = Game.EnsureOptions(Ini.Text, "0.0.0.0", sw, sh);
                 Save();
             }
             var on = AltMouseOpt.IsChecked == true;
@@ -1764,7 +1793,8 @@ public partial class MainWindow : Window
             if (Game.Running) throw new IOException(L("Close Zero Hour before updating graphics settings.", "قبل از اعمال تنظیمات گرافیکی ابتدا بازی را ببند."));
             if (!File.Exists(Ini.Text))
             {
-                Ini.Text = Game.EnsureOptions(Ini.Text, "0.0.0.0", (int)SystemParameters.PrimaryScreenWidth, (int)SystemParameters.PrimaryScreenHeight);
+                var (sw, sh) = PhysicalScreenSize();
+                Ini.Text = Game.EnsureOptions(Ini.Text, "0.0.0.0", sw, sh);
                 Save();
             }
             Game.ApplyQualityPreset(Ini.Text);
@@ -1778,7 +1808,8 @@ public partial class MainWindow : Window
         {
             if (Game.Running) throw new IOException(L("Close Zero Hour before repairing Options.ini / Network.ini.", "قبل از تعمیر فایل‌های تنظیمات، بازی را ببند."));
             var targetIp = current.State == "Online" && current.IP != "" ? current.IP : "0.0.0.0";
-            var path = Game.EnsureOptions(Ini.Text, targetIp, (int)SystemParameters.PrimaryScreenWidth, (int)SystemParameters.PrimaryScreenHeight);
+            var (sw, sh) = PhysicalScreenSize();
+            var path = Game.EnsureOptions(Ini.Text, targetIp, sw, sh);
             Ini.Text = path;
             if (current.State == "Online" && current.IP != "") { Game.Apply(path, current.IP); ipApplied = current.IP; gameNote = ""; }
             var cleared = Game.ClearNetworkCache(path);
@@ -1875,10 +1906,12 @@ public partial class MainWindow : Window
             sb.AppendLine("New-NetFirewallRule -DisplayName 'GENLINK LAN Game ICMP' -Direction Inbound -Action Allow -Protocol ICMPv4 -IcmpType 8 -RemoteAddress 10.214.73.0/28 -Profile Any -Enabled True | Out-Null");
             if (gameExe != "")
             {
+                sb.AppendLine($"Get-NetFirewallApplicationFilter | Where-Object {{ $_.Program -eq {PsQuote(gameExe)} }} | Get-NetFirewallRule | Where-Object {{ $_.Action -eq 'Block' }} | Remove-NetFirewallRule");
                 sb.AppendLine($"New-NetFirewallRule -DisplayName 'GENLINK LAN Generals' -Direction Inbound -Action Allow -Program {PsQuote(gameExe)} -Profile Any -Enabled True | Out-Null");
             }
             if (gameDat != "")
             {
+                sb.AppendLine($"Get-NetFirewallApplicationFilter | Where-Object {{ $_.Program -eq {PsQuote(gameDat)} }} | Get-NetFirewallRule | Where-Object {{ $_.Action -eq 'Block' }} | Remove-NetFirewallRule");
                 sb.AppendLine($"New-NetFirewallRule -DisplayName 'GENLINK LAN GameDat' -Direction Inbound -Action Allow -Program {PsQuote(gameDat)} -Profile Any -Enabled True | Out-Null");
             }
             var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(sb.ToString()));
@@ -1935,18 +1968,18 @@ public partial class MainWindow : Window
                 foreach (var p in current.Players!) text.AppendLine($"  #{p.Slot}  {p.IP,-14}  {p.Path,-11}  {(p.Ping >= 0 ? p.Ping + " ms" : "—"),-8}  {p.Faction,-5}  {p.Build}");
             }
             text.AppendLine();
-            var domain = creating ? Endpoint.Text : Endpoint.Text.Split('@').Last();
-            if (creating && Dedicated.IsChecked != true || !creating && (Endpoint.Text.StartsWith("GL2-") || Endpoint.Text.StartsWith("WF2-")))
+            var domain = creating ? (Dedicated.IsChecked == true ? Endpoint.Text : DefaultHubDomain) : Endpoint.Text.Split('@').Last();
+            if (!creating && (Endpoint.Text.StartsWith("GL2-") || Endpoint.Text.StartsWith("WF2-")))
             {
                 text.AppendLine("Mode          : Home hosting (Cloudflare Quick Tunnel)");
                 text.AppendLine("Status        : " + StateText.Text);
             }
             else if (domain != "")
             {
-                using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(5) };
+                using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(15) };
                 var watch = Stopwatch.StartNew();
                 var result = await http.GetStringAsync("https://" + Domain(domain) + "/health");
-                text.AppendLine("VPS HTTPS     : " + (result.Trim() == "ok" ? watch.ElapsedMilliseconds + " ms" : "Unexpected response"));
+                text.AppendLine((string.Equals(domain, DefaultHubDomain, StringComparison.OrdinalIgnoreCase) ? "Frankfurt Hub : " : "VPS HTTPS     : ") + (result.Trim() == "ok" ? watch.ElapsedMilliseconds + " ms" : "Unexpected response"));
             }
             else text.AppendLine("Mode          : VPS (enter domain to test HTTPS)");
         }

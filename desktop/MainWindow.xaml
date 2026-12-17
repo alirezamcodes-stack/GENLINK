@@ -168,7 +168,7 @@
           <Border x:Name="HostBanner" Background="#101724" BorderBrush="#1E293D" BorderThickness="1" CornerRadius="10" Padding="12,9" Margin="0,14,0,2">
            <StackPanel Orientation="Horizontal">
             <Ellipse Width="7" Height="7" Fill="{StaticResource Emerald}" Margin="0,0,9,0" VerticalAlignment="Center"/>
-            <TextBlock Tag="Auto Cloudflare tunnel · Direct P2P · No port forwarding|تانل خودکار + اتصال مستقیم · بدون باز کردن پورت" FontSize="11.5" Foreground="{StaticResource Dim}" TextWrapping="Wrap"/>
+            <TextBlock Tag="GENLINK Frankfurt Hub · Direct P2P + WSS Relay|سرور فرانکفورت GENLINK · اتصال مستقیم + رله پشتیبان" FontSize="11.5" Foreground="{StaticResource Dim}" TextWrapping="Wrap"/>
            </StackPanel>
           </Border>
 

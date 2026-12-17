@@ -1,4 +1,4 @@
-GENLINK 0.9.2   |   Zero Hour Virtual LAN   |   MIT License   |   github.com/alirezamcodes-stack/GENLINK
+GENLINK 0.9.3   |   Zero Hour Virtual LAN   |   MIT License   |   github.com/alirezamcodes-stack/GENLINK
 
 What Setup installs:
 - GENLINK desktop launcher + Start Menu & Desktop shortcuts.
