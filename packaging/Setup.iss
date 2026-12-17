@@ -1,8 +1,8 @@
 ﻿[Setup]
 AppId=GENLINK.LAN.1
 AppName=GENLINK
-AppVersion=0.9.3
-AppVerName=GENLINK 0.9.3
+AppVersion=0.9.4
+AppVerName=GENLINK 0.9.4
 AppPublisher=GENLINK
 AppPublisherURL=https://alirezamcodes-stack.github.io/GENLINK/
 AppSupportURL=https://github.com/alirezamcodes-stack/GENLINK/issues
@@ -431,7 +431,7 @@ begin
   RightW := WizardForm.ClientWidth - RightL - ScaleX(24);
 
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(24), RightW, ScaleY(18),
-    'ZERO HOUR VIRTUAL LAN  ·  v0.9.3', 8, COL_EMBER, True, False);
+    'ZERO HOUR VIRTUAL LAN  ·  v0.9.4', 8, COL_EMBER, True, False);
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(46), RightW, ScaleY(32),
     'Welcome to GENLINK', 17, COL_TEXT, True, False);
   MakeLabel(WizardForm.WelcomePage, RightL, ScaleY(84), RightW, ScaleY(44),

@@ -512,7 +512,7 @@ func (p *link) useDirect(now time.Time, home bool) bool {
 	}
 	return true
 }
-func (p *link) path() string {
+func (p *link) path(home bool) string {
 	if p.ready() && !p.preferRelay {
 		pair, e := p.pc.SCTP().Transport().ICETransport().GetSelectedCandidatePair()
 		if e == nil && pair != nil {
@@ -523,7 +523,10 @@ func (p *link) path() string {
 		}
 	}
 	if p.viaHost && time.Since(p.lastAck) < 6*time.Second {
-		return "Host relay"
+		if home {
+			return "Host relay"
+		}
+		return "Relay"
 	}
 	return "Connecting"
 }
@@ -643,7 +646,7 @@ func (m *mesh) report() {
 			ping = -1
 			jitter = -1
 		}
-		v.Players = append(v.Players, Player{p.who, IP(p.who.Slot).String(), p.path(), ping, jitter, p.loss()})
+		v.Players = append(v.Players, Player{p.who, IP(p.who.Slot).String(), p.path(m.Home), ping, jitter, p.loss()})
 	}
 	sort.Slice(v.Players, func(i, j int) bool { return v.Players[i].Slot < v.Players[j].Slot })
 	m.Report(v)

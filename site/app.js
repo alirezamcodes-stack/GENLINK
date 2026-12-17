@@ -52,7 +52,7 @@
       s1Title: "نصب سریع",
       s1Desc: "نصاب GENLINK-Setup.exe را اجرا کنید تا کارت شبکه‌ی مجازی خودکار آماده شود.",
       s2Title: "ساخت یا ورود به اتاق",
-      s2Desc: "میزبان اتاق می‌سازد و کد دعوت‌نامه‌ی GL2 را برای دوستانش می‌فرستد.",
+      s2Desc: "میزبان اتاق می‌سازد و کد دعوت‌نامه‌ی GL1 را برای دوستانش می‌فرستد.",
       s3Title: "اجرای زیرو آور",
       s3Desc: "روی اجرای زیرو آور بزنید و از منوی Multiplayer → Network وارد لابی شوید.",
       builtBy: "ساخته‌شده توسط",
@@ -111,7 +111,7 @@
       s1Title: "Quick Install",
       s1Desc: "Run GENLINK-Setup.exe to configure the signed virtual LAN adapter automatically.",
       s2Title: "Create or Join Room",
-      s2Desc: "Host creates a private room and shares the GL2 invite code with friends.",
+      s2Desc: "Host creates a private room and shares the GL1 invite code with friends.",
       s3Title: "Launch Zero Hour",
       s3Desc: "Click Launch Zero Hour and open Multiplayer → Network to see your squad.",
       builtBy: "Built by",
@@ -141,8 +141,8 @@
   } catch {}
 
   let releaseData = {
-    tag: "v0.9.2",
-    name: "GENLINK v0.9.2",
+    tag: "v0.9.4",
+    name: "GENLINK v0.9.4",
     body: "",
     date: "",
     pageUrl: `https://github.com/${OWNER}/${REPO}/releases/latest`,

@@ -153,8 +153,8 @@ func TestConnectPreservesPeerState(t *testing.T) {
 	if m.peers[2] != p {
 		t.Fatal("connect replaced peer link instead of preserving relay state")
 	}
-	if p.ping != 42 || !p.lastAck.Equal(now) || p.path() != "Host relay" || len(p.flows) != 1 {
-		t.Fatalf("peer relay state wiped: ping=%d path=%s flows=%d", p.ping, p.path(), len(p.flows))
+	if p.ping != 42 || !p.lastAck.Equal(now) || p.path(true) != "Host relay" || p.path(false) != "Relay" || len(p.flows) != 1 {
+		t.Fatalf("peer relay state wiped: ping=%d path=%s flows=%d", p.ping, p.path(true), len(p.flows))
 	}
 }
 func TestRejoinAfterCrash(t *testing.T) {

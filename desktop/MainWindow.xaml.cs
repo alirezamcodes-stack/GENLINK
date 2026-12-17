@@ -1057,11 +1057,22 @@ public partial class MainWindow : Window
                     cloudHub ? $"Frankfurt Hub online ({sw.ElapsedMilliseconds} ms) ✓" : $"VPS online ({sw.ElapsedMilliseconds} ms) ✓",
                     cloudHub ? $"سرور فرانکفورت آماده ({sw.ElapsedMilliseconds} ms) ✓" : $"سرور در دسترس ({sw.ElapsedMilliseconds} ms) ✓", "", "");
             }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                return (false, cloudHub ? "Hub timed out" : "Server timed out", "پاسخ سرور دیر شد",
+                    cloudHub
+                        ? $"GENLINK Frankfurt Hub ({domain}) took too long to wake up or respond. Wait 10 seconds and click Retry."
+                        : $"Server https://{domain} timed out. Check your internet connection and retry.",
+                    cloudHub
+                        ? "سرور فرانکفورت GENLINK دیر پاسخ داد (ممکن است در حال بیدار شدن باشد یا اینترنت شما اختلال داشته باشد). ۱۰ ثانیه صبر کنید و «تلاش مجدد» بزنید."
+                        : $"سرور {domain} در زمان مقرر پاسخ نداد. اینترنت خود را بررسی کرده و دوباره تلاش کنید.");
+            }
+            catch (OperationCanceledException) { throw; }
             catch (Exception ex)
             {
                 return (false, cloudHub ? "Hub unreachable" : "VPS unreachable", "سرور در دسترس نیست",
-                    $"Cannot reach server https://{domain}: {ex.Message}",
-                    $"اتصال به سرور {domain} برقرار نشد: {ex.Message}");
+                    $"Cannot reach https://{domain} ({ex.Message}). Check internet, DNS (1.1.1.1), or VPN.",
+                    $"اتصال به سرور {domain} برقرار نشد ({ex.Message}). اینترنت، DNS (1.1.1.1) یا وضعیت VPN را بررسی کنید.");
             }
         }
         foreach (var url in new[] { "https://1.1.1.1/cdn-cgi/trace", "https://cloudflare-dns.com/dns-query?name=trycloudflare.com&type=A" })
@@ -1093,14 +1104,32 @@ public partial class MainWindow : Window
         if (low.Contains("overlaps"))
             return (1, raw, $"تداخل آدرس 10.214.73.0/28 با کارت شبکه دیگر ({raw})", "");
         if (low.Contains("open dedicated tap") || low.Contains("adapter not found") || low.Contains("create its tap"))
-            return (1, raw, $"مشکل در باز کردن کارت شبکه مجازی ({raw})", "net-fix");
+            return (1, raw, $"کارت شبکه‌ی مجازی GENLINK LAN باز نشد یا غیرفعال است ({raw}). روی «رفع خودکار» بزنید.", "net-fix");
         if (low.Contains("no dhcp address"))
             return (4, raw, "ویندوز آدرس IPv4 خودکار به کارت شبکه GENLINK LAN اختصاص نداد. مطمئن شوید IPv4 کارت شبکه روی Automatic (DHCP) است.", "net-fix");
-        if (low.Contains("cloudflare") || low.Contains("tunnel") || low.Contains("unreachable"))
-            return (3, raw, $"خطا در ساخت یا برقراری ارتباط با تانل Cloudflare ({raw})", "");
-        if (low.Contains("password") || low.Contains("expired") || low.Contains("invitation") || low.Contains("room full") || low.Contains("locked") || low.Contains("host closed") || low.Contains("removed by host"))
-            return (3, raw, $"اتصال توسط اتاق رد شد: {raw}", "");
-        return (activeStage, raw, raw, "");
+        if (low.Contains("host closed"))
+            return (3, "Host closed the room. Ask the host for a new invitation.", "اتاق توسط میزبان بسته شد — برای بازی مجدد کد دعوت‌نامه‌ی جدید بگیرید.", "");
+        if (low.Contains("removed by host"))
+            return (3, "You were removed from the room by the host.", "شما توسط میزبان از اتاق حذف شدید.", "");
+        if (low.Contains("locked"))
+            return (3, "Room is locked after a player removal. The host needs to create a new room.", "اتاق بعد از حذف بازیکن قفل شده است — میزبان باید اتاق جدید بسازد.", "");
+        if (low.Contains("room full"))
+            return (3, "Room is full (8/8 players) or the reconnect window expired.", "ظرفیت اتاق پر است (حداکثر ۸ بازیکن) یا زمان اتصال مجدد تمام شده.", "");
+        if (low.Contains("ethernet address already in room"))
+            return (3, "This PC is already registered in the room. Wait 5 seconds and click Retry.", "این سیستم همین الان در اتاق ثبت شده است — ۵ ثانیه صبر کنید و «تلاش مجدد» بزنید.", "");
+        if (low.Contains("expired") || low.Contains("incorrect invitation") || low.Contains("password"))
+            return (3, "Room expired, invalid invite code, or wrong room password. Request a fresh invite from the host.", "اتاق منقضی شده، کد دعوت‌نامه اشتباه است یا رمز اتاق همخوانی ندارد — کد جدید از میزبان بگیرید.", "");
+        if (low.Contains("invalid home invitation") || low.Contains("26-character"))
+            return (3, "Incomplete or invalid invite code. Copy and paste the full GL1-... code.", "کد دعوت‌نامه ناقص یا اشتباه است — کل کد (GL1-...) را کامل کپی و جایگذاری کنید.", "");
+        if (low.Contains("creation denied"))
+            return (3, "Room creation was rejected by the server. Check your Host Key or server capacity.", "ساخت اتاق توسط سرور رد شد — کلید میزبان (Host Key) یا ظرفیت سرور را بررسی کنید.", "");
+        if (low.Contains("no such host") || low.Contains("lookup"))
+            return (3, $"DNS lookup failed ({raw}). Try setting DNS to 1.1.1.1 or 8.8.8.8 and retry.", $"خطای DNS: آدرس سرور پیدا نشد ({raw}). DNS سیستم را روی 1.1.1.1 یا 8.8.8.8 بگذارید و دوباره تلاش کنید.", "");
+        if (low.Contains("cloudflare") || low.Contains("tunnel"))
+            return (3, $"Legacy Cloudflare tunnel failed ({raw}). Update both host and guests to the latest GENLINK version.", $"خطا در تانل قدیمی Cloudflare ({raw}) — میزبان و مهمان هر دو به آخرین نسخه آپدیت کنند تا از سرور فرانکفورت استفاده شود.", "");
+        if (low.Contains("timeout") || low.Contains("deadline exceeded") || low.Contains("eof") || low.Contains("connection reset") || low.Contains("refused") || low.Contains("unreachable"))
+            return (3, $"Connection to the server was interrupted or blocked ({raw}). Wait a few seconds and click Retry.", $"اتصال به سرور در میانه‌ی مسیر قطع یا مسدود شد ({raw}) — چند ثانیه صبر کرده و «تلاش مجدد» بزنید.", "");
+        return (activeStage, raw, $"خطای اتصال: {raw}", "");
     }
 
     async void AutoFixConnectError(object o, RoutedEventArgs e)
