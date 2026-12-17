@@ -22,7 +22,7 @@ record Preferences(
     string Nick, string Server, string Game, string Ini,
     bool Fa, bool Auto, bool Relay, string Port,
     bool Dedicated = false, bool Windowed = false, bool AutoUpdate = true,
-    string Theme = "ember", bool Quickstart = true, bool Sound = true, bool WizardDone = false, bool Snow = true);
+    string Theme = "ember", bool Quickstart = true, bool Sound = true, bool WizardDone = false, bool? Snow = null);
 
 record Player(int Slot, string Name, string IP, string Path, string Build, int Ping, int Jitter, int Loss, string Faction = "");
 record Snapshot(string State = "", string Detail = "", string Invite = "", string IP = "", int Slot = 0, bool Locked = false, Player[]? Players = null, ulong Sent = 0, ulong Received = 0, ulong Dropped = 0);
@@ -225,6 +225,7 @@ public partial class MainWindow : Window
         Themes.Apply(themeId);
         var t = ActiveTheme;
         ThemeQuickText.Text = t.Tag;
+        if (SideThemeLabel != null) SideThemeLabel.Text = t.Tag;
         HighlightThemeCards();
         UpdateMode();
         SelectSettingsTabIndex(settingsTab, animate: false);
@@ -237,7 +238,8 @@ public partial class MainWindow : Window
         var cards = new (Button Btn, string Id)[]
         {
             (ThemeCardEmber, "ember"), (ThemeCardUsa, "usa"), (ThemeCardChina, "china"), (ThemeCardGla, "gla"),
-            (WizThemeEmber, "ember"), (WizThemeUsa, "usa"), (WizThemeChina, "china"), (WizThemeGla, "gla")
+            (WizThemeEmber, "ember"), (WizThemeUsa, "usa"), (WizThemeChina, "china"), (WizThemeGla, "gla"),
+            (SideThemeEmber, "ember"), (SideThemeUsa, "usa"), (SideThemeChina, "china"), (SideThemeGla, "gla")
         };
         foreach (var (btn, id) in cards)
         {
@@ -336,24 +338,28 @@ public partial class MainWindow : Window
         snowFlakes.Clear();
         SnowCanvas.Children.Clear();
         var rng = new Random(20261225);
-        var snowBrush = BrushOf(226, 240, 255);
-        for (int i = 0; i < 22; i++)
+        var softFlake = new RadialGradientBrush(Color.FromArgb(245, 240, 248, 255), Color.FromArgb(0, 186, 230, 253));
+        softFlake.Freeze();
+        var crispFlake = BrushOf(232, 244, 255);
+        for (int i = 0; i < 38; i++)
         {
-            var sz = 2.0 + rng.NextDouble() * 2.6;
+            var depth = i % 3; // 0: distant subtle, 1: mid, 2: foreground soft
+            var sz = depth == 0 ? 1.8 + rng.NextDouble() * 1.2 : depth == 1 ? 2.8 + rng.NextDouble() * 1.6 : 4.2 + rng.NextDouble() * 2.2;
             var dot = new Ellipse
             {
-                Width = sz, Height = sz, Fill = snowBrush,
-                Opacity = 0.14 + rng.NextDouble() * 0.24,
+                Width = sz, Height = sz,
+                Fill = depth == 2 ? softFlake : crispFlake,
+                Opacity = depth == 0 ? 0.22 + rng.NextDouble() * 0.16 : depth == 1 ? 0.36 + rng.NextDouble() * 0.22 : 0.45 + rng.NextDouble() * 0.28,
                 IsHitTestVisible = false
             };
             var f = new Flake
             {
                 Dot = dot,
                 X = rng.NextDouble() * 1120,
-                Y = rng.NextDouble() * 720,
-                Speed = 0.45 + rng.NextDouble() * 0.85,
+                Y = rng.NextDouble() * 740,
+                Speed = depth == 0 ? 0.35 + rng.NextDouble() * 0.35 : depth == 1 ? 0.65 + rng.NextDouble() * 0.55 : 0.95 + rng.NextDouble() * 0.7,
                 Phase = rng.NextDouble() * Math.PI * 2,
-                Drift = 0.22 + rng.NextDouble() * 0.45,
+                Drift = 0.25 + rng.NextDouble() * 0.48,
                 Size = sz
             };
             Canvas.SetLeft(dot, f.X);
@@ -364,16 +370,16 @@ public partial class MainWindow : Window
         snowTimer.Tick += (_, _) =>
         {
             if (!snowEnabled || WindowState == WindowState.Minimized || !IsVisible) return;
-            double w = SnowCanvas.ActualWidth > 100 ? SnowCanvas.ActualWidth : 1080;
-            double h = SnowCanvas.ActualHeight > 100 ? SnowCanvas.ActualHeight : 690;
-            snowTick += 0.035;
+            double w = SnowCanvas.ActualWidth > 100 ? SnowCanvas.ActualWidth : 1120;
+            double h = SnowCanvas.ActualHeight > 100 ? SnowCanvas.ActualHeight : 756;
+            snowTick += 0.032;
             foreach (var f in snowFlakes)
             {
                 f.Y += f.Speed;
                 f.X += Math.Sin(snowTick + f.Phase) * f.Drift;
-                if (f.Y > h + 6) { f.Y = -6; f.X = (f.X + w * 0.37) % w; }
-                if (f.X < -6) f.X = w + 4;
-                else if (f.X > w + 6) f.X = -4;
+                if (f.Y > h + 8) { f.Y = -8; f.X = (f.X + w * 0.37) % w; }
+                if (f.X < -8) f.X = w + 6;
+                else if (f.X > w + 8) f.X = -6;
                 Canvas.SetLeft(f.Dot, f.X);
                 Canvas.SetTop(f.Dot, f.Y);
             }
@@ -384,8 +390,13 @@ public partial class MainWindow : Window
     void ApplySnowVisual()
     {
         if (SnowCanvas != null) SnowCanvas.Visibility = snowEnabled ? Visibility.Visible : Visibility.Collapsed;
+        if (WinterFrostLine != null) WinterFrostLine.Visibility = snowEnabled ? Visibility.Visible : Visibility.Collapsed;
         if (SnowIcon != null) SnowIcon.Foreground = snowEnabled ? BrushOf(147, 197, 253) : Muted;
-        if (SnowToggleBtn != null) SnowToggleBtn.ToolTip = L(snowEnabled ? "Winter snow: ON" : "Winter snow: OFF", snowEnabled ? "برف زمستانی: روشن" : "برف زمستانی: خاموش");
+        if (SnowToggleBtn != null)
+        {
+            SnowToggleBtn.Background = snowEnabled ? BrushOf(19, 34, 54) : Brushes.Transparent;
+            SnowToggleBtn.ToolTip = L(snowEnabled ? "Winter snow: ON" : "Winter snow: OFF", snowEnabled ? "برف زمستانی: روشن" : "برف زمستانی: خاموش");
+        }
         if (snowEnabled) snowTimer.Start(); else snowTimer.Stop();
     }
 
@@ -552,12 +563,25 @@ public partial class MainWindow : Window
             Grid.SetColumn(kick, 6); row.Children.Add(kick);
         }
 
+        var factionAccent = BrushOf(Themes.Get(fId).Primary);
+        var outer = new DockPanel();
+        outer.Children.Add(new Border
+        {
+            Width = 3, Height = 22, CornerRadius = new CornerRadius(1.5),
+            Background = factionAccent, VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(0, 0, 12, 0)
+        });
+        outer.Children.Add(row);
+
         return new Border
         {
-            Background = Brushes.Transparent,
-            BorderBrush = BrushOf(29, 33, 43),
-            BorderThickness = new Thickness(0, 0, 0, 1),
-            Child = row
+            Background = BrushOf(20, 24, 34),
+            BorderBrush = BrushOf(30, 36, 50),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(9),
+            Padding = new Thickness(12, 0, 12, 0),
+            Margin = new Thickness(0, 5, 0, 0),
+            Child = outer
         };
     }
 
@@ -777,6 +801,13 @@ public partial class MainWindow : Window
             mismatch ? L("Game files differ between players — check patch and mods.", "فایل‌های بازی با دوستانت فرق دارد — نسخه و مودها را چک کن.") :
             version + genToolTag + (inspection.Mods ? L("  ·  Mod detected", "  ·  مود تشخیص داده شد") : "") +
             (!File.Exists(Ini.Text) ? L("  ·  Options.ini auto-created on connect", "  ·  Options.ini خودکار ساخته می‌شود") : "");
+        if (DashGameVal != null)
+        {
+            DashGameVal.Text = !Launch.IsEnabled ? L("Game not selected", "مسیر بازی تنظیم نشده") :
+                inspection.HasGenTool ? L("Detected · GenTool ✓", "شناسایی شد · GenTool ✓") :
+                L("Detected · Ready", "شناسایی شد · آماده اجرا");
+        }
+        if (DashGameDot != null) DashGameDot.Fill = Launch.IsEnabled ? Emerald : Amber;
         GameStatus.Foreground = serialDupe || mismatch || inspection.Mods ? Amber : Dim;
 
         if (ipApplied != "")

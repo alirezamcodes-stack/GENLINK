@@ -1,8 +1,8 @@
 ﻿[Setup]
 AppId=GENLINK.LAN.1
 AppName=GENLINK
-AppVersion=0.9.6
-AppVerName=GENLINK 0.9.6
+AppVersion=0.9.7
+AppVerName=GENLINK 0.9.7
 AppPublisher=GENLINK
 AppPublisherURL=https://alirezamcodes-stack.github.io/GENLINK/
 AppSupportURL=https://github.com/alirezamcodes-stack/GENLINK/issues

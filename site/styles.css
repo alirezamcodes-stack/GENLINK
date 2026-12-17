@@ -28,15 +28,15 @@
 }
 
 :root {
-  --bg: #070a0f;
-  --surface: #0c1018;
-  --surface-elev: #111622;
-  --hairline: rgba(255, 255, 255, 0.075);
-  --hairline-strong: rgba(255, 255, 255, 0.14);
-  --text: #f3f6fb;
-  --dim: #95a2b8;
-  --muted: #606d85;
-  --emerald: #34d399;
+  --bg: #0a0c10;
+  --surface: #10131a;
+  --surface-elev: #141822;
+  --hairline: #1f2430;
+  --hairline-strong: #2d3548;
+  --text: #f2f4f8;
+  --dim: #9aa3b2;
+  --muted: #666f80;
+  --emerald: #2ecc8b;
 
   /* Default Faction Theme: Ember Tactical */
   --accent: #ff8a3d;
@@ -134,59 +134,56 @@ body {
   position: relative;
 }
 
-/* Signature Top Accent Hairline (matches desktop app) */
+/* Signature Top Hairline (Winter Frost Rim when snow is ON, Faction Rim when OFF — 1:1 with Desktop App) */
 .top-hairline {
   position: fixed;
   top: 0;
   inset-inline: 0;
-  height: 1px;
+  height: 1.5px;
   z-index: 40;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 5%, rgba(var(--accent-rgb), 0.7) 50%, transparent 95%);
+  background: linear-gradient(90deg, transparent 5%, rgba(var(--accent-rgb), 0.55) 50%, transparent 95%);
   transition: background 0.4s ease;
 }
 
-/* Whisper-quiet Tactical Blueprint Grid */
-.bg-grid {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -2;
-  background-image: radial-gradient(rgba(165, 186, 224, 0.13) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 75% 58% at 50% 18%, #000 18%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 18%, #000 18%, transparent 100%);
+html[data-snow="on"] .top-hairline {
+  background: linear-gradient(90deg, transparent 5%, rgba(147, 197, 253, 0.6) 35%, rgba(224, 242, 254, 0.85) 50%, rgba(147, 197, 253, 0.6) 65%, transparent 95%);
 }
 
-/* Ambient Top Aurora */
+/* Removed AI-style dot grid to match native desktop matte obsidian */
+.bg-grid {
+  display: none;
+}
+
+/* Restrained Ambient Top Wash (1:1 with desktop HeroGlowBrush) */
 .bg-aurora {
   position: fixed;
-  top: -220px;
+  top: -200px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(920px, 120vw);
-  height: 540px;
+  width: min(860px, 115vw);
+  height: 460px;
   pointer-events: none;
   z-index: -1;
   background: radial-gradient(
     ellipse at center,
-    rgba(var(--accent-rgb), 0.16) 0%,
-    rgba(var(--accent-rgb), 0.045) 42%,
+    rgba(var(--accent-rgb), 0.12) 0%,
+    rgba(var(--accent-rgb), 0.03) 45%,
     transparent 70%
   );
-  filter: blur(24px);
+  filter: blur(22px);
   transition: background 0.45s ease;
 }
 
-/* Subtle Winter Snowfall Layer */
+/* Multi-Depth Winter Snowfall Layer (matches desktop SnowCanvas) */
 .bg-snow {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.72;
+  z-index: 15;
+  opacity: 0.88;
   transition: opacity 0.35s ease;
 }
 
@@ -195,13 +192,16 @@ body {
 }
 
 .snow-btn {
-  padding: 5px 8px;
+  padding: 5px 9px;
+  border-radius: 6px;
   font-size: 0.9rem;
   color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .snow-btn.is-on {
   color: #93c5fd;
+  background: #132236;
 }
 
 .winter-flake {
@@ -222,7 +222,7 @@ body {
   z-index: 30;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(7, 10, 15, 0.72);
+  background: rgba(12, 14, 20, 0.82);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -244,7 +244,7 @@ body {
 
 .brand-logo {
   display: block;
-  filter: drop-shadow(0 3px 10px rgba(var(--accent-rgb), 0.25));
+  border-radius: 6px;
   transition: transform 0.22s var(--ease);
 }
 
@@ -572,13 +572,12 @@ html[dir="ltr"] .release-pill:hover .pill-arrow {
 
 .app-frame {
   position: relative;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(16, 21, 32, 0.92) 0%, rgba(10, 14, 22, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: #10131a;
+  border: 1px solid #232836;
   box-shadow:
-    0 32px 80px rgba(0, 0, 0, 0.62),
-    0 0 0 1px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 28px 70px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
@@ -693,14 +692,27 @@ html[dir="ltr"] .release-pill:hover .pill-arrow {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  border-radius: 9px;
+  background: #141822;
+  border: 1px solid #1e2432;
 }
 
 .roster-row:last-child {
-  border-bottom: none;
-  padding-bottom: 2px;
+  margin-bottom: 0;
 }
+
+.faction-bar {
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.faction-bar.bar-ember { background: #ff8a3d; }
+.faction-bar.bar-usa { background: #3b82f6; }
+.faction-bar.bar-china { background: #ef4444; }
+.faction-bar.bar-gla { background: #10b981; }
 
 .roster-player {
   display: inline-flex;

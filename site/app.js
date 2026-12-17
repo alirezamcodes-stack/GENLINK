@@ -141,8 +141,8 @@
   } catch {}
 
   let releaseData = {
-    tag: "v0.9.6",
-    name: "GENLINK v0.9.6",
+    tag: "v0.9.7",
+    name: "GENLINK v0.9.7",
     body: "",
     date: "",
     pageUrl: `https://github.com/${OWNER}/${REPO}/releases/latest`,
@@ -435,6 +435,7 @@
       raf = requestAnimationFrame(draw);
     };
     const syncSnow = () => {
+      document.documentElement.dataset.snow = snowOn ? "on" : "off";
       snowCanvas.classList.toggle("is-off", !snowOn);
       if (snowToggle) snowToggle.classList.toggle("is-on", snowOn);
       if (snowOn && !raf) raf = requestAnimationFrame(draw);

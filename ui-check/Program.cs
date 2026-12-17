@@ -54,20 +54,29 @@ class UiTest
             Directory.CreateDirectory(audit);
             Save(Path.Combine(audit, "ui-idle-fa.png"));
 
+            // Also capture with Winter Snow explicitly ON so we visually verify snow & frost rim
+            var fSnow = t.GetField("snowEnabled", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            var mSnow = t.GetMethod("ApplySnowVisual", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            fSnow.SetValue(w, true);
+            mSnow.Invoke(w, null);
+            Save(Path.Combine(audit, "ui-idle-snow-fa.png"));
+
             // Online Active Squad view with all 4 Faction Crests (Ember, USA, China, GLA)
             var mRender = t.GetMethod("Render", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly)!;
             var fHome = t.GetField("lastHome", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            var fRoomDomain = t.GetField("roomDomain", BindingFlags.NonPublic | BindingFlags.Instance)!;
             var fIp = t.GetField("ipApplied", BindingFlags.NonPublic | BindingFlags.Instance)!;
-            fHome.SetValue(w, true);
+            fHome.SetValue(w, false);
+            fRoomDomain.SetValue(w, "genlink-hub.onrender.com");
             fIp.SetValue(w, "10.214.73.1");
             var snapType = t.Assembly.GetType("Warfynx.Snapshot")!;
             var plType = t.Assembly.GetType("Warfynx.Player")!;
             var players = Array.CreateInstance(plType, 4);
             players.SetValue(Activator.CreateInstance(plType, 1, "Alireza", "10.214.73.1", "Local", "1.04", -1, -1, -1, "ember"), 0);
-            players.SetValue(Activator.CreateInstance(plType, 2, "Parsa_USA", "10.214.73.2", "Direct", "1.04", 42, 3, 0, "usa"), 1);
-            players.SetValue(Activator.CreateInstance(plType, 3, "Kian_CHN", "10.214.73.3", "Host relay", "1.04", 118, 9, 2, "china"), 2);
+            players.SetValue(Activator.CreateInstance(plType, 2, "Omid", "10.214.73.2", "Direct", "1.04", 42, 3, 0, "usa"), 1);
+            players.SetValue(Activator.CreateInstance(plType, 3, "Arash", "10.214.73.3", "Host relay", "1.04", 118, 9, 2, "china"), 2);
             players.SetValue(Activator.CreateInstance(plType, 4, "Reza_GLA", "10.214.73.4", "Direct", "1.04", 174, 12, 8, "gla"), 3);
-            var snap = Activator.CreateInstance(snapType, "Online", "", "GL2-ABCDEFGH23456789ABCDEFGH23@tactical-lan-room.ExamplePinnedSha256KeyHashHere0123456789AB", "10.214.73.1", 1, false, players, (ulong)14820, (ulong)14792, (ulong)3);
+            var snap = Activator.CreateInstance(snapType, "Online", "", "8K4M2P9Q", "10.214.73.1", 1, false, players, (ulong)14820, (ulong)14792, (ulong)3);
 
             // 1. Ember Tactical (FA + EN)
             fFa.SetValue(w, true);
@@ -126,13 +135,13 @@ class UiTest
 
             fFa.SetValue(w, true);
             mTr.Invoke(w, null);
-            mReset.Invoke(w, [true, true]);
+            mReset.Invoke(w, [true, false]);
             fBusy.SetValue(w, true);
             mSet.Invoke(w, [0, stDone, "No stale processes ✓", "پردازش بازمانده‌ای نبود ✓", 20]);
             mSet.Invoke(w, [1, stDone, "GENLINK LAN ready ✓", "کارت شبکه GENLINK LAN آماده ✓", 38]);
-            mSet.Invoke(w, [2, stDone, "Internet & Cloudflare OK (44 ms) ✓", "اینترنت و Cloudflare برقرار (44 ms) ✓", 54]);
-            mSet.Invoke(w, [3, stActive, "Verifying public tunnel…", "تست دسترسی عمومی تانل…", 74]);
-            mRender.Invoke(w, [Activator.CreateInstance(snapType, "Hosting", "Verifying public tunnel reachability", "", "", 0, false, null, (ulong)0, (ulong)0, (ulong)0)]);
+            mSet.Invoke(w, [2, stDone, "Frankfurt Hub OK (44 ms) ✓", "سرور فرانکفورت برقرار (44 ms) ✓", 54]);
+            mSet.Invoke(w, [3, stActive, "Creating private room…", "در حال ساخت اتاق خصوصی…", 74]);
+            mRender.Invoke(w, [Activator.CreateInstance(snapType, "Connecting", "Creating room on Frankfurt Hub", "", "", 0, false, null, (ulong)0, (ulong)0, (ulong)0)]);
             Save(Path.Combine(audit, "ui-loading-fa.png"));
         }
         Console.WriteLine("WPF dashboard rendered in both languages.");

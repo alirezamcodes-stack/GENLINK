@@ -100,10 +100,38 @@ static class Themes
         res["AccentFg"] = Brush(t.AccentFg);
         res["AccentBorder"] = Brush(t.AccentBorder);
         res["EmberPanelBorder"] = Brush(t.PanelBorder);
-        res["AccentGrad"] = Brush(t.Primary);
-        res["EmberPanelGrad"] = Brush(Color.FromRgb(0x16, 0x19, 0x21));
-        res["HeroGlowBrush"] = Brushes.Transparent;
-        res["TopHairlineBrush"] = Brushes.Transparent;
+
+        var accentGrad = new LinearGradientBrush(
+            Color.FromRgb(
+                (byte)Math.Min(255, t.Primary.R + 14),
+                (byte)Math.Min(255, t.Primary.G + 14),
+                (byte)Math.Min(255, t.Primary.B + 14)),
+            t.Deep, 90);
+        accentGrad.Freeze();
+        res["AccentGrad"] = accentGrad;
+
+        res["EmberPanelGrad"] = Brush(Color.FromRgb(0x14, 0x18, 0x22));
+
+        var heroGlow = new RadialGradientBrush(
+            Color.FromArgb(0x20, t.Primary.R, t.Primary.G, t.Primary.B),
+            Color.FromArgb(0x00, t.Primary.R, t.Primary.G, t.Primary.B))
+        {
+            Center = new Point(0.5, 0.0),
+            GradientOrigin = new Point(0.5, 0.0),
+            RadiusX = 0.72,
+            RadiusY = 0.62
+        };
+        heroGlow.Freeze();
+        res["HeroGlowBrush"] = heroGlow;
+
+        var topLine = new LinearGradientBrush();
+        topLine.StartPoint = new Point(0, 0.5);
+        topLine.EndPoint = new Point(1, 0.5);
+        topLine.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, t.Primary.R, t.Primary.G, t.Primary.B), 0.0));
+        topLine.GradientStops.Add(new GradientStop(Color.FromArgb(0x66, t.Primary.R, t.Primary.G, t.Primary.B), 0.5));
+        topLine.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, t.Primary.R, t.Primary.G, t.Primary.B), 1.0));
+        topLine.Freeze();
+        res["TopHairlineBrush"] = topLine;
     }
 
     public static (string Tag, Brush Text, Brush Bg, Brush Border, Geometry Icon) BadgeFor(string? faction)

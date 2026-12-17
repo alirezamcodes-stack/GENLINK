@@ -4,12 +4,12 @@
   <FontFamily x:Key="AppFont">pack://application:,,,/GENLINK;component/Fonts/#Vazirmatn, Segoe UI, Tahoma</FontFamily>
   <FontFamily x:Key="MonoFont">Cascadia Code, Consolas, Courier New</FontFamily>
 
-  <!-- Disciplined Matte Charcoal Neutrals (Linear / Tailscale inspired) -->
-  <SolidColorBrush x:Key="CanvasBg" Color="#0E1014"/>
-  <SolidColorBrush x:Key="Surface" Color="#13161C"/>
-  <SolidColorBrush x:Key="SurfaceAlt" Color="#181C24"/>
-  <SolidColorBrush x:Key="Inset" Color="#0B0D11"/>
-  <SolidColorBrush x:Key="BorderHairline" Color="#20242E"/>
+  <!-- Refined Obsidian Neutrals with Tactile Depth -->
+  <SolidColorBrush x:Key="CanvasBg" Color="#0A0C10"/>
+  <SolidColorBrush x:Key="Surface" Color="#10131A"/>
+  <SolidColorBrush x:Key="SurfaceAlt" Color="#151923"/>
+  <SolidColorBrush x:Key="Inset" Color="#090B0F"/>
+  <SolidColorBrush x:Key="BorderHairline" Color="#1F2430"/>
   <SolidColorBrush x:Key="Emerald" Color="#2ECC8B"/>
   <SolidColorBrush x:Key="Amber" Color="#E5A93B"/>
   <SolidColorBrush x:Key="Sky" Color="#5B9CF6"/>
@@ -18,7 +18,13 @@
   <SolidColorBrush x:Key="Dim" Color="#9AA3B2"/>
   <SolidColorBrush x:Key="Muted" Color="#666F80"/>
 
-  <!-- Dynamic Faction Accent Tokens (Flat Matte, updated by Themes.Apply) -->
+  <!-- Top-Lit Specular Border Brush (macOS / Linear / Raycast material) -->
+  <LinearGradientBrush x:Key="SpecularBorder" StartPoint="0,0" EndPoint="0,1">
+   <GradientStop Color="#2D3548" Offset="0"/>
+   <GradientStop Color="#1C212E" Offset="1"/>
+  </LinearGradientBrush>
+
+  <!-- Dynamic Faction Accent Tokens (updated by Themes.Apply) -->
   <SolidColorBrush x:Key="Orange" Color="#E8762C"/>
   <SolidColorBrush x:Key="GoldLight" Color="#F4A266"/>
   <SolidColorBrush x:Key="OrangeSoft" Color="#241913"/>
@@ -26,13 +32,26 @@
   <SolidColorBrush x:Key="AccentBorder" Color="#F08C4B"/>
   <SolidColorBrush x:Key="EmberPanelBorder" Color="#2C313E"/>
 
-  <!-- Clean Flat Surface Brushes (kept under existing keys for zero breakage) -->
-  <SolidColorBrush x:Key="CardSurfaceGrad" Color="#13161C"/>
-  <SolidColorBrush x:Key="CardBorderGrad" Color="#20242E"/>
-  <SolidColorBrush x:Key="EmberPanelGrad" Color="#161921"/>
-  <SolidColorBrush x:Key="AccentGrad" Color="#E8762C"/>
-  <SolidColorBrush x:Key="HeroGlowBrush" Color="Transparent"/>
-  <SolidColorBrush x:Key="TopHairlineBrush" Color="Transparent"/>
+  <!-- Tactile Surface Brushes -->
+  <SolidColorBrush x:Key="CardSurfaceGrad" Color="#141822"/>
+  <LinearGradientBrush x:Key="CardBorderGrad" StartPoint="0,0" EndPoint="0,1">
+   <GradientStop Color="#2D3548" Offset="0"/>
+   <GradientStop Color="#1B202C" Offset="1"/>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="EmberPanelGrad" Color="#141822"/>
+  <LinearGradientBrush x:Key="AccentGrad" StartPoint="0,0" EndPoint="0,1">
+   <GradientStop Color="#FF984B" Offset="0"/>
+   <GradientStop Color="#DC5A12" Offset="1"/>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="HeroGlowBrush" Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.72" RadiusY="0.62">
+   <GradientStop Color="#20FF8A3D" Offset="0"/>
+   <GradientStop Color="#00FF8A3D" Offset="1"/>
+  </RadialGradientBrush>
+  <LinearGradientBrush x:Key="TopHairlineBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+   <GradientStop Color="#00FF8A3D" Offset="0"/>
+   <GradientStop Color="#66FF8A3D" Offset="0.5"/>
+   <GradientStop Color="#00FF8A3D" Offset="1"/>
+  </LinearGradientBrush>
   <SolidColorBrush x:Key="TacticalGridBrush" Color="Transparent"/>
 
   <!-- Crisp 16x16 Vector Icon Geometries -->
