@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: genlink-hub
+    runtime: docker
+    rootDir: network
+    dockerfilePath: ./Dockerfile
+    region: frankfurt
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_CREATE
+        value: "1"
+      - key: RELAY
+        value: "1"

@@ -22,6 +22,7 @@ import (
 
 type Hub struct {
 	Home                bool
+	AllowPublicCreate   bool
 	HostKey, TurnSecret string
 	STUN, TURN          []string
 	Grace               time.Duration
@@ -97,7 +98,7 @@ func (h *Hub) admit(m Signal, s *socket) (*room, int, string) {
 	i := 0
 	switch m.Kind {
 	case "create":
-		if !equal(h.HostKey, m.HostKey) || r != nil || len(h.rooms) >= 128 {
+		if (!h.AllowPublicCreate && !equal(h.HostKey, m.HostKey)) || r != nil || len(h.rooms) >= 128 {
 			return nil, 0, "Creation denied. Check the server host key or capacity."
 		}
 		r = &room{proof: m.Proof}
@@ -140,7 +141,7 @@ func (h *Hub) admit(m Signal, s *socket) (*room, int, string) {
 	}
 	m.User.Slot = i
 	r.slots[i] = &seat{m.User, m.Token, s}
-	w := Signal{Kind: "welcome", User: m.User, STUN: h.STUN, TURN: h.TURN}
+	w := Signal{Kind: "welcome", User: m.User, STUN: h.STUN, TURN: h.TURN, Relay: h.Home}
 	if len(h.TURN) > 0 {
 		w.Username = fmt.Sprintf("%d:%s", time.Now().Add(12*time.Hour).Unix(), randomKey())
 		hash := hmac.New(sha1.New, []byte(h.TurnSecret))
@@ -214,7 +215,7 @@ func (h *Hub) route(id string, r *room, i int, s *socket, m Signal) bool {
 }
 
 func (h *Hub) ServeHTTP(w http.ResponseWriter, req *http.Request) {
-	if req.URL.Path == "/health" {
+	if req.URL.Path == "/health" || req.URL.Path == "/" {
 		w.Write([]byte("ok\n"))
 		return
 	}

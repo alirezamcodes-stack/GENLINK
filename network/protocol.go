@@ -30,6 +30,7 @@ type Signal struct {
 	STUN, TURN                               []string
 	Username, Credential                     string
 	Locked                                   bool
+	Relay                                    bool `json:",omitempty"`
 }
 
 func randomKey() string {

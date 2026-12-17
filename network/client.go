@@ -24,6 +24,7 @@ import (
 
 type Settings struct {
 	Home                                                    bool
+	BackupTunnel                                            bool
 	Server, Name, Invite, Password, HostKey, Build, Faction string
 	Create, RelayOnly                                       bool
 	ExtraPort                                               int
@@ -134,8 +135,11 @@ type mesh struct {
 	dupCh        chan dupItem
 	tunnelClosed <-chan struct{}
 	tunnelDown   bool
+	hubRelay     bool
 	directActive atomic.Bool
 }
+
+func (m *mesh) canRelay() bool { return m.Home || m.hubRelay }
 
 func samePeerInstance(a, b Member) bool {
 	if a.Slot != b.Slot || a.MAC != b.MAC || a.Name != b.Name {
@@ -232,7 +236,7 @@ func (m *mesh) applyICE(s Signal) error {
 	if len(s.TURN) > 0 {
 		cfg.ICEServers = append(cfg.ICEServers, webrtc.ICEServer{URLs: s.TURN, Username: s.Username, Credential: s.Credential})
 	}
-	if m.RelayOnly && !m.Home {
+	if m.RelayOnly && !m.canRelay() && !s.Relay {
 		if len(s.TURN) == 0 {
 			return reject("Relay only requires TURN on this server")
 		}
@@ -281,7 +285,7 @@ func (m *mesh) connect(w Member, offer *Signal) error {
 		if p != nil && p.pc != nil {
 			go p.pc.Close()
 		}
-		p = &link{who: w, ping: -1, jitter: -1, limit: rate.NewLimiter(1200, 360), viaHost: m.Home, flows: make(flows)}
+		p = &link{who: w, ping: -1, jitter: -1, limit: rate.NewLimiter(1200, 360), viaHost: m.canRelay(), flows: make(flows)}
 		m.peers[w.Slot] = p
 	} else {
 		p.who = w
@@ -433,7 +437,7 @@ func (m *mesh) handle(s Signal) error {
 			}
 			if samePeerInstance(p.who, w) {
 				// Keep healthy Direct or Host relay peer intact when peer only refreshed signaling Session.
-				if p.who == w || p.ready() || (m.Home && time.Since(p.lastAck) < 6*time.Second) {
+				if p.who == w || p.ready() || (m.canRelay() && time.Since(p.lastAck) < 6*time.Second) {
 					p.who = w
 					continue
 				}
@@ -447,17 +451,17 @@ func (m *mesh) handle(s Signal) error {
 			if i == m.me.Slot || m.peers[i] != nil {
 				continue
 			}
-			if i > m.me.Slot && !(m.Home && m.RelayOnly) {
+			if i > m.me.Slot && !(m.canRelay() && m.RelayOnly) {
 				if err := m.connect(w, nil); err != nil {
 					return err
 				}
 			} else {
-				m.peers[i] = &link{who: w, ping: -1, jitter: -1, viaHost: m.Home, flows: make(flows), limit: rate.NewLimiter(1200, 360)}
+				m.peers[i] = &link{who: w, ping: -1, jitter: -1, viaHost: m.canRelay(), flows: make(flows), limit: rate.NewLimiter(1200, 360)}
 			}
 		}
 		m.report()
 	case "sdp":
-		if m.Home && m.RelayOnly {
+		if m.canRelay() && m.RelayOnly {
 			return nil
 		}
 		p := m.peers[s.From]
@@ -651,13 +655,16 @@ func (m *mesh) process(e event) error {
 	if e.sigUp != nil {
 		m.curSig = e.sigUp.ss
 		m.me = e.sigUp.welcome.User
+		if e.sigUp.welcome.Relay {
+			m.hubRelay = true
+		}
 		if err := m.applyICE(e.sigUp.welcome); err != nil {
 			return err
 		}
 		m.status.State = "Online"
 		if !m.tunnelDown {
 			m.status.Detail = ""
-			if !m.Home && len(e.sigUp.welcome.TURN) == 0 {
+			if !m.canRelay() && len(e.sigUp.welcome.TURN) == 0 {
 				m.status.Detail = "Server has no TURN fallback"
 			}
 		}
@@ -695,7 +702,7 @@ func (m *mesh) process(e event) error {
 	}
 	if e.relayed {
 		e.peer = m.peers[e.source]
-		if e.peer == nil || !m.Home || !e.peer.limit.Allow() {
+		if e.peer == nil || !m.canRelay() || !e.peer.limit.Allow() {
 			return nil
 		}
 	}
@@ -709,8 +716,8 @@ func (m *mesh) process(e event) error {
 		now := time.Now()
 		var plain []byte
 		for _, p := range m.peers {
-			direct := p.useDirect(now, m.Home)
-			if (direct || m.Home) && check(e.data, m.me, p.who, m.ExtraPort, p.flows, true) {
+			direct := p.useDirect(now, m.canRelay())
+			if (direct || m.canRelay()) && check(e.data, m.me, p.who, m.ExtraPort, p.flows, true) {
 				if direct && shouldRedundant(e.data, p.loss()) {
 					p.txSeq++
 					pkt := make([]byte, 5+len(e.data))
@@ -772,7 +779,7 @@ func (m *mesh) process(e event) error {
 		reply[0] = 2
 		useRelay := e.relayed
 		if !useRelay && binary.BigEndian.Uint32(b[1:]) != 0 {
-			useRelay = !p.useDirect(time.Now(), m.Home)
+			useRelay = !p.useDirect(time.Now(), m.canRelay())
 		}
 		_ = m.transmit(p, reply, useRelay)
 	case b[0] == 2 && len(b) == 13:
@@ -785,7 +792,7 @@ func (m *mesh) process(e event) error {
 		}
 		if binary.BigEndian.Uint32(b[1:]) != 0 {
 			p.ack(b)
-			if m.Home && m.status.Detail != "" && m.curSig != nil && !m.tunnelDown {
+			if m.canRelay() && m.status.Detail != "" && m.curSig != nil && !m.tunnelDown {
 				m.status.Detail = ""
 			}
 		}
@@ -896,7 +903,7 @@ func (m *mesh) runSigSession(ss *sigSession) (bool, error) {
 	for {
 		var s Signal
 		kind, data, err := ss.c.Read(ss.ctx)
-		if err == nil && kind == websocket.MessageBinary && m.Home && len(data) > 1 && len(data) <= 1521 {
+		if err == nil && kind == websocket.MessageBinary && m.canRelay() && len(data) > 1 && len(data) <= 1521 {
 			m.post(event{sig: ss, source: int(data[0]), relayed: true, data: data[1:]})
 			continue
 		}
@@ -1013,7 +1020,8 @@ func (m *mesh) loop(frames <-chan event) error {
 		case <-m.tunnelClosed:
 			m.tunnelClosed = nil
 			m.tunnelDown = true
-			m.status.Detail = "Cloudflare tunnel closed — direct peers stay online"
+			m.status.Invite = ""
+			m.status.Detail = "Tunnel closed. Existing direct connections can continue."
 			m.report()
 		case slot := <-m.Kick:
 			if m.curSig != nil {
@@ -1030,12 +1038,12 @@ func (m *mesh) loop(frames <-chan event) error {
 		case <-tick.C:
 			now := time.Now()
 			for i, p := range m.peers {
-				if p.useDirect(now, m.Home) {
+				if p.useDirect(now, m.canRelay()) {
 					p.backoff = 0
 					m.probe(p, false)
 					continue
 				}
-				if m.Home {
+				if m.canRelay() {
 					m.probe(p, true)
 					if p.ready() && p.preferRelay {
 						if !p.lastDirectRx.IsZero() && now.Sub(p.lastDirectRx) > 2500*time.Millisecond {
@@ -1044,7 +1052,7 @@ func (m *mesh) loop(frames <-chan event) error {
 						m.shadowDirectProbe(p)
 					}
 				}
-				if i > m.me.Slot && !(m.Home && m.RelayOnly) && m.curSig != nil && now.After(p.nextRetry) {
+				if i > m.me.Slot && !(m.canRelay() && m.RelayOnly) && m.curSig != nil && now.After(p.nextRetry) {
 					st := webrtc.PeerConnectionStateNew
 					if p.pc != nil {
 						st = p.pc.ConnectionState()
@@ -1230,6 +1238,7 @@ func (c *Client) Run(ctx context.Context) error {
 		events:       make(chan event, 1024),
 		dupCh:        make(chan dupItem, 64),
 		tunnelClosed: tunnelClosed,
+		hubRelay:     welcome.Relay,
 	}
 	if err := m.applyICE(welcome); err != nil {
 		sendTimeout(context.Background(), ss.c, Signal{Kind: "leave"}, 2*time.Second)
@@ -1273,7 +1282,7 @@ func (c *Client) Run(ctx context.Context) error {
 	m.status = Status{State: "Online", IP: IP(welcome.User.Slot).String(), Slot: welcome.User.Slot, Invite: code}
 	if c.Home {
 		m.status.Invite = c.route.ticket(code)
-	} else if len(welcome.TURN) == 0 {
+	} else if !m.canRelay() && len(welcome.TURN) == 0 {
 		m.status.Detail = "Server has no TURN fallback"
 	}
 
