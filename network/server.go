@@ -55,6 +55,7 @@ func (s *socket) push(m Signal) {
 }
 
 var tokenRE = regexp.MustCompile("^[A-Z2-7]{26}$")
+var shortInviteRE = regexp.MustCompile("^[A-HJ-NP-Z2-9]{8}$")
 var digestRE = regexp.MustCompile("^[0-9a-f]{64}$")
 
 func validFaction(f string) bool {

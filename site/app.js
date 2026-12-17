@@ -52,7 +52,7 @@
       s1Title: "نصب سریع",
       s1Desc: "نصاب GENLINK-Setup.exe را اجرا کنید تا کارت شبکه‌ی مجازی خودکار آماده شود.",
       s2Title: "ساخت یا ورود به اتاق",
-      s2Desc: "میزبان اتاق می‌سازد و کد دعوت‌نامه‌ی GL1 را برای دوستانش می‌فرستد.",
+      s2Desc: "میزبان اتاق می‌سازد و کد کوتاه GL-XXXX-XXXX را برای دوستانش می‌فرستد.",
       s3Title: "اجرای زیرو آور",
       s3Desc: "روی اجرای زیرو آور بزنید و از منوی Multiplayer → Network وارد لابی شوید.",
       builtBy: "ساخته‌شده توسط",
@@ -111,7 +111,7 @@
       s1Title: "Quick Install",
       s1Desc: "Run GENLINK-Setup.exe to configure the signed virtual LAN adapter automatically.",
       s2Title: "Create or Join Room",
-      s2Desc: "Host creates a private room and shares the GL1 invite code with friends.",
+      s2Desc: "Host creates a private room and shares the short GL-XXXX-XXXX code with friends.",
       s3Title: "Launch Zero Hour",
       s3Desc: "Click Launch Zero Hour and open Multiplayer → Network to see your squad.",
       builtBy: "Built by",
@@ -141,8 +141,8 @@
   } catch {}
 
   let releaseData = {
-    tag: "v0.9.4",
-    name: "GENLINK v0.9.4",
+    tag: "v0.9.5",
+    name: "GENLINK v0.9.5",
     body: "",
     date: "",
     pageUrl: `https://github.com/${OWNER}/${REPO}/releases/latest`,
@@ -391,6 +391,66 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
+
+  // Subtle Winter Snowfall Canvas (respects reduced motion & user toggle)
+  const snowCanvas = $("snowCanvas");
+  const snowToggle = $("snowToggle");
+  let snowOn = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try {
+    const savedSnow = localStorage.getItem("genlink_site_snow");
+    if (savedSnow === "0") snowOn = false;
+    else if (savedSnow === "1") snowOn = true;
+  } catch {}
+
+  if (snowCanvas) {
+    const ctx = snowCanvas.getContext("2d");
+    let w = 0, h = 0, raf = 0, tick = 0;
+    const flakes = Array.from({ length: 30 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.1 + (i % 4) * 0.55,
+      s: 0.28 + Math.random() * 0.55,
+      p: Math.random() * Math.PI * 2,
+      a: 0.16 + Math.random() * 0.28
+    }));
+    const resize = () => {
+      w = snowCanvas.width = window.innerWidth;
+      h = snowCanvas.height = window.innerHeight;
+    };
+    const draw = () => {
+      if (!snowOn || !ctx) { raf = 0; return; }
+      ctx.clearRect(0, 0, w, h);
+      tick += 0.015;
+      for (const f of flakes) {
+        f.y += f.s / Math.max(h, 600);
+        f.x += (Math.sin(tick + f.p) * 0.22) / Math.max(w, 800);
+        if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+        if (f.x < -0.02) f.x = 1.02;
+        if (f.x > 1.02) f.x = -0.02;
+        ctx.fillStyle = `rgba(220, 238, 255, ${f.a})`;
+        ctx.beginPath();
+        ctx.arc(f.x * w, f.y * h, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    const syncSnow = () => {
+      snowCanvas.classList.toggle("is-off", !snowOn);
+      if (snowToggle) snowToggle.classList.toggle("is-on", snowOn);
+      if (snowOn && !raf) raf = requestAnimationFrame(draw);
+      else if (!snowOn && ctx) ctx.clearRect(0, 0, w, h);
+    };
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    if (snowToggle) {
+      snowToggle.addEventListener("click", () => {
+        snowOn = !snowOn;
+        try { localStorage.setItem("genlink_site_snow", snowOn ? "1" : "0"); } catch {}
+        syncSnow();
+      });
+    }
+    syncSnow();
+  }
 
   applyTheme(activeTheme);
   applyLanguage();

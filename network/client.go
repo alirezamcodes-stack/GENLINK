@@ -26,7 +26,7 @@ type Settings struct {
 	Home                                                    bool
 	BackupTunnel                                            bool
 	Server, Name, Invite, Password, HostKey, Build, Faction string
-	Create, RelayOnly                                       bool
+	Create, RelayOnly, ShortInvite                          bool
 	ExtraPort                                               int
 }
 type Player struct {
@@ -1148,7 +1148,11 @@ func (c *Client) Run(ctx context.Context) error {
 	defer cancel()
 	code := strings.ToUpper(strings.TrimSpace(c.Invite))
 	if c.Create && c.route.public == "" {
-		code = randomKey()
+		if c.ShortInvite && !c.Home {
+			code = randomShortKey()
+		} else {
+			code = randomKey()
+		}
 	}
 	if c.Home && !c.Create && c.route.public == "" {
 		var err error
@@ -1157,8 +1161,8 @@ func (c *Client) Run(ctx context.Context) error {
 			return err
 		}
 	}
-	if !tokenRE.MatchString(code) {
-		return errors.New("Expected a 26-character invitation code")
+	if !tokenRE.MatchString(code) && !shortInviteRE.MatchString(code) {
+		return errors.New("Expected a valid GL-XXXX-XXXX or 26-character invitation code")
 	}
 	u, err := url.Parse(c.Server)
 	if !c.Home && (err != nil || u.Hostname() == "" || u.User != nil || u.Scheme != "wss" && !c.loopback) {

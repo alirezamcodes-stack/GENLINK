@@ -1,0 +1,18 @@
+name: Keep GENLINK Frankfurt Hub Warm
+
+on:
+  schedule:
+    # Ping every 10 minutes so Render Free Tier stays warm and responds in <0.5s.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping GENLINK Frankfurt Hub /health
+        run: |
+          status=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 45 https://genlink-hub.onrender.com/health)
+          echo "GENLINK Frankfurt Hub /health -> HTTP $status"
+          test "$status" -eq 200

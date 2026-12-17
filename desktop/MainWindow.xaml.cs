@@ -1,8 +1,10 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
@@ -20,7 +22,7 @@ record Preferences(
     string Nick, string Server, string Game, string Ini,
     bool Fa, bool Auto, bool Relay, string Port,
     bool Dedicated = false, bool Windowed = false, bool AutoUpdate = true,
-    string Theme = "ember", bool Quickstart = true, bool Sound = true, bool WizardDone = false);
+    string Theme = "ember", bool Quickstart = true, bool Sound = true, bool WizardDone = false, bool Snow = true);
 
 record Player(int Slot, string Name, string IP, string Path, string Build, int Ping, int Jitter, int Loss, string Faction = "");
 record Snapshot(string State = "", string Detail = "", string Invite = "", string IP = "", int Slot = 0, bool Locked = false, Player[]? Players = null, ulong Sent = 0, ulong Received = 0, ulong Dropped = 0);
@@ -76,7 +78,11 @@ public partial class MainWindow : Window
         public StageState State = StageState.Pending;
     }
 
-    bool fa, creating = true, stopping, lastHome, scanned, preflightBusy, connectFailed, wizardDone;
+    bool fa, creating = true, stopping, lastHome, scanned, preflightBusy, connectFailed, wizardDone, snowEnabled = true;
+    readonly DispatcherTimer snowTimer = new() { Interval = TimeSpan.FromMilliseconds(33) };
+    sealed class Flake { public required Ellipse Dot; public double X, Y, Speed, Phase, Drift, Size; }
+    readonly List<Flake> snowFlakes = [];
+    double snowTick;
     bool wasActive, wasOnline, pulseActive, vpnNoteDismissed;
     int lastPlayerCount, settingsTab;
     string themeId = "ember";
@@ -94,7 +100,10 @@ public partial class MainWindow : Window
         new("Room online — ready for Zero Hour", "اتصال کامل و آماده ورود به بازی")
     ];
 
-    CancellationTokenSource? preflightCts, updateCts;
+    CancellationTokenSource? preflightCts, updateCts, lobbyCts;
+    UdpClient? lobbyResponder;
+    string lobbyBoundIp = "";
+    bool lobbyTesting;
     ReleaseInfo? pendingUpdate;
     RepoInfo? cachedRepoInfo;
     bool updateDownloading, updateChecking, repoFetching;
@@ -116,6 +125,7 @@ public partial class MainWindow : Window
         catch { }
 
         fa = p?.Fa ?? false;
+        snowEnabled = p?.Snow ?? true;
         themeId = Themes.Normalize(p?.Theme);
         wizardDone = p?.WizardDone ?? false;
         Nickname.Text = p?.Nick ?? Environment.UserName;
@@ -137,6 +147,7 @@ public partial class MainWindow : Window
         AboutMetaLine.Text = $"{Updater.CurrentVersionText}  ·  MIT License";
 
         ApplyTheme(themeId, save: false);
+        InitSnow();
         SelectSettingsTabIndex(0, animate: false);
         SyncAltMouseCheck();
         Translate();
@@ -203,7 +214,7 @@ public partial class MainWindow : Window
                 Nickname.Text, server, Exe.Text, Ini.Text,
                 fa, Auto.IsChecked == true, Relay.IsChecked == true, Port.Text,
                 Dedicated.IsChecked == true, WindowedOpt.IsChecked == true, AutoUpdateOpt.IsChecked == true,
-                themeId, QuickstartOpt.IsChecked == true, SoundOpt.IsChecked == true, wizardDone)));
+                themeId, QuickstartOpt.IsChecked == true, SoundOpt.IsChecked == true, wizardDone, snowEnabled)));
         }
         catch (Exception e) { ShowNote(e.Message); }
     }
@@ -319,6 +330,67 @@ public partial class MainWindow : Window
 
     void ToggleLanguage(object o, RoutedEventArgs e) { fa = !fa; Translate(); Save(); }
 
+    void InitSnow()
+    {
+        if (SnowCanvas == null) return;
+        snowFlakes.Clear();
+        SnowCanvas.Children.Clear();
+        var rng = new Random(20261225);
+        var snowBrush = BrushOf(226, 240, 255);
+        for (int i = 0; i < 22; i++)
+        {
+            var sz = 2.0 + rng.NextDouble() * 2.6;
+            var dot = new Ellipse
+            {
+                Width = sz, Height = sz, Fill = snowBrush,
+                Opacity = 0.14 + rng.NextDouble() * 0.24,
+                IsHitTestVisible = false
+            };
+            var f = new Flake
+            {
+                Dot = dot,
+                X = rng.NextDouble() * 1120,
+                Y = rng.NextDouble() * 720,
+                Speed = 0.45 + rng.NextDouble() * 0.85,
+                Phase = rng.NextDouble() * Math.PI * 2,
+                Drift = 0.22 + rng.NextDouble() * 0.45,
+                Size = sz
+            };
+            Canvas.SetLeft(dot, f.X);
+            Canvas.SetTop(dot, f.Y);
+            SnowCanvas.Children.Add(dot);
+            snowFlakes.Add(f);
+        }
+        snowTimer.Tick += (_, _) =>
+        {
+            if (!snowEnabled || WindowState == WindowState.Minimized || !IsVisible) return;
+            double w = SnowCanvas.ActualWidth > 100 ? SnowCanvas.ActualWidth : 1080;
+            double h = SnowCanvas.ActualHeight > 100 ? SnowCanvas.ActualHeight : 690;
+            snowTick += 0.035;
+            foreach (var f in snowFlakes)
+            {
+                f.Y += f.Speed;
+                f.X += Math.Sin(snowTick + f.Phase) * f.Drift;
+                if (f.Y > h + 6) { f.Y = -6; f.X = (f.X + w * 0.37) % w; }
+                if (f.X < -6) f.X = w + 4;
+                else if (f.X > w + 6) f.X = -4;
+                Canvas.SetLeft(f.Dot, f.X);
+                Canvas.SetTop(f.Dot, f.Y);
+            }
+        };
+        ApplySnowVisual();
+    }
+
+    void ApplySnowVisual()
+    {
+        if (SnowCanvas != null) SnowCanvas.Visibility = snowEnabled ? Visibility.Visible : Visibility.Collapsed;
+        if (SnowIcon != null) SnowIcon.Foreground = snowEnabled ? BrushOf(147, 197, 253) : Muted;
+        if (SnowToggleBtn != null) SnowToggleBtn.ToolTip = L(snowEnabled ? "Winter snow: ON" : "Winter snow: OFF", snowEnabled ? "برف زمستانی: روشن" : "برف زمستانی: خاموش");
+        if (snowEnabled) snowTimer.Start(); else snowTimer.Stop();
+    }
+
+    void ToggleSnow(object o, RoutedEventArgs e) { snowEnabled = !snowEnabled; ApplySnowVisual(); Save(); }
+
     void Mode(object o, RoutedEventArgs e)
     {
         if (creating == (o == Create)) return;
@@ -347,9 +419,9 @@ public partial class MainWindow : Window
         EndpointLabel.Text = creating ? L("Server domain", "دامنهٔ سرور") : L("Invitation from host", "دعوت‌نامهٔ میزبان");
         ConnectText.Text = creating ? L("Create room", "ساخت اتاق") : L("Join room", "ورود به اتاق");
         ConnectIcon.Data = (Geometry)FindResource(creating ? "IconRadar" : "IconLink");
-        Help.Text = home ? L("After the room opens, copy the invitation and share it privately with friends.", "بعد از ساخت اتاق، دعوت‌نامه را کپی کن و خصوصی برای دوستانت بفرست.") :
+        Help.Text = home ? L("After the room opens, copy the short GL-XXXX-XXXX code and share it with friends.", "بعد از ساخت اتاق، کد کوتاه GL-XXXX-XXXX را کپی کن و برای دوستانت بفرست.") :
             creating ? L("Use the domain and host key from your VPS setup.", "دامنه و کلید میزبان را از تنظیمات سرور اختصاصی وارد کن.") :
-            L("Paste the full GL1 / GL2 invitation from your host.", "دعوت‌نامهٔ کامل GL1 یا GL2 را از میزبان جایگذاری کن.");
+            L("Paste the short GL-XXXX-XXXX code (or full GL1 / GL2 invite) from your host.", "کد کوتاه GL-XXXX-XXXX (یا دعوت‌نامه‌ی کامل GL1 / GL2) را از میزبان جایگذاری کن.");
     }
 
     static readonly double[] Cols = [1.0, 110, 102, 86, 56, 48, 28];
@@ -676,7 +748,16 @@ public partial class MainWindow : Window
             string.Equals(roomDomain, DefaultHubDomain, StringComparison.OrdinalIgnoreCase) ? L("Frankfurt Hub", "سرور فرانکفورت") :
             L("Dedicated VPS", "سرور اختصاصی");
 
-        var ticket = online ? (s.Invite.StartsWith("GL2-") || s.Invite.StartsWith("WF2-") ? s.Invite : "GL1-" + s.Invite + "@" + roomDomain) : "";
+        if (online && s.IP != "") StartLobbyResponder(s.IP);
+        else if (!online) StopLobbyResponder();
+        LobbyTestBtn.Visibility = (online && players.Length >= 2) ? Visibility.Visible : Visibility.Collapsed;
+
+        var ticket = !online || string.IsNullOrEmpty(s.Invite) ? "" : FormatInviteTicket(s.Invite, lastHome, roomDomain);
+        bool isShort = ticket.StartsWith("GL-", StringComparison.Ordinal) && ticket.Length <= 14;
+        Share.FontSize = isShort ? 19 : 11.5;
+        Share.Height = isShort ? 48 : 96;
+        Share.HorizontalContentAlignment = isShort ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        Share.VerticalContentAlignment = isShort ? VerticalAlignment.Center : VerticalAlignment.Top;
         if (Share.Text != ticket) Share.Text = ticket;
         Copy.IsEnabled = online && !s.Locked;
         ShareHint.Text = !online ? L("Running pre-flight checks and opening your private tunnel…", "در حال اجرای بررسی‌های پیش‌نیاز و ساخت تانل خصوصی…") :
@@ -774,6 +855,189 @@ public partial class MainWindow : Window
         }
         catch (Exception e) { gameNote = e.Message; }
         ShowNote(notice);
+    }
+
+    static string FormatInviteTicket(string raw, bool home, string domain)
+    {
+        if (raw.StartsWith("GL2-") || raw.StartsWith("WF2-")) return raw;
+        if (raw.Length == 8 && string.Equals(domain, DefaultHubDomain, StringComparison.OrdinalIgnoreCase))
+            return $"GL-{raw[..4]}-{raw[4..]}";
+        return "GL1-" + raw + "@" + domain;
+    }
+
+    static bool TryParseShortInvite(string input, out string code)
+    {
+        code = "";
+        var up = input.Trim().ToUpperInvariant().Replace(" ", "");
+        if (!up.StartsWith("GL-", StringComparison.Ordinal) && !(up.StartsWith("GL", StringComparison.Ordinal) && up.Length == 10))
+            return false;
+        var body = up.StartsWith("GL-", StringComparison.Ordinal) ? up[3..].Replace("-", "") : up[2..];
+        if (body.Length != 8) return false;
+        foreach (var ch in body)
+            if (!((ch >= 'A' && ch <= 'H') || (ch >= 'J' && ch <= 'N') || (ch >= 'P' && ch <= 'Z') || (ch >= '2' && ch <= '9')))
+                return false;
+        code = body;
+        return true;
+    }
+
+    void StartLobbyResponder(string ip)
+    {
+        if (lobbyBoundIp == ip && lobbyResponder != null) return;
+        StopLobbyResponder();
+        try
+        {
+            var udp = new UdpClient();
+            udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+            udp.EnableBroadcast = true;
+            udp.Client.Bind(new IPEndPoint(IPAddress.Parse(ip), 8087));
+            var cts = new CancellationTokenSource();
+            lobbyResponder = udp;
+            lobbyCts = cts;
+            lobbyBoundIp = ip;
+            _ = Task.Run(async () =>
+            {
+                while (!cts.IsCancellationRequested)
+                {
+                    try
+                    {
+                        var res = await udp.ReceiveAsync(cts.Token);
+                        var txt = Encoding.ASCII.GetString(res.Buffer);
+                        if (txt.StartsWith("GL8087Q:", StringComparison.Ordinal) && txt.Length <= 40)
+                        {
+                            var nonce = txt[8..];
+                            var reply = Encoding.ASCII.GetBytes($"GL8087A:{nonce}:{current.Slot}");
+                            await udp.SendAsync(reply, res.RemoteEndPoint, cts.Token);
+                        }
+                    }
+                    catch (OperationCanceledException) { break; }
+                    catch (ObjectDisposedException) { break; }
+                    catch { await Task.Delay(120, cts.Token); }
+                }
+            }, cts.Token);
+        }
+        catch { StopLobbyResponder(); }
+    }
+
+    void StopLobbyResponder()
+    {
+        lobbyBoundIp = "";
+        try { lobbyCts?.Cancel(); } catch { }
+        try { lobbyResponder?.Close(); } catch { }
+        try { lobbyResponder?.Dispose(); } catch { }
+        try { lobbyCts?.Dispose(); } catch { }
+        lobbyResponder = null;
+        lobbyCts = null;
+    }
+
+    async void TestLobbyClick(object o, RoutedEventArgs e)
+    {
+        if (lobbyTesting || current.State != "Online" || string.IsNullOrEmpty(current.IP)) return;
+        var remotes = (current.Players ?? []).Where(p => p.Slot != current.Slot && !string.IsNullOrEmpty(p.IP)).ToArray();
+        if (remotes.Length == 0)
+        {
+            ShowNote(L("Wait for at least one friend to join the room first.", "ابتدا منتظر بمانید حداقل یک دوست وارد اتاق شود."));
+            return;
+        }
+        lobbyTesting = true;
+        LobbyTestBtn.IsEnabled = false;
+        LobbyTestText.Text = L("Testing…", "در حال تست…");
+        try
+        {
+            var result = await RunLobbyProbeAsync(current.IP, remotes);
+            ShowNote(result.Msg, result.IsErr);
+        }
+        finally
+        {
+            lobbyTesting = false;
+            LobbyTestBtn.IsEnabled = true;
+            LobbyTestText.Text = L("Test lobby", "تست لابی");
+        }
+    }
+
+    async Task<(string Msg, bool IsErr)> RunLobbyProbeAsync(string localIp, Player[] remotes)
+    {
+        UdpClient? probe = null;
+        foreach (int port in new[] { 8089, 8090, 8091, 8092 })
+        {
+            try
+            {
+                var u = new UdpClient();
+                u.EnableBroadcast = true;
+                u.Client.Bind(new IPEndPoint(IPAddress.Parse(localIp), port));
+                probe = u;
+                break;
+            }
+            catch { }
+        }
+        if (probe == null)
+            return (L("Could not open local game test port (8089-8092) on " + localIp, "پورت تست محلی (8089-8092) روی " + localIp + " باز نشد."), true);
+
+        using (probe)
+        {
+            var nonce = Guid.NewGuid().ToString("N")[..10];
+            var payload = Encoding.ASCII.GetBytes("GL8087Q:" + nonce);
+            var bcastHits = new Dictionary<int, long>();
+            var uniHits = new Dictionary<int, long>();
+            var sw = Stopwatch.StartNew();
+
+            // Phase 1: Broadcast probe (exact Zero Hour LAN discovery path)
+            try { await probe.SendAsync(payload, new IPEndPoint(IPAddress.Broadcast, 8087)); } catch { }
+            try { await probe.SendAsync(payload, new IPEndPoint(IPAddress.Parse("10.214.73.15"), 8087)); } catch { }
+
+            using (var cts = new CancellationTokenSource(1600))
+            {
+                while (!cts.IsCancellationRequested && bcastHits.Count < remotes.Length)
+                {
+                    try
+                    {
+                        var r = await probe.ReceiveAsync(cts.Token);
+                        var txt = Encoding.ASCII.GetString(r.Buffer);
+                        if (txt.StartsWith($"GL8087A:{nonce}:", StringComparison.Ordinal) && int.TryParse(txt[(9 + nonce.Length)..], out int slot))
+                            bcastHits.TryAdd(slot, sw.ElapsedMilliseconds);
+                    }
+                    catch { break; }
+                }
+            }
+
+            // Phase 2: Unicast fallback probe for any peer that missed Broadcast
+            var missedBcast = remotes.Where(p => !bcastHits.ContainsKey(p.Slot)).ToArray();
+            if (missedBcast.Length > 0)
+            {
+                var sw2 = Stopwatch.StartNew();
+                foreach (var peer in missedBcast)
+                {
+                    try { await probe.SendAsync(payload, new IPEndPoint(IPAddress.Parse(peer.IP), 8087)); } catch { }
+                }
+                using var cts2 = new CancellationTokenSource(1400);
+                while (!cts2.IsCancellationRequested && uniHits.Count < missedBcast.Length)
+                {
+                    try
+                    {
+                        var r = await probe.ReceiveAsync(cts2.Token);
+                        var txt = Encoding.ASCII.GetString(r.Buffer);
+                        if (txt.StartsWith($"GL8087A:{nonce}:", StringComparison.Ordinal) && int.TryParse(txt[(9 + nonce.Length)..], out int slot))
+                            uniHits.TryAdd(slot, sw2.ElapsedMilliseconds);
+                    }
+                    catch { break; }
+                }
+            }
+
+            var noReply = remotes.Where(p => !bcastHits.ContainsKey(p.Slot) && !uniHits.ContainsKey(p.Slot)).Select(p => p.Name).ToArray();
+            if (noReply.Length == 0 && uniHits.Count == 0)
+            {
+                var summary = string.Join(" · ", remotes.Select(p => $"{p.Name} ({bcastHits[p.Slot]}ms)"));
+                return (L($"Zero Hour LAN Broadcast OK ✓ {summary} — ready for Multiplayer → Network!",
+                          $"تست لابی بازی موفق ✓ {summary} — همه‌چیز برای Multiplayer → Network آماده است!"), false);
+            }
+            if (noReply.Length == 0)
+            {
+                return (L("Unicast game port OK, but LAN Broadcast was missed — click «Fix LAN visibility» on both PCs.",
+                          "پورت بازی باز است ولی Broadcast رد نشد — روی هر دو سیستم دکمه‌ی «تنظیم شبکه بازی» را بزنید."), true);
+            }
+            var names = string.Join("، ", noReply);
+            return (L($"Game port (UDP 8086-8094) did not reply from: {names}. Click «Fix LAN visibility» on their PC and ensure GENLINK v0.9.5+.",
+                      $"پورت بازی (UDP 8086-8094) از سمت {names} پاسخ نداد — روی سیستم او «تنظیم شبکه بازی» را بزنید (و مطمئن شوید روی نسخه v0.9.5+ است)."), true);
+        }
     }
 
     static string Domain(string text)
@@ -1196,11 +1460,12 @@ public partial class MainWindow : Window
             lastHome = home;
             if (creating && !customVps) { code = ""; roomDomain = DefaultHubDomain; }
             else if (home) { code = input; roomDomain = ""; }
+            else if (!creating && TryParseShortInvite(input, out var shortCode)) { code = shortCode; roomDomain = DefaultHubDomain; }
             else if (!creating)
             {
                 var parts = input.Split('@');
-                if (parts.Length != 2 || !(parts[0].StartsWith("GL1-") || parts[0].StartsWith("WF1-")) || parts[0].Length != 30)
-                    throw new FormatException(L("Paste the full invitation.", "دعوت‌نامهٔ کامل را وارد کن."));
+                if (parts.Length != 2 || !(parts[0].StartsWith("GL1-") || parts[0].StartsWith("WF1-")) || (parts[0].Length != 30 && parts[0].Length != 12))
+                    throw new FormatException(L("Paste the short GL-XXXX-XXXX code or full invitation.", "کد کوتاه GL-XXXX-XXXX یا دعوت‌نامهٔ کامل را وارد کن."));
                 code = parts[0][4..]; roomDomain = Domain(parts[1]);
             }
             else roomDomain = Domain(input);
@@ -1265,6 +1530,7 @@ public partial class MainWindow : Window
                 Build = BuildTag(),
                 Faction = themeId,
                 RelayOnly = Relay.IsChecked == true,
+                ShortInvite = creating && !customVps,
                 ExtraPort = extraPort
             };
             var proc = new Process
@@ -1373,6 +1639,7 @@ public partial class MainWindow : Window
     void Stop(object? o, RoutedEventArgs? e)
     {
         stopping = true;
+        StopLobbyResponder();
         try { preflightCts?.Cancel(); } catch { }
         try { engine?.StandardInput.Close(); } catch (IOException) { }
     }

@@ -39,6 +39,19 @@ func randomKey() string {
 	return base32.StdEncoding.WithPadding(base32.NoPadding).EncodeToString(b)
 }
 
+// 8 unambiguous symbols (32^8 = 1.1 trillion room codes, no 0/O/1/I).
+const shortAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+func randomShortKey() string {
+	b := make([]byte, 8)
+	rand.Read(b)
+	out := make([]byte, 8)
+	for i := range out {
+		out[i] = shortAlphabet[b[i]&31]
+	}
+	return string(out)
+}
+
 func mac(key, msg string) string {
 	h := hmac.New(sha256.New, []byte(key))
 	h.Write([]byte(msg))

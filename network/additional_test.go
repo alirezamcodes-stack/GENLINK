@@ -381,3 +381,30 @@ func TestFactionValidationAndPropagation(t *testing.T) {
 	bad := launch(3, false, host.view().Invite, "evil<script>")
 	wait(t, bad, func(s Status) bool { return s.State == "Error" })
 }
+
+func TestShortInviteCode(t *testing.T) {
+	h := &Hub{Home: true, AllowPublicCreate: true}
+	url := setup(t, h)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	mk := func(id int, create bool, invite string) *station {
+		p := &station{w: &wire{make(chan []byte, 32), make(chan []byte, 32), make(chan struct{}), byte(id)}, stop: cancel, kick: make(chan int, 4)}
+		c := Client{
+			Settings: Settings{Server: url, Name: "S" + string(rune('0'+id)), Create: create, Invite: invite, ShortInvite: create},
+			Adapter:  p.w,
+			loopback: true,
+			Report:   func(s Status) { p.Lock(); p.s = s; p.Unlock() },
+		}
+		go func() { _ = c.Run(ctx) }()
+		return p
+	}
+	host := mk(1, true, "")
+	wait(t, host, online)
+	inv := host.view().Invite
+	if len(inv) != 8 || !shortInviteRE.MatchString(inv) {
+		t.Fatalf("expected 8-char short invite, got %q", inv)
+	}
+	guest := mk(2, false, inv)
+	wait(t, guest, func(s Status) bool { return len(s.Players) == 2 })
+	wait(t, host, func(s Status) bool { return len(s.Players) == 2 })
+}

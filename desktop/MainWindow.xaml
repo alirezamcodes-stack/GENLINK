@@ -32,9 +32,10 @@
      <RowDefinition Height="*"/>
     </Grid.RowDefinitions>
 
-    <!-- Atmospheric Soft Background Layers (Dynamic Faction Glow) -->
+    <!-- Atmospheric Soft Background Layers (Dynamic Faction Glow + Winter Snow) -->
     <Border Grid.RowSpan="2" Background="{StaticResource TacticalGridBrush}" IsHitTestVisible="False"/>
     <Border Grid.RowSpan="2" Background="{DynamicResource HeroGlowBrush}" IsHitTestVisible="False"/>
+    <Canvas x:Name="SnowCanvas" Grid.RowSpan="2" IsHitTestVisible="False" ClipToBounds="True"/>
     <Border Grid.Row="0" Height="2" VerticalAlignment="Top" Background="{DynamicResource TopHairlineBrush}" IsHitTestVisible="False"/>
 
     <!-- Minimal Frameless Tactical Titlebar -->
@@ -74,6 +75,11 @@
          <TextBlock x:Name="StateText" FontWeight="SemiBold" FontSize="12"/>
         </StackPanel>
        </Border>
+
+       <!-- Subtle Winter Snow Toggle -->
+       <Button x:Name="SnowToggleBtn" Style="{StaticResource TitleBtn}" Click="ToggleSnow" Margin="0,0,2,0" Padding="8,0" ToolTip="Winter snow">
+        <TextBlock x:Name="SnowIcon" Text="❄" FontSize="13.5" Foreground="#93C5FD" VerticalAlignment="Center"/>
+       </Button>
 
        <!-- Quick Faction Theme Switch Pill -->
        <Button x:Name="ThemeQuickBtn" Style="{StaticResource TitleBtn}" Click="OpenThemeSettings" Margin="0,0,2,0">
@@ -365,6 +371,12 @@
          <Border Grid.Row="3" BorderBrush="#1A2233" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,8,0,0">
           <DockPanel>
            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="LobbyTestBtn" Style="{StaticResource Ghost}" Click="TestLobbyClick" Padding="11,6.5" Margin="0,0,8,0" Visibility="Collapsed">
+             <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource IconRadar}" Stroke="{StaticResource Sky}" StrokeThickness="1.7" Width="12.5" Height="12.5" Stretch="Uniform" Margin="0,0,6,0"/>
+              <TextBlock x:Name="LobbyTestText" Tag="Test lobby|تست لابی" FontSize="12" FontWeight="SemiBold"/>
+             </StackPanel>
+            </Button>
             <Button Style="{StaticResource Ghost}" Click="FixNetwork" Padding="11,6.5" Margin="0,0,8,0">
              <StackPanel Orientation="Horizontal">
               <Path Data="{StaticResource IconWrench}" Stroke="{DynamicResource GoldLight}" StrokeThickness="1.6" Width="12.5" Height="12.5" Stretch="Uniform" Margin="0,0,6,0"/>
