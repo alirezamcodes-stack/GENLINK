@@ -141,8 +141,8 @@
   } catch {}
 
   let releaseData = {
-    tag: "v0.9.5",
-    name: "GENLINK v0.9.5",
+    tag: "v0.9.6",
+    name: "GENLINK v0.9.6",
     body: "",
     date: "",
     pageUrl: `https://github.com/${OWNER}/${REPO}/releases/latest`,

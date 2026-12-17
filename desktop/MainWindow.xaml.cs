@@ -404,12 +404,13 @@ public partial class MainWindow : Window
 
     void UpdateMode()
     {
-        Create.Background = creating ? AccentSoftBg : Brushes.Transparent;
-        Join.Background = !creating ? AccentSoftBg : Brushes.Transparent;
-        CreateTabText.Foreground = creating ? AccentLight : Dim;
-        JoinTabText.Foreground = !creating ? AccentLight : Dim;
-        CreateIcon.Stroke = creating ? AccentPrimary : Dim;
-        JoinIcon.Stroke = !creating ? AccentPrimary : Dim;
+        var activeTabBg = BrushOf(32, 37, 48);
+        Create.Background = creating ? activeTabBg : Brushes.Transparent;
+        Join.Background = !creating ? activeTabBg : Brushes.Transparent;
+        CreateTabText.Foreground = creating ? TextMain : Muted;
+        JoinTabText.Foreground = !creating ? TextMain : Muted;
+        CreateIcon.Stroke = creating ? AccentPrimary : Muted;
+        JoinIcon.Stroke = !creating ? AccentPrimary : Muted;
 
         bool home = creating && Dedicated.IsChecked != true;
         KeyPanel.Visibility = creating && !home ? Visibility.Visible : Visibility.Collapsed;
@@ -465,60 +466,40 @@ public partial class MainWindow : Window
 
     Border BuildPlayerRow(Player p)
     {
-        var row = new Grid { Height = 48 };
+        var row = new Grid { Height = 44 };
         AddCols(row);
 
-        // Column 0: Slot Badge + Player Name + Faction Crest + Host Tag
-        var namePanel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        var slotBadge = new Border
+        // Column 0: Clean status dot + Player Name + quiet muted inline tag (NO pill soup)
+        var (label, pathFg) = p.Path switch
         {
-            Width = 26, Height = 26, CornerRadius = new CornerRadius(7),
-            Background = p.Slot == 1 ? AccentSoftBg : SlotBg,
-            BorderBrush = p.Slot == 1 ? AccentPrimary : SlotBorder,
-            BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 9, 0),
-            Child = new TextBlock
-            {
-                Text = p.Slot.ToString("00"), FontFamily = Mono, FontSize = 11, FontWeight = FontWeights.Bold,
-                Foreground = p.Slot == 1 ? AccentLight : Dim, HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight
-            }
+            "Local" => (L("You", "شما"), Sky),
+            "Direct" => (L("Direct", "مستقیم"), Emerald),
+            "Host relay" => (L("Host relay", "رله میزبان"), Amber),
+            "Relay" => (L("Relay", "رله"), Amber),
+            _ => (L("Connecting…", "در حال اتصال…"), Muted)
         };
-        namePanel.Children.Add(slotBadge);
+
+        var namePanel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        namePanel.Children.Add(new Ellipse
+        {
+            Width = 6, Height = 6, Fill = pathFg, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center
+        });
         namePanel.Children.Add(new TextBlock
         {
-            Text = p.Name, FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = TextMain,
-            TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 128, ToolTip = p.Name
+            Text = p.Name, FontSize = 13, FontWeight = FontWeights.Medium, Foreground = TextMain,
+            TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 140, ToolTip = p.Name
         });
 
-        // Faction Crest Badge (local slot always reflects active theme live; remote peers show their reported faction)
         var fId = p.Path == "Local" ? themeId : p.Faction;
-        if (!string.IsNullOrWhiteSpace(fId))
+        var metaParts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(fId)) metaParts.Add(Themes.Get(fId).Tag);
+        if (p.Slot == 1) metaParts.Add(L("Host", "میزبان"));
+        if (metaParts.Count > 0)
         {
-            var (tag, fText, fBg, fBd, fIcon) = Themes.BadgeFor(fId);
-            var crestStack = new StackPanel { Orientation = Orientation.Horizontal, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center };
-            crestStack.Children.Add(new System.Windows.Shapes.Path
+            namePanel.Children.Add(new TextBlock
             {
-                Data = fIcon, Fill = fText, Width = 9, Height = 9, Stretch = Stretch.Uniform,
-                Margin = new Thickness(0, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center
-            });
-            crestStack.Children.Add(new TextBlock { Text = tag, FontFamily = Mono, FontSize = 9.5, FontWeight = FontWeights.Bold, Foreground = fText });
-            namePanel.Children.Add(new Border
-            {
-                Background = fBg, BorderBrush = fBd, BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(5), Padding = new Thickness(5.5, 1.5, 5.5, 1.5),
-                Margin = new Thickness(7, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
-                Child = crestStack
-            });
-        }
-
-        if (p.Slot == 1)
-        {
-            namePanel.Children.Add(new Border
-            {
-                Background = AccentSoftBg, BorderBrush = AccentPanelBorder, BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(5), Padding = new Thickness(5.5, 1.5, 5.5, 1.5), Margin = new Thickness(5, 0, 0, 0),
-                VerticalAlignment = VerticalAlignment.Center,
-                Child = new TextBlock { Text = L("HOST", "میزبان"), FontSize = 9.5, FontWeight = FontWeights.Bold, Foreground = AccentLight }
+                Text = string.Join(" · ", metaParts), FontSize = 11, Foreground = Muted,
+                Margin = new Thickness(8, 1, 0, 0), VerticalAlignment = VerticalAlignment.Center
             });
         }
         Grid.SetColumn(namePanel, 0); row.Children.Add(namePanel);
@@ -531,47 +512,37 @@ public partial class MainWindow : Window
         };
         Grid.SetColumn(ip, 1); row.Children.Add(ip);
 
-        // Column 2: Path Pill
-        var (label, fg, bg, bd) = p.Path switch
+        // Column 2: Clean Colored Path Text (NO bordered pill)
+        var pathTxt = new TextBlock
         {
-            "Local" => (L("You", "شما"), Teal, TealBg, SkyBorder),
-            "Direct" => (L("Direct", "مستقیم"), Emerald, EmeraldBg, EmeraldBorder),
-            "Host relay" => (L("Host relay", "رله میزبان"), Amber, AmberBg, AmberBorder),
-            "Relay" => (L("Relay", "رله"), Sky, SkyBg, SkyBorder),
-            _ => (L("Connecting…", "در حال اتصال…"), Dim, StepIdleBg, StepIdleBorder)
+            Text = label, FontSize = 12, FontWeight = FontWeights.Medium, Foreground = pathFg,
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.NoWrap
         };
-        var pillStack = new StackPanel { Orientation = Orientation.Horizontal };
-        pillStack.Children.Add(new Ellipse { Width = 6, Height = 6, Fill = fg, Margin = new Thickness(0, 0, 6, 0) });
-        pillStack.Children.Add(new TextBlock { Text = label, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = fg, TextWrapping = TextWrapping.NoWrap });
-        var pill = new Border
-        {
-            Background = bg, BorderBrush = bd, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(7),
-            Padding = new Thickness(8, 3, 8, 3), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center,
-            Child = pillStack
-        };
-        Grid.SetColumn(pill, 2); row.Children.Add(pill);
+        Grid.SetColumn(pathTxt, 2); row.Children.Add(pathTxt);
 
-        // Column 3: Signal Bars + Ping
+        // Column 3: Ping
         string metric(int n, string unit = "") => n < 0 ? "—" : n + unit;
         var pingBrush = p.Ping < 0 ? Muted : p.Ping < 70 ? Emerald : p.Ping < 150 ? Amber : Rose;
-        var sigPanel = new StackPanel { Orientation = Orientation.Horizontal, FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
-        if (p.Path != "Local") sigPanel.Children.Add(SignalBars(p.Ping));
-        sigPanel.Children.Add(new TextBlock { Text = metric(p.Ping, " ms"), FontSize = 12, FontFamily = Mono, FontWeight = p.Ping >= 0 ? FontWeights.SemiBold : FontWeights.Normal, Foreground = pingBrush });
-        Grid.SetColumn(sigPanel, 3); row.Children.Add(sigPanel);
+        var pingTxt = new TextBlock
+        {
+            Text = metric(p.Ping, " ms"), FontSize = 12, FontFamily = Mono, Foreground = pingBrush,
+            FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left
+        };
+        Grid.SetColumn(pingTxt, 3); row.Children.Add(pingTxt);
 
         // Column 4 & 5: Jitter & Loss
-        var jitter = new TextBlock { Text = metric(p.Jitter, " ms"), FontSize = 11.5, FontFamily = Mono, Foreground = Dim, FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left };
-        var loss = new TextBlock { Text = metric(p.Loss, "%"), FontSize = 11.5, FontFamily = Mono, Foreground = p.Loss > 5 ? Rose : Dim, FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left };
+        var jitter = new TextBlock { Text = metric(p.Jitter, " ms"), FontSize = 11.5, FontFamily = Mono, Foreground = Muted, FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left };
+        var loss = new TextBlock { Text = metric(p.Loss, "%"), FontSize = 11.5, FontFamily = Mono, Foreground = p.Loss > 5 ? Rose : Muted, FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left };
         Grid.SetColumn(jitter, 4); row.Children.Add(jitter);
         Grid.SetColumn(loss, 5); row.Children.Add(loss);
 
-        // Column 6: Kick action (Host only)
+        // Column 6: Quiet Borderless Kick Action (Host only)
         if (current.Slot == 1 && p.Slot > 1)
         {
             Button kick = new()
             {
-                Content = "✕", Padding = new Thickness(0), Width = 26, Height = 26, FontSize = 11.5,
-                ToolTip = L("Remove player", "حذف بازیکن"), Foreground = Rose, Background = RoseBg, BorderBrush = RoseBorder
+                Content = "✕", Padding = new Thickness(0), Width = 24, Height = 24, FontSize = 11,
+                ToolTip = L("Remove player", "حذف بازیکن"), Foreground = Muted, Background = Brushes.Transparent, BorderThickness = new Thickness(0)
             };
             kick.Click += (_, _) =>
             {
@@ -583,8 +554,9 @@ public partial class MainWindow : Window
 
         return new Border
         {
-            Background = RowBg, BorderBrush = RowBorder, BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(11), Padding = new Thickness(10, 1, 10, 1), Margin = new Thickness(0, 3, 0, 3),
+            Background = Brushes.Transparent,
+            BorderBrush = BrushOf(29, 33, 43),
+            BorderThickness = new Thickness(0, 0, 0, 1),
             Child = row
         };
     }
@@ -725,8 +697,8 @@ public partial class MainWindow : Window
         var stateBrush = online ? Emerald : active ? AccentPrimary : connectFailed ? Rose : Muted;
         Light.Fill = stateBrush;
         LightHalo.Fill = stateBrush;
-        StatusPill.Background = online ? EmeraldBg : active ? AccentSoftBg : connectFailed ? RoseBg : StatusIdleBg;
-        StatusPill.BorderBrush = online ? EmeraldBorder : active ? AccentPrimary : connectFailed ? RoseBorder : StatusIdleBorder;
+        StatusPill.Background = Brushes.Transparent;
+        StatusPill.BorderBrush = Brushes.Transparent;
         StateText.Foreground = online ? Emerald : active ? AccentLight : connectFailed ? Rose : Dim;
 
         // Breathing pulse animation on status light when online or connecting
@@ -810,14 +782,14 @@ public partial class MainWindow : Window
         if (ipApplied != "")
         {
             IpChip.Visibility = Visibility.Visible;
-            IpChip.Background = EmeraldBg; IpChip.BorderBrush = EmeraldBorder;
+            IpChip.Background = Brushes.Transparent; IpChip.BorderBrush = Brushes.Transparent;
             IpChipText.Foreground = Emerald;
-            IpChipText.Text = L($"LAN IP {ipApplied} ✓", $"آدرس بازی {ipApplied} ✓");
+            IpChipText.Text = $"{ipApplied} ✓";
         }
         else if (online && gameNote != "")
         {
             IpChip.Visibility = Visibility.Visible;
-            IpChip.Background = AmberBg; IpChip.BorderBrush = AmberBorder;
+            IpChip.Background = Brushes.Transparent; IpChip.BorderBrush = Brushes.Transparent;
             IpChipText.Foreground = Amber;
             IpChipText.Text = L("Close game to save IP", "بازی را ببندید");
         }
@@ -1122,20 +1094,19 @@ public partial class MainWindow : Window
         for (int i = 0; i < stages.Length; i++)
         {
             var st = stages[i];
-            var (bg, bd, badgeBg, badgeBd, badgeFg, glyph, titleFg, detFg) = st.State switch
+            var (badgeFg, glyph, titleFg, detFg) = st.State switch
             {
-                StageState.Done => (BrushOf(14, 27, 25), BrushOf(27, 66, 56), EmeraldBg, EmeraldBorder, Emerald, "✓", TextMain, Emerald),
-                StageState.Active => (AccentSoftBg, AccentPrimary, AccentSoftBg, AccentPrimary, AccentPrimary, "●", TextMain, AccentLight),
-                StageState.Warn => (BrushOf(28, 23, 17), AmberBorder, AmberBg, AmberBorder, Amber, "!", TextMain, Amber),
-                StageState.Failed => (BrushOf(36, 18, 24), RoseBorder, RoseBg, RoseBorder, Rose, "✕", Rose, Rose),
-                _ => (BrushOf(15, 20, 32), BrushOf(26, 35, 52), StepIdleBg, StepIdleBorder, Muted, (i + 1).ToString(), Dim, Muted)
+                StageState.Done => (Emerald, "✓", TextMain, Emerald),
+                StageState.Active => (AccentPrimary, "●", TextMain, AccentLight),
+                StageState.Warn => (Amber, "!", TextMain, Amber),
+                StageState.Failed => (Rose, "✕", Rose, Rose),
+                _ => (Muted, (i + 1).ToString(), Muted, Muted)
             };
             var row = new DockPanel { LastChildFill = true };
 
             UIElement badgeContent;
             if (st.State == StageState.Active)
             {
-                // Living pulsing dot on the active loading stage!
                 var pulseGrid = new Grid { Width = 14, Height = 14 };
                 var sc = new ScaleTransform(1, 1);
                 var halo = new Ellipse { Width = 9, Height = 9, Fill = AccentPrimary, Opacity = 0.35, RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = sc, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
@@ -1147,14 +1118,13 @@ public partial class MainWindow : Window
             }
             else
             {
-                badgeContent = new TextBlock { Text = glyph, FontFamily = Mono, FontSize = 10.5, FontWeight = FontWeights.Bold, Foreground = badgeFg, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                badgeContent = new TextBlock { Text = glyph, FontFamily = Mono, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = badgeFg, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             }
 
             var badge = new Border
             {
-                Width = 22, Height = 22, CornerRadius = new CornerRadius(11),
-                Background = badgeBg, BorderBrush = badgeBd, BorderThickness = new Thickness(1.2),
-                Margin = new Thickness(0, 0, 9, 0), VerticalAlignment = VerticalAlignment.Center,
+                Width = 20, Height = 20, Background = Brushes.Transparent,
+                Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center,
                 Child = badgeContent
             };
             DockPanel.SetDock(badge, Dock.Left);
@@ -1165,7 +1135,7 @@ public partial class MainWindow : Window
             {
                 var detBlock = new TextBlock
                 {
-                    Text = det, FontSize = 11.5, FontWeight = FontWeights.Medium, Foreground = detFg,
+                    Text = det, FontSize = 11.5, FontWeight = FontWeights.Normal, Foreground = detFg,
                     VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0),
                     TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 240, ToolTip = det
                 };
@@ -1175,17 +1145,19 @@ public partial class MainWindow : Window
 
             row.Children.Add(new TextBlock
             {
-                Text = L(st.En, st.Fa), FontSize = 12,
-                FontWeight = st.State == StageState.Active || st.State == StageState.Failed ? FontWeights.SemiBold : FontWeights.Medium,
+                Text = L(st.En, st.Fa), FontSize = 12.5,
+                FontWeight = st.State == StageState.Active || st.State == StageState.Failed ? FontWeights.Medium : FontWeights.Normal,
                 Foreground = titleFg, VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis
             });
 
             ConnectSteps.Children.Add(new Border
             {
-                Background = bg, BorderBrush = bd, BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(9), Padding = new Thickness(10, 6, 11, 6),
-                Margin = new Thickness(0, 0, 0, 5), Child = row
+                Background = Brushes.Transparent,
+                BorderBrush = BrushOf(29, 33, 43),
+                BorderThickness = new Thickness(0, 0, 0, i < stages.Length - 1 ? 1 : 0),
+                Padding = new Thickness(2, 9, 2, 9),
+                Child = row
             });
         }
 

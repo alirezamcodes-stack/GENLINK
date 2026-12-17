@@ -20,439 +20,355 @@
         StateChanged="WindowStateChanged">
 
  <shell:WindowChrome.WindowChrome>
-  <shell:WindowChrome CaptionHeight="56" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="12" UseAeroCaptionButtons="False"/>
+  <shell:WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="10" UseAeroCaptionButtons="False"/>
  </shell:WindowChrome.WindowChrome>
 
  <!-- Root must stay Grid for layout & UiCheck compatibility -->
- <Grid Background="#080B10">
-  <Border x:Name="RootFrame" BorderBrush="#1E273A" BorderThickness="1" Background="#080B10">
+ <Grid Background="#0E1014">
+  <Border x:Name="RootFrame" BorderBrush="#232834" BorderThickness="1" Background="#0E1014">
    <Grid>
     <Grid.RowDefinitions>
-     <RowDefinition Height="58"/>
+     <RowDefinition Height="44"/>
      <RowDefinition Height="*"/>
+     <RowDefinition Height="52"/>
     </Grid.RowDefinitions>
 
-    <!-- Atmospheric Soft Background Layers (Dynamic Faction Glow + Winter Snow) -->
-    <Border Grid.RowSpan="2" Background="{StaticResource TacticalGridBrush}" IsHitTestVisible="False"/>
-    <Border Grid.RowSpan="2" Background="{DynamicResource HeroGlowBrush}" IsHitTestVisible="False"/>
-    <Canvas x:Name="SnowCanvas" Grid.RowSpan="2" IsHitTestVisible="False" ClipToBounds="True"/>
-    <Border Grid.Row="0" Height="2" VerticalAlignment="Top" Background="{DynamicResource TopHairlineBrush}" IsHitTestVisible="False"/>
+    <!-- Optional Subtle Winter Snow Layer (non-interactive, off-clickable) -->
+    <Canvas x:Name="SnowCanvas" Grid.RowSpan="3" IsHitTestVisible="False" ClipToBounds="True"/>
 
-    <!-- Minimal Frameless Tactical Titlebar -->
-    <Border Grid.Row="0" Background="#CC0C1018" BorderBrush="#192131" BorderThickness="0,0,0,1" Padding="22,0,12,0">
+    <!-- Slim Native Titlebar (Linear / Tailscale style) -->
+    <Border Grid.Row="0" Background="#0E1014" BorderBrush="#20242E" BorderThickness="0,0,0,1" Padding="16,0,8,0">
      <DockPanel LastChildFill="False">
-      <!-- Clean Brand Lockup (always LTR) -->
+      <!-- Crisp Flat Brand Lockup (always LTR) -->
       <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
-       <Image Source="pack://application:,,,/GENLINK;component/Assets/genlink-emblem.png" Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,10,0"/>
-       <TextBlock Text="GEN" FontWeight="Bold" FontSize="19" Foreground="#F7F9FC"/>
-       <TextBlock Text="LINK" FontWeight="Bold" FontSize="19" Foreground="{DynamicResource Orange}"/>
-       <Border Background="#131A28" BorderBrush="#243047" BorderThickness="1" CornerRadius="6" Padding="7,1.5" Margin="9,0,0,0" VerticalAlignment="Center">
-        <TextBlock x:Name="HeaderVerText" Text="v0.6.0" FontFamily="{StaticResource MonoFont}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Dim}"/>
-       </Border>
+       <Image Source="pack://application:,,,/GENLINK;component/Assets/genlink-emblem.png" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,8,0"/>
+       <TextBlock Text="GENLINK" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
+       <TextBlock x:Name="HeaderVerText" Text="v0.9.6" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{StaticResource Muted}" Margin="8,1,0,0"/>
       </StackPanel>
 
-      <!-- Right Controls -->
+      <!-- Quiet Titlebar Controls -->
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
-       <!-- Update Available Pill -->
-       <Button x:Name="UpdatePillBtn" Style="{StaticResource Ghost}" Background="#102A24" BorderBrush="#1E5245" Padding="10,5" Margin="0,0,8,0" Click="OpenUpdateModal" Visibility="Collapsed">
+       <Button x:Name="UpdatePillBtn" Style="{StaticResource TitleBtn}" Click="OpenUpdateModal" Margin="0,0,4,0" Visibility="Collapsed">
         <StackPanel Orientation="Horizontal">
-         <Path Data="{StaticResource IconDownload}" Stroke="{StaticResource Emerald}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"/>
-         <TextBlock x:Name="UpdatePillText" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Emerald}"/>
+         <Ellipse Width="6" Height="6" Fill="{StaticResource Emerald}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+         <TextBlock x:Name="UpdatePillText" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Emerald}"/>
         </StackPanel>
        </Button>
 
-       <!-- Live Breathing Status Pill -->
-       <Border x:Name="StatusPill" Background="#111724" BorderBrush="#222C40" BorderThickness="1" CornerRadius="14" Padding="12,5" Margin="0,0,10,0">
+       <!-- Quiet Inline Status (No Pill Box) -->
+       <Border x:Name="StatusPill" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Padding="6,0" Margin="0,0,6,0" VerticalAlignment="Center">
         <StackPanel Orientation="Horizontal">
-         <Grid Width="12" Height="12" Margin="0,0,7,0" VerticalAlignment="Center">
-          <Ellipse x:Name="LightHalo" Width="10" Height="10" Fill="#67748E" Opacity="0.22" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Center" VerticalAlignment="Center">
+         <Grid Width="12" Height="12" Margin="0,0,6,0" VerticalAlignment="Center">
+          <Ellipse x:Name="LightHalo" Width="12" Height="12" Fill="#666F80" Opacity="0.16" RenderTransformOrigin="0.5,0.5">
            <Ellipse.RenderTransform>
             <ScaleTransform x:Name="LightHaloScale" ScaleX="1" ScaleY="1"/>
            </Ellipse.RenderTransform>
           </Ellipse>
-          <Ellipse x:Name="Light" Width="6" Height="6" Fill="#67748E" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Ellipse x:Name="Light" Width="6" Height="6" Fill="#666F80" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          </Grid>
-         <TextBlock x:Name="StateText" FontWeight="SemiBold" FontSize="12"/>
+         <TextBlock x:Name="StateText" FontWeight="Medium" FontSize="12"/>
         </StackPanel>
        </Border>
 
-       <!-- Subtle Winter Snow Toggle -->
-       <Button x:Name="SnowToggleBtn" Style="{StaticResource TitleBtn}" Click="ToggleSnow" Margin="0,0,2,0" Padding="8,0" ToolTip="Winter snow">
-        <TextBlock x:Name="SnowIcon" Text="❄" FontSize="13.5" Foreground="#93C5FD" VerticalAlignment="Center"/>
+       <Border Width="1" Height="14" Background="#20242E" Margin="2,0,4,0"/>
+
+       <Button x:Name="SnowToggleBtn" Style="{StaticResource TitleBtn}" Click="ToggleSnow" Padding="7,4" ToolTip="Winter snow">
+        <TextBlock x:Name="SnowIcon" Text="❄" FontSize="12" Foreground="#93C5FD" VerticalAlignment="Center"/>
        </Button>
 
-       <!-- Quick Faction Theme Switch Pill -->
-       <Button x:Name="ThemeQuickBtn" Style="{StaticResource TitleBtn}" Click="OpenThemeSettings" Margin="0,0,2,0">
+       <Button x:Name="ThemeQuickBtn" Style="{StaticResource TitleBtn}" Click="OpenThemeSettings" Padding="7,4">
         <StackPanel Orientation="Horizontal">
-         <Ellipse Width="9" Height="9" Fill="{DynamicResource Orange}" Margin="0,0,6,0" VerticalAlignment="Center"/>
-         <TextBlock x:Name="ThemeQuickText" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Dim}"/>
+         <Ellipse Width="7" Height="7" Fill="{DynamicResource Orange}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+         <TextBlock x:Name="ThemeQuickText" FontSize="11.5" FontWeight="Medium" Foreground="{StaticResource Dim}"/>
         </StackPanel>
        </Button>
 
-       <Button x:Name="LocaleButton" Style="{StaticResource TitleBtn}" Click="ToggleLanguage" Margin="0,0,2,0">
-        <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
-         <Path Data="{StaticResource IconGlobe}" Stroke="{StaticResource Dim}" StrokeThickness="1.5" Width="13.5" Height="13.5" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-         <TextBlock x:Name="LocaleText" Text="فارسی" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
-        </StackPanel>
+       <Button x:Name="LocaleButton" Style="{StaticResource TitleBtn}" Click="ToggleLanguage" Padding="7,4">
+        <TextBlock x:Name="LocaleText" Text="فارسی" FontSize="12" FontWeight="Medium" Foreground="{StaticResource Dim}"/>
        </Button>
 
-       <Button Style="{StaticResource TitleBtn}" Click="SettingsClick" Margin="0,0,2,0">
-        <StackPanel Orientation="Horizontal">
-         <Path Data="{StaticResource IconSettings}" Stroke="{StaticResource Dim}" StrokeThickness="1.5" Width="13.5" Height="13.5" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-         <TextBlock Tag="Settings|تنظیمات" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
-        </StackPanel>
+       <Button Style="{StaticResource TitleBtn}" Click="SettingsClick" Padding="7,4">
+        <TextBlock Tag="Settings|تنظیمات" FontSize="12" FontWeight="Medium" Foreground="{StaticResource Dim}"/>
        </Button>
 
-       <Button Style="{StaticResource TitleBtn}" Click="AboutClick" Margin="0,0,4,0">
-        <StackPanel Orientation="Horizontal">
-         <Path Data="{StaticResource IconShield}" Stroke="{StaticResource Dim}" StrokeThickness="1.5" Width="13.5" Height="13.5" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-         <TextBlock Tag="About|درباره" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
-        </StackPanel>
+       <Button Style="{StaticResource TitleBtn}" Click="AboutClick" Padding="7,4" Margin="0,0,2,0">
+        <TextBlock Tag="About|درباره" FontSize="12" FontWeight="Medium" Foreground="{StaticResource Dim}"/>
        </Button>
 
-       <Border Width="1" Height="18" Background="#1F283B" Margin="5,0,7,0"/>
+       <Border Width="1" Height="14" Background="#20242E" Margin="4,0,6,0"/>
 
        <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
         <Button Style="{StaticResource ChromeBtn}" Click="MinClick" ToolTip="Minimize">
-         <Path Data="M0,5 L10,5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Width="10" Height="10"/>
+         <Path Data="M0,5 L10,5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" Width="10" Height="10"/>
         </Button>
         <Button x:Name="MaxBtn" Style="{StaticResource ChromeBtn}" Click="MaxClick" ToolTip="Maximize">
-         <Path x:Name="MaxIcon" Data="M1,1 L9,1 L9,9 L1,9 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" Width="10" Height="10"/>
+         <Path x:Name="MaxIcon" Data="M1,1 L9,1 L9,9 L1,9 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" Width="10" Height="10"/>
         </Button>
         <Button Style="{StaticResource ChromeCloseBtn}" Click="CloseClick" ToolTip="Close">
-         <Path Data="M1,1 L9,9 M9,1 L1,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="10" Height="10"/>
+         <Path Data="M1,1 L9,9 M9,1 L1,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="10" Height="10"/>
         </Button>
        </StackPanel>
       </StackPanel>
      </DockPanel>
     </Border>
 
-    <!-- Main Calm Dashboard Area -->
-    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-     <Grid Margin="24,20,24,20">
+    <!-- Real Edge-to-Edge Split-Pane Workspace -->
+    <Grid Grid.Row="1">
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="292"/>
+      <ColumnDefinition Width="*"/>
+     </Grid.ColumnDefinitions>
+
+     <!-- Left/Start Sidebar (#0E1014, hairline divided) -->
+     <Border Grid.Column="0" Background="#0E1014" BorderBrush="#20242E" BorderThickness="0,0,1,0" Padding="18,18,18,16">
+      <Grid>
+       <!-- Disconnected Setup Form -->
+       <StackPanel x:Name="Form">
+        <!-- Flat Segmented Switch -->
+        <Border Background="#151820" BorderBrush="#20242E" BorderThickness="1" CornerRadius="8" Padding="3" Margin="0,0,0,6">
+         <UniformGrid Columns="2">
+          <Button x:Name="Create" Click="Mode" BorderThickness="0" Padding="8,6" FontSize="12" Background="#222733">
+           <StackPanel Orientation="Horizontal">
+            <Path x:Name="CreateIcon" Data="{StaticResource IconPlus}" Stroke="{DynamicResource Orange}" StrokeThickness="1.8" Width="11" Height="11" Stretch="Uniform" Margin="0,0,6,0"/>
+            <TextBlock x:Name="CreateTabText" Tag="Create room|ساخت اتاق" FontWeight="SemiBold" FontSize="12"/>
+           </StackPanel>
+          </Button>
+          <Button x:Name="Join" Click="Mode" BorderThickness="0" Padding="8,6" FontSize="12" Background="Transparent">
+           <StackPanel Orientation="Horizontal">
+            <Path x:Name="JoinIcon" Data="{StaticResource IconLink}" Stroke="{StaticResource Muted}" StrokeThickness="1.7" Width="12" Height="12" Stretch="Uniform" Margin="0,0,6,0"/>
+            <TextBlock x:Name="JoinTabText" Tag="Join room|ورود به اتاق" FontWeight="SemiBold" FontSize="12"/>
+           </StackPanel>
+          </Button>
+         </UniformGrid>
+        </Border>
+
+        <TextBlock Style="{StaticResource Label}" Tag="Player name|نام بازیکن"/>
+        <TextBox x:Name="Nickname" MaxLength="24"/>
+
+        <!-- Quiet Inline Hub Note (no heavy box) -->
+        <StackPanel x:Name="HostBanner" Orientation="Horizontal" Margin="0,12,0,0">
+         <Ellipse Width="6" Height="6" Fill="{StaticResource Emerald}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+         <TextBlock Tag="Frankfurt Hub · Direct P2P + WSS Relay|سرور فرانکفورت · اتصال مستقیم + رله" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <TextBlock x:Name="EndpointLabel" Style="{StaticResource Label}"/>
+        <DockPanel x:Name="EndpointPanel">
+         <Button x:Name="PasteButton" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="PasteInvite" Padding="10,0" Height="38" Margin="6,0,0,0" Visibility="Collapsed">
+          <TextBlock Tag="Paste|جایگذاری" FontSize="12" FontWeight="Medium"/>
+         </Button>
+         <TextBox x:Name="Endpoint" FlowDirection="LeftToRight" MaxLength="300"/>
+        </DockPanel>
+
+        <StackPanel x:Name="KeyPanel">
+         <TextBlock Style="{StaticResource Label}" Tag="Server host key|کلید میزبان سرور"/>
+         <PasswordBox x:Name="Key" MaxLength="128" FlowDirection="LeftToRight"/>
+        </StackPanel>
+
+        <TextBlock Style="{StaticResource Label}" Tag="Room password (optional)|رمز اتاق (اختیاری)"/>
+        <PasswordBox x:Name="Password" MaxLength="128"/>
+
+        <Button x:Name="Connect" Style="{StaticResource Accent}" Margin="0,18,0,0" Click="Start">
+         <StackPanel Orientation="Horizontal">
+          <Path x:Name="ConnectIcon" Data="{StaticResource IconRadar}" Stroke="{DynamicResource AccentFg}" StrokeThickness="1.8" Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0"/>
+          <TextBlock x:Name="ConnectText" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource AccentFg}"/>
+         </StackPanel>
+        </Button>
+        <TextBlock x:Name="Help" FontSize="11" Margin="0,10,0,0" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+       </StackPanel>
+
+       <!-- Connected Active Session Sidebar -->
+       <Grid x:Name="Session" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+         <RowDefinition Height="*"/>
+         <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+         <DockPanel Margin="0,0,0,14">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+           <TextBlock x:Name="SessionTimerText" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,0,8,0" FlowDirection="LeftToRight" Visibility="Collapsed"/>
+           <TextBlock x:Name="SessionModeText" FontSize="11" Foreground="{StaticResource Muted}"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+           <Ellipse Width="7" Height="7" Fill="{StaticResource Emerald}" Margin="0,0,7,0"/>
+           <TextBlock Tag="Active room|اتاق فعال" FontSize="13.5" FontWeight="SemiBold"/>
+          </StackPanel>
+         </DockPanel>
+
+         <TextBlock Style="{StaticResource Label}" Margin="0,0,0,6" Tag="Room code|کد دعوت‌نامه"/>
+         <TextBox x:Name="Share" IsReadOnly="True" FlowDirection="LeftToRight" FontFamily="{StaticResource MonoFont}" Height="46" TextWrapping="Wrap" VerticalContentAlignment="Center" Padding="10,6" FontSize="18" FontWeight="SemiBold"/>
+         <Button x:Name="Copy" Style="{StaticResource Accent}" Height="36" Click="CopyInvite" Margin="0,8,0,8">
+          <StackPanel Orientation="Horizontal">
+           <Path Data="{StaticResource IconCopy}" Stroke="{DynamicResource AccentFg}" StrokeThickness="1.8" Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0"/>
+           <TextBlock x:Name="CopyText" Tag="Copy invitation|کپی کد اتاق" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource AccentFg}"/>
+          </StackPanel>
+         </Button>
+         <TextBlock x:Name="ShareHint" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+         <!-- Clean Hairline Key-Value Row for Virtual IP -->
+         <Border BorderBrush="#20242E" BorderThickness="0,1,0,0" Padding="0,14,0,0">
+          <DockPanel>
+           <Button x:Name="CopyIpButton" DockPanel.Dock="Right" Style="{StaticResource LinkBtn}" Click="CopyIP" VerticalAlignment="Center">
+            <TextBlock x:Name="CopyIpText" Tag="Copy|کپی" FontSize="11.5"/>
+           </Button>
+           <StackPanel>
+            <TextBlock Tag="Virtual LAN IP|آدرس مجازی شما" FontSize="11" Foreground="{StaticResource Muted}"/>
+            <TextBlock x:Name="Address" FontFamily="{StaticResource MonoFont}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextMain}" FlowDirection="LeftToRight" HorizontalAlignment="Left" Margin="0,2,0,0"/>
+           </StackPanel>
+          </DockPanel>
+         </Border>
+        </StackPanel>
+
+        <Button Grid.Row="1" Style="{StaticResource Danger}" Click="Stop" Margin="0,12,0,0">
+         <TextBlock Tag="Disconnect|قطع اتصال" FontWeight="Medium" FontSize="12.5" Foreground="#F2A0A6"/>
+        </Button>
+       </Grid>
+      </Grid>
+     </Border>
+
+     <!-- Main Right/End Content Workspace (#13161C) -->
+     <Grid Grid.Column="1" Background="#13161C">
       <Grid.RowDefinitions>
-       <RowDefinition Height="*" MinHeight="476"/>
+       <RowDefinition Height="46"/>
        <RowDefinition Height="Auto"/>
+       <RowDefinition Height="*"/>
        <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
 
-      <!-- Primary 2-Column Workspace -->
-      <Grid Grid.Row="0">
-       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="348"/>
-        <ColumnDefinition Width="18"/>
-        <ColumnDefinition Width="*"/>
-       </Grid.ColumnDefinitions>
+      <!-- Workspace Header Bar -->
+      <Border Grid.Row="0" BorderBrush="#20242E" BorderThickness="0,0,0,1" Padding="20,0">
+       <DockPanel>
+        <!-- Quiet Borderless Utility Actions -->
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+         <Border x:Name="ResiliencePill" Visibility="Collapsed" Width="0" Height="0"/>
+         <Button x:Name="LobbyTestBtn" Style="{StaticResource LinkBtn}" Click="TestLobbyClick" Margin="0,0,4,0" Visibility="Collapsed">
+          <TextBlock x:Name="LobbyTestText" Tag="Test lobby|تست لابی" FontSize="12" Foreground="{StaticResource Sky}"/>
+         </Button>
+         <Button Style="{StaticResource LinkBtn}" Click="FixNetwork" Margin="0,0,4,0">
+          <TextBlock Tag="Fix LAN|تنظیم شبکه" FontSize="12"/>
+         </Button>
+         <Button Style="{StaticResource LinkBtn}" Click="Diagnostics">
+          <TextBlock Tag="Diagnostics|عیب‌یابی" FontSize="12"/>
+         </Button>
+        </StackPanel>
 
-       <!-- Left Card: Room Control / Active Session -->
-       <Border Style="{StaticResource Card}">
-        <Grid>
-         <!-- Disconnected Setup Form -->
-         <StackPanel x:Name="Form">
-          <!-- Mode Switcher Pill -->
-          <Border Background="{StaticResource Inset}" BorderBrush="#1D2638" BorderThickness="1" CornerRadius="12" Padding="4" Margin="0,0,0,8">
-           <UniformGrid Columns="2">
-            <Button x:Name="Create" Click="Mode" BorderThickness="0" Padding="10,9" FontSize="13">
-             <StackPanel Orientation="Horizontal">
-              <Path x:Name="CreateIcon" Data="{StaticResource IconPlus}" Stroke="{DynamicResource Orange}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0"/>
-              <TextBlock x:Name="CreateTabText" Tag="Create room|ساخت اتاق" FontWeight="SemiBold" FontSize="13"/>
-             </StackPanel>
-            </Button>
-            <Button x:Name="Join" Click="Mode" BorderThickness="0" Padding="10,9" FontSize="13">
-             <StackPanel Orientation="Horizontal">
-              <Path x:Name="JoinIcon" Data="{StaticResource IconLink}" Stroke="{StaticResource Dim}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="14" Height="14" Stretch="Uniform" Margin="0,0,7,0"/>
-              <TextBlock x:Name="JoinTabText" Tag="Join room|ورود به اتاق" FontWeight="SemiBold" FontSize="13"/>
-             </StackPanel>
-            </Button>
-           </UniformGrid>
-          </Border>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <TextBlock Tag="Players|بازیکنان اتاق" FontWeight="SemiBold" FontSize="13.5"/>
+         <TextBlock x:Name="Count" FlowDirection="LeftToRight" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="10,1,0,0"/>
+        </StackPanel>
+       </DockPanel>
+      </Border>
 
-          <TextBlock Style="{StaticResource Label}" Tag="Player callsign|نام بازیکن"/>
-          <TextBox x:Name="Nickname" MaxLength="24"/>
+      <!-- Table Column Headers -->
+      <Border x:Name="HeaderBar" Grid.Row="1" BorderBrush="#1D212B" BorderThickness="0,0,0,1" Padding="20,8" Visibility="Collapsed">
+       <Grid x:Name="Header"/>
+      </Border>
 
-          <!-- Minimal 1-Line Home Hosting Hint (replaces heavy bordered box) -->
-          <Border x:Name="HostBanner" Background="#101724" BorderBrush="#1E293D" BorderThickness="1" CornerRadius="10" Padding="12,9" Margin="0,14,0,2">
-           <StackPanel Orientation="Horizontal">
-            <Ellipse Width="7" Height="7" Fill="{StaticResource Emerald}" Margin="0,0,9,0" VerticalAlignment="Center"/>
-            <TextBlock Tag="GENLINK Frankfurt Hub · Direct P2P + WSS Relay|سرور فرانکفورت GENLINK · اتصال مستقیم + رله پشتیبان" FontSize="11.5" Foreground="{StaticResource Dim}" TextWrapping="Wrap"/>
-           </StackPanel>
-          </Border>
+      <!-- Workspace Body -->
+      <Grid Grid.Row="2">
+       <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="Rows" Margin="20,0,20,12"/>
+       </ScrollViewer>
 
-          <TextBlock x:Name="EndpointLabel" Style="{StaticResource Label}"/>
-          <DockPanel x:Name="EndpointPanel">
-           <Button x:Name="PasteButton" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="PasteInvite" Padding="11,0" Height="42" Margin="7,0,0,0" Visibility="Collapsed">
-            <StackPanel Orientation="Horizontal">
-             <Path Data="{StaticResource IconPaste}" Stroke="{DynamicResource GoldLight}" StrokeThickness="1.6" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"/>
-             <TextBlock Tag="Paste|جایگذاری" FontSize="12.5" FontWeight="SemiBold"/>
-            </StackPanel>
-           </Button>
-           <TextBox x:Name="Endpoint" FlowDirection="LeftToRight" MaxLength="300"/>
-          </DockPanel>
-
-          <StackPanel x:Name="KeyPanel">
-           <TextBlock Style="{StaticResource Label}" Tag="Server host key|کلید میزبان سرور"/>
-           <PasswordBox x:Name="Key" MaxLength="128" FlowDirection="LeftToRight"/>
-          </StackPanel>
-
-          <TextBlock Style="{StaticResource Label}" Tag="Room password (optional)|رمز اتاق (اختیاری)"/>
-          <PasswordBox x:Name="Password" MaxLength="128"/>
-
-          <Button x:Name="Connect" Style="{StaticResource Accent}" Margin="0,20,0,0" Click="Start">
-           <StackPanel Orientation="Horizontal">
-            <Path x:Name="ConnectIcon" Data="{StaticResource IconRadar}" Stroke="{DynamicResource AccentFg}" StrokeThickness="2" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0"/>
-            <TextBlock x:Name="ConnectText" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource AccentFg}"/>
-           </StackPanel>
-          </Button>
-          <TextBlock x:Name="Help" FontSize="11.5" Margin="0,11,0,0" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
-         </StackPanel>
-
-         <!-- Connected Active Session View -->
-         <Grid x:Name="Session" Visibility="Collapsed">
-          <Grid.RowDefinitions>
-           <RowDefinition Height="*"/>
-           <RowDefinition Height="Auto"/>
-          </Grid.RowDefinitions>
+       <!-- Clean 6-Stage Pre-Flight Checklist (Flat Hairline) -->
+       <Border x:Name="ConnectPane" Background="#13161C" Padding="26,20" VerticalAlignment="Center" MaxWidth="540" Visibility="Collapsed">
+        <StackPanel>
+         <DockPanel Margin="0,0,0,10">
+          <TextBlock x:Name="ConnectPct" DockPanel.Dock="Right" Text="0%" FontFamily="{StaticResource MonoFont}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource Orange}" FlowDirection="LeftToRight"/>
           <StackPanel>
-           <DockPanel Margin="0,0,0,14">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-             <TextBlock x:Name="SessionTimerText" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,0,8,0" FlowDirection="LeftToRight" Visibility="Collapsed"/>
-             <Border x:Name="SessionModePill" Background="#141C2B" BorderBrush="#243048" BorderThickness="1" CornerRadius="7" Padding="8,3">
-              <TextBlock x:Name="SessionModeText" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Dim}"/>
-             </Border>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-             <Ellipse Width="8" Height="8" Fill="{StaticResource Emerald}" Margin="0,0,8,0"/>
-             <TextBlock Tag="Active Room|اتاق فعال" FontSize="17" FontWeight="Bold"/>
-            </StackPanel>
-           </DockPanel>
-
-           <!-- Virtual IPv4 Hero Card -->
-           <Border Background="{DynamicResource EmberPanelGrad}" BorderBrush="{DynamicResource EmberPanelBorder}" BorderThickness="1" CornerRadius="12" Margin="0,0,0,14" ClipToBounds="True">
-            <DockPanel>
-             <Border DockPanel.Dock="Left" Width="3" Background="{DynamicResource Orange}"/>
-             <DockPanel Margin="14,12">
-              <Button x:Name="CopyIpButton" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Click="CopyIP" Padding="10,6" VerticalAlignment="Center">
-               <StackPanel Orientation="Horizontal">
-                <Path Data="{StaticResource IconCopy}" Stroke="{DynamicResource GoldLight}" StrokeThickness="1.6" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"/>
-                <TextBlock x:Name="CopyIpText" Tag="Copy IP|کپی IP" FontSize="12" FontWeight="SemiBold"/>
-               </StackPanel>
-              </Button>
-              <StackPanel>
-               <TextBlock Tag="VIRTUAL LAN IP|آدرس مجازی شما" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource Muted}"/>
-               <TextBlock x:Name="Address" FontFamily="{StaticResource MonoFont}" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource Orange}" FlowDirection="LeftToRight" HorizontalAlignment="Left" Margin="0,2,0,0"/>
-              </StackPanel>
-             </DockPanel>
-            </DockPanel>
-           </Border>
-
-           <TextBlock Style="{StaticResource Label}" Margin="0,0,0,6" Tag="Private invitation code|کد دعوت‌نامه اختصاصی"/>
-           <TextBox x:Name="Share" IsReadOnly="True" FlowDirection="LeftToRight" FontFamily="{StaticResource MonoFont}" Height="96" TextWrapping="Wrap" VerticalContentAlignment="Top" Padding="12,10" FontSize="11.5"/>
-           <Button x:Name="Copy" Style="{StaticResource Accent}" Height="42" Click="CopyInvite" Margin="0,10,0,10">
-            <StackPanel Orientation="Horizontal">
-             <Path Data="{StaticResource IconCopy}" Stroke="{DynamicResource AccentFg}" StrokeThickness="2" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0"/>
-             <TextBlock x:Name="CopyText" Tag="Copy invitation|کپی دعوت‌نامه" FontWeight="Bold" FontSize="13.5" Foreground="{DynamicResource AccentFg}"/>
-            </StackPanel>
-           </Button>
-           <TextBlock x:Name="ShareHint" Foreground="{StaticResource Muted}" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+           <TextBlock x:Name="ConnectTitle" Tag="Connecting…|در حال اتصال…" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
+           <TextBlock x:Name="ConnectSub" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
           </StackPanel>
-
-          <Button Grid.Row="1" Style="{StaticResource Danger}" Click="Stop" Margin="0,14,0,0">
-           <StackPanel Orientation="Horizontal">
-            <Path Data="{StaticResource IconPower}" Stroke="#FCA5A5" StrokeThickness="1.8" StrokeStartLineCap="Round" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0"/>
-            <TextBlock Tag="Disconnect|قطع اتصال" FontWeight="SemiBold" FontSize="13.5" Foreground="#FCA5A5"/>
-           </StackPanel>
-          </Button>
-         </Grid>
-        </Grid>
-       </Border>
-
-       <!-- Right Card: Squad Roster & Live Pre-Flight -->
-       <Border Grid.Column="2" Style="{StaticResource Card}">
-        <Grid>
-         <Grid.RowDefinitions>
-          <RowDefinition Height="Auto"/>
-          <RowDefinition Height="Auto"/>
-          <RowDefinition Height="*"/>
-          <RowDefinition Height="Auto"/>
-         </Grid.RowDefinitions>
-
-         <!-- Roster Header -->
-         <DockPanel Margin="0,0,0,8">
-          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-           <Border x:Name="ResiliencePill" Background="#102620" BorderBrush="#1C463B" BorderThickness="1" CornerRadius="7" Padding="9,3.5" Margin="0,0,8,0" Visibility="Collapsed">
-            <StackPanel Orientation="Horizontal">
-             <Ellipse Width="6" Height="6" Fill="{StaticResource Emerald}" Margin="0,0,6,0"/>
-             <TextBlock Tag="Anti-Loss|ضدپکت‌لاس" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Emerald}"/>
-            </StackPanel>
-           </Border>
-           <Border Background="#151D2D" BorderBrush="#26334C" BorderThickness="1" CornerRadius="8" Padding="10,3.5">
-            <TextBlock x:Name="Count" FlowDirection="LeftToRight" FontFamily="{StaticResource MonoFont}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource Orange}"/>
-           </Border>
-          </StackPanel>
-          <TextBlock Tag="Squad Roster|بازیکنان اتاق" FontWeight="Bold" FontSize="18"/>
          </DockPanel>
 
-         <!-- Table Column Headers (shown only when connected) -->
-         <Border x:Name="HeaderBar" Grid.Row="1" BorderBrush="#1B2435" BorderThickness="0,0,0,1" Padding="10,6" Margin="0,2,0,4" Visibility="Collapsed">
-          <Grid x:Name="Header"/>
+         <Border x:Name="ConnectBarTrack" Height="3" CornerRadius="1.5" Background="#20242E" Margin="0,0,0,14" FlowDirection="LeftToRight">
+          <Grid>
+           <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ConnectBarFillCol" Width="0*"/>
+            <ColumnDefinition x:Name="ConnectBarRestCol" Width="100*"/>
+           </Grid.ColumnDefinitions>
+           <Border x:Name="ConnectBarFill" Grid.Column="0" CornerRadius="1.5" Background="{DynamicResource Orange}"/>
+          </Grid>
          </Border>
 
-         <!-- Main Content Area -->
-         <Grid Grid.Row="2" MinHeight="316">
-          <ScrollViewer VerticalScrollBarVisibility="Auto">
-           <StackPanel x:Name="Rows" Margin="0,2,2,0"/>
-          </ScrollViewer>
+         <StackPanel x:Name="ConnectSteps"/>
 
-          <!-- 6-Stage Live Pre-Flight Checklist -->
-          <Border x:Name="ConnectPane" Background="#0C111B" BorderBrush="#202B40" BorderThickness="1" CornerRadius="14" Padding="18,15" VerticalAlignment="Center" Visibility="Collapsed">
-           <StackPanel>
-            <DockPanel Margin="0,0,0,10">
-             <TextBlock x:Name="ConnectPct" DockPanel.Dock="Right" Text="0%" FontFamily="{StaticResource MonoFont}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Orange}" FlowDirection="LeftToRight"/>
-             <StackPanel>
-              <TextBlock x:Name="ConnectTitle" Tag="Preparing secure LAN connection…|در حال بررسی شبکه و آماده‌سازی اتاق…" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource TextMain}"/>
-              <TextBlock x:Name="ConnectSub" FontSize="11.5" Foreground="{StaticResource Dim}" Margin="0,2,0,0"/>
-             </StackPanel>
-            </DockPanel>
-
-            <!-- Live Smooth Progress Bar -->
-            <Border x:Name="ConnectBarTrack" Height="6" CornerRadius="3" Background="#151D2C" BorderBrush="#222E45" BorderThickness="1" Margin="0,0,0,12" FlowDirection="LeftToRight">
-             <Grid>
-              <Grid.ColumnDefinitions>
-               <ColumnDefinition x:Name="ConnectBarFillCol" Width="0*"/>
-               <ColumnDefinition x:Name="ConnectBarRestCol" Width="100*"/>
-              </Grid.ColumnDefinitions>
-              <Border x:Name="ConnectBarFill" Grid.Column="0" CornerRadius="2.5" Background="{DynamicResource Orange}"/>
-             </Grid>
-            </Border>
-
-            <!-- Dynamic 6-Stage Checklist Rows -->
-            <StackPanel x:Name="ConnectSteps"/>
-
-            <!-- Error Diagnosis + One-Click Auto-Fix Box -->
-            <Border x:Name="ConnectErrBox" Background="#28131A" BorderBrush="#642737" BorderThickness="1" CornerRadius="11" Padding="12,10" Margin="0,9,0,0" Visibility="Collapsed">
-             <StackPanel>
-              <TextBlock x:Name="ConnectErrText" FontSize="11.5" Foreground="#FCA5A5" TextWrapping="Wrap"/>
-              <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
-               <Button x:Name="ConnectAutoFixBtn" Style="{StaticResource Accent}" Height="34" Padding="14,0" Margin="0,0,8,0" Click="AutoFixConnectError" Visibility="Collapsed">
-                <StackPanel Orientation="Horizontal">
-                 <Path Data="{StaticResource IconWrench}" Stroke="{DynamicResource AccentFg}" StrokeThickness="1.8" Width="12" Height="12" Stretch="Uniform" Margin="0,0,6,0"/>
-                 <TextBlock x:Name="ConnectAutoFixText" Tag="Auto-fix &amp; retry|رفع خودکار و تلاش مجدد" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource AccentFg}"/>
-                </StackPanel>
-               </Button>
-               <Button Style="{StaticResource Ghost}" Height="34" Padding="12,0" Margin="0,0,8,0" Click="RetryConnect">
-                <TextBlock Tag="Retry|تلاش مجدد" FontSize="11.5" FontWeight="SemiBold"/>
-               </Button>
-               <Button Style="{StaticResource Ghost}" Height="34" Padding="12,0" Margin="0,0,8,0" Click="Diagnostics">
-                <TextBlock Tag="Diagnostics|عیب‌یابی" FontSize="11.5" FontWeight="SemiBold"/>
-               </Button>
-               <Button Style="{StaticResource Ghost}" Height="34" Padding="12,0" Click="DismissConnectError">
-                <TextBlock Tag="Back|بازگشت" FontSize="11.5" FontWeight="SemiBold"/>
-               </Button>
-              </StackPanel>
-             </StackPanel>
-            </Border>
+         <Border x:Name="ConnectErrBox" Background="#1E1317" BorderBrush="#47232E" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,12,0,0" Visibility="Collapsed">
+          <StackPanel>
+           <TextBlock x:Name="ConnectErrText" FontSize="12" Foreground="#F2A0A6" TextWrapping="Wrap"/>
+           <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <Button x:Name="ConnectAutoFixBtn" Style="{StaticResource Accent}" Height="32" Padding="12,0" Margin="0,0,8,0" Click="AutoFixConnectError" Visibility="Collapsed">
+             <TextBlock x:Name="ConnectAutoFixText" Tag="Auto-fix &amp; retry|رفع خودکار و تلاش مجدد" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentFg}"/>
+            </Button>
+            <Button Style="{StaticResource Ghost}" Height="32" Padding="11,0" Margin="0,0,8,0" Click="RetryConnect">
+             <TextBlock Tag="Retry|تلاش مجدد" FontSize="11.5"/>
+            </Button>
+            <Button Style="{StaticResource LinkBtn}" Height="32" Click="Diagnostics" Margin="0,0,6,0">
+             <TextBlock Tag="Diagnostics|عیب‌یابی" FontSize="11.5"/>
+            </Button>
+            <Button Style="{StaticResource LinkBtn}" Height="32" Click="DismissConnectError">
+             <TextBlock Tag="Back|بازگشت" FontSize="11.5"/>
+            </Button>
            </StackPanel>
-          </Border>
-
-          <!-- Serene Minimal Empty State -->
-          <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440">
-           <Grid Width="116" Height="116" HorizontalAlignment="Center" Margin="0,0,0,16">
-            <Ellipse Width="114" Height="114" Stroke="#1D2638" StrokeThickness="1" StrokeDashArray="4 4"/>
-            <Ellipse Width="84" Height="84" Stroke="#27334B" StrokeThickness="1"/>
-            <Ellipse x:Name="EmptyGlowRing" Width="68" Height="68" Fill="{DynamicResource Orange}" Opacity="0.24"/>
-            <Image Source="pack://application:,,,/GENLINK;component/Assets/genlink-emblem.png" Width="56" Height="56" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-           </Grid>
-           <TextBlock Tag="Ready for Zero Hour LAN|آماده برای نبرد لن جنرالز" TextAlignment="Center" FontWeight="Bold" FontSize="18.5"/>
-           <TextBlock x:Name="EmptySubText" Tag="Create a room and share the code, or paste a friend's invite to connect directly.|یک اتاق بساز و کد را بفرست، یا کد دعوت‌نامه‌ی دوستت را جایگذاری کن." Margin="0,7,0,0" TextAlignment="Center" FontSize="12.5" Foreground="{StaticResource Dim}" TextWrapping="Wrap"/>
           </StackPanel>
-         </Grid>
-
-         <!-- Quiet Footer -->
-         <Border Grid.Row="3" BorderBrush="#1A2233" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,8,0,0">
-          <DockPanel>
-           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-            <Button x:Name="LobbyTestBtn" Style="{StaticResource Ghost}" Click="TestLobbyClick" Padding="11,6.5" Margin="0,0,8,0" Visibility="Collapsed">
-             <StackPanel Orientation="Horizontal">
-              <Path Data="{StaticResource IconRadar}" Stroke="{StaticResource Sky}" StrokeThickness="1.7" Width="12.5" Height="12.5" Stretch="Uniform" Margin="0,0,6,0"/>
-              <TextBlock x:Name="LobbyTestText" Tag="Test lobby|تست لابی" FontSize="12" FontWeight="SemiBold"/>
-             </StackPanel>
-            </Button>
-            <Button Style="{StaticResource Ghost}" Click="FixNetwork" Padding="11,6.5" Margin="0,0,8,0">
-             <StackPanel Orientation="Horizontal">
-              <Path Data="{StaticResource IconWrench}" Stroke="{DynamicResource GoldLight}" StrokeThickness="1.6" Width="12.5" Height="12.5" Stretch="Uniform" Margin="0,0,6,0"/>
-              <TextBlock Tag="Fix LAN visibility|تنظیم شبکه بازی" FontSize="12" FontWeight="SemiBold"/>
-             </StackPanel>
-            </Button>
-            <Button Style="{StaticResource Ghost}" Click="Diagnostics" Padding="11,6.5">
-             <StackPanel Orientation="Horizontal">
-              <Path Data="{StaticResource IconPulse}" Stroke="{StaticResource Emerald}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"/>
-              <TextBlock Tag="Diagnostics|عیب‌یابی شبکه" FontSize="12" FontWeight="SemiBold"/>
-             </StackPanel>
-            </Button>
-           </StackPanel>
-           <Border x:Name="TrafficPill" Background="{StaticResource Inset}" BorderBrush="#1C2638" BorderThickness="1" CornerRadius="8" Padding="10,4.5" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Left">
-            <TextBlock x:Name="Traffic" Foreground="{StaticResource Muted}" FlowDirection="LeftToRight" FontFamily="{StaticResource MonoFont}" FontSize="11"/>
-           </Border>
-          </DockPanel>
          </Border>
-        </Grid>
+        </StackPanel>
        </Border>
+
+       <!-- Quiet Minimal Empty State (Zero Radar Clutter) -->
+       <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="360">
+        <Ellipse x:Name="EmptyGlowRing" Width="0" Height="0" Visibility="Collapsed"/>
+        <Image Source="pack://application:,,,/GENLINK;component/Assets/genlink-emblem.png" Width="36" Height="36" Opacity="0.82" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+        <TextBlock Tag="No active session|هنوز به اتاقی متصل نیستید" TextAlignment="Center" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextMain}"/>
+        <TextBlock x:Name="EmptySubText" Tag="Create a room or enter a friend's GL-XXXX-XXXX code on the side panel.|یک اتاق بسازید یا کد GL-XXXX-XXXX دوستتان را وارد کنید." Margin="0,5,0,0" TextAlignment="Center" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+       </StackPanel>
       </Grid>
 
-      <!-- Clean Minimal Zero Hour Launch Dock -->
-      <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0" Margin="0,16,0,0" ClipToBounds="True">
-       <DockPanel>
-        <Border DockPanel.Dock="Left" Width="3" Background="{DynamicResource Orange}"/>
-        <DockPanel Margin="18,12">
-         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-          <CheckBox x:Name="WindowedQuick" Margin="0,0,14,0" VerticalAlignment="Center" Click="ToggleWindowed" Tag="Alt+Tab safe|ضدقطعی &#x200E;Alt+Tab"/>
-          <Button x:Name="FixSerialBtn" Style="{StaticResource Ghost}" BorderBrush="#5E4020" Background="#241910" Foreground="{StaticResource Amber}" Click="GenerateCdKey" Margin="0,0,10,0" Visibility="Collapsed">
-           <StackPanel Orientation="Horizontal">
-            <Path Data="{StaticResource IconKey}" Stroke="{StaticResource Amber}" StrokeThickness="1.7" Width="13.5" Height="13.5" Stretch="Uniform" Margin="0,0,6,0"/>
-            <TextBlock Tag="New CD key|سریال یکتا" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Amber}"/>
-           </StackPanel>
-          </Button>
-          <Button x:Name="LocateGameBtn" Style="{StaticResource Ghost}" Click="OpenWizardFromBtn" Margin="0,0,10,0" Visibility="Collapsed">
-           <TextBlock Tag="Setup game|تنظیم مسیر بازی" FontSize="12" FontWeight="SemiBold"/>
-          </Button>
-          <Button x:Name="Launch" Style="{StaticResource Accent}" Height="42" Padding="20,0" Click="LaunchGame">
-           <StackPanel Orientation="Horizontal">
-            <Path Data="{StaticResource IconPlay}" Fill="{DynamicResource AccentFg}" Width="11" Height="11" Stretch="Uniform" Margin="0,0,8,0"/>
-            <TextBlock Tag="Launch Zero Hour|اجرای زیرو آور" FontWeight="Bold" FontSize="13.5" Foreground="{DynamicResource AccentFg}"/>
-           </StackPanel>
-          </Button>
-         </StackPanel>
-
-         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource EmberPanelGrad}" BorderBrush="{DynamicResource EmberPanelBorder}" BorderThickness="1" Margin="0,0,13,0" VerticalAlignment="Center">
-           <TextBlock Text="ZH" FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="14.5" Foreground="{DynamicResource GoldLight}" HorizontalAlignment="Center" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
-          </Border>
-          <StackPanel VerticalAlignment="Center">
-           <StackPanel Orientation="Horizontal">
-            <TextBlock Text="Generals  ·  Zero Hour 1.04" FontWeight="Bold" FontSize="15" FlowDirection="LeftToRight"/>
-            <Border x:Name="IpChip" Background="#102A24" BorderBrush="#1E5245" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="10,0,0,0" Visibility="Collapsed">
-             <TextBlock x:Name="IpChipText" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Emerald}"/>
-            </Border>
-           </StackPanel>
-           <TextBlock x:Name="GameStatus" Foreground="{StaticResource Dim}" FontSize="11.5" Margin="0,2,0,0"/>
-          </StackPanel>
-         </StackPanel>
+      <!-- Quiet Bottom Workspace Info (Dismissible Notice + Subtle Traffic) -->
+      <StackPanel Grid.Row="3">
+       <Border x:Name="NoteBanner" Background="#1C1712" BorderBrush="#3C2D1B" BorderThickness="0,1,0,0" Padding="20,8" Visibility="Collapsed">
+        <DockPanel>
+         <Button DockPanel.Dock="Right" Style="{StaticResource ChromeBtn}" Width="24" Height="24" Content="✕" FontSize="10.5" Click="DismissNote" Margin="8,0,0,0"/>
+         <TextBlock x:Name="Note" Foreground="#E5C08D" FontSize="12" TextWrapping="Wrap"/>
         </DockPanel>
-       </DockPanel>
-      </Border>
-
-      <!-- Soft Dismissible Notice Banner -->
-      <Border x:Name="NoteBanner" Grid.Row="2" Background="#221912" BorderBrush="#54381E" BorderThickness="1" CornerRadius="10" Padding="14,9" Margin="0,12,0,0" Visibility="Collapsed">
-       <DockPanel>
-        <Button DockPanel.Dock="Right" Style="{StaticResource ChromeBtn}" Width="24" Height="24" Content="✕" FontSize="11" Click="DismissNote" Margin="8,0,0,0"/>
-        <TextBlock x:Name="Note" Foreground="#FFD09B" FontSize="12.5" FontWeight="Medium" TextWrapping="Wrap"/>
-       </DockPanel>
-      </Border>
+       </Border>
+       <Border x:Name="TrafficPill" BorderBrush="#1C2029" BorderThickness="0,1,0,0" Padding="20,7" Visibility="Collapsed">
+        <TextBlock x:Name="Traffic" Foreground="#5B6374" FlowDirection="LeftToRight" FontFamily="{StaticResource MonoFont}" FontSize="11"/>
+       </Border>
+      </StackPanel>
      </Grid>
-    </ScrollViewer>
+    </Grid>
 
+    <!-- Docked Native Bottom Bar for Zero Hour (52px, Edge-to-Edge) -->
+    <Border Grid.Row="2" Background="#0E1014" BorderBrush="#20242E" BorderThickness="0,1,0,0" Padding="18,0">
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+       <CheckBox x:Name="WindowedQuick" Margin="0,0,14,0" VerticalAlignment="Center" Click="ToggleWindowed" Tag="Windowed (-win)|پنجره‌ای (-win)"/>
+       <Button x:Name="FixSerialBtn" Style="{StaticResource LinkBtn}" Click="GenerateCdKey" Margin="0,0,8,0" Visibility="Collapsed">
+        <TextBlock Tag="New CD key|سریال یکتا" FontSize="12" Foreground="{StaticResource Amber}"/>
+       </Button>
+       <Button x:Name="LocateGameBtn" Style="{StaticResource LinkBtn}" Click="OpenWizardFromBtn" Margin="0,0,8,0" Visibility="Collapsed">
+        <TextBlock Tag="Locate game|تنظیم مسیر بازی" FontSize="12"/>
+       </Button>
+       <Button x:Name="Launch" Style="{StaticResource Accent}" Height="34" Padding="16,0" Click="LaunchGame">
+        <StackPanel Orientation="Horizontal">
+         <Path Data="{StaticResource IconPlay}" Fill="{DynamicResource AccentFg}" Width="9.5" Height="9.5" Stretch="Uniform" Margin="0,0,7,0"/>
+         <TextBlock Tag="Launch Zero Hour|اجرای زیرو آور" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource AccentFg}"/>
+        </StackPanel>
+       </Button>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+       <TextBlock Text="Zero Hour 1.04" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextMain}" FlowDirection="LeftToRight"/>
+       <Border x:Name="IpChip" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Padding="0" Margin="10,0,0,0" Visibility="Collapsed">
+        <TextBlock x:Name="IpChipText" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource Emerald}"/>
+       </Border>
+       <TextBlock Text="·" Foreground="#353B48" Margin="10,0" FontSize="12"/>
+       <TextBlock x:Name="GameStatus" Foreground="{StaticResource Muted}" FontSize="11.5" TextTrimming="CharacterEllipsis" MaxWidth="360"/>
+      </StackPanel>
+     </DockPanel>
+    </Border>
     <!-- Calm Minimal 3-Tab Settings Modal (Zero Nested Boxes) -->
-    <Border x:Name="SettingsPane" Grid.RowSpan="2" Background="#CC05070B" Visibility="Collapsed">
+    <Border x:Name="SettingsPane" Grid.RowSpan="3" Background="#CC05070B" Visibility="Collapsed">
      <Border x:Name="SettingsCard" Style="{StaticResource Card}" Width="540" VerticalAlignment="Center" Margin="20" Padding="26,20,26,22">
       <StackPanel>
        <DockPanel Margin="0,0,0,14">
@@ -688,7 +604,7 @@
     </Border>
 
     <!-- 2-Step First-Run Setup Wizard Modal -->
-    <Border x:Name="WizardPane" Grid.RowSpan="2" Background="#D605070B" Visibility="Collapsed">
+    <Border x:Name="WizardPane" Grid.RowSpan="3" Background="#D605070B" Visibility="Collapsed">
      <Border x:Name="WizardCard" Style="{StaticResource Card}" Width="564" VerticalAlignment="Center" Margin="20" Padding="26,22">
       <StackPanel>
        <DockPanel Margin="0,0,0,16">
@@ -792,7 +708,7 @@
     </Border>
 
     <!-- Ultra-Minimal Centered About Modal -->
-    <Border x:Name="AboutPane" Grid.RowSpan="2" Background="#CC05070B" Visibility="Collapsed">
+    <Border x:Name="AboutPane" Grid.RowSpan="3" Background="#CC05070B" Visibility="Collapsed">
      <Border x:Name="AboutCard" Style="{StaticResource Card}" Width="432" VerticalAlignment="Center" Margin="20" Padding="28,22,28,24">
       <Grid>
        <Button Style="{StaticResource ChromeBtn}" Content="✕" Width="30" Height="30" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-6,0" Click="CloseAbout"/>
@@ -858,7 +774,7 @@
     </Border>
 
     <!-- Auto-Updater Modal -->
-    <Border x:Name="UpdatePane" Grid.RowSpan="2" Background="#CC05070B" Visibility="Collapsed">
+    <Border x:Name="UpdatePane" Grid.RowSpan="3" Background="#CC05070B" Visibility="Collapsed">
      <Border x:Name="UpdateCard" Style="{StaticResource Card}" Width="580" VerticalAlignment="Center" Margin="20" Padding="26,22">
       <StackPanel>
        <DockPanel Margin="0,0,0,14">
@@ -921,7 +837,7 @@
     </Border>
 
     <!-- Diagnostics Modal -->
-    <Border x:Name="DiagPane" Grid.RowSpan="2" Background="#CC05070B" Visibility="Collapsed">
+    <Border x:Name="DiagPane" Grid.RowSpan="3" Background="#CC05070B" Visibility="Collapsed">
      <Border x:Name="DiagCard" Style="{StaticResource Card}" Width="600" VerticalAlignment="Center" Margin="20" Padding="26,22">
       <StackPanel>
        <DockPanel Margin="0,0,0,12">

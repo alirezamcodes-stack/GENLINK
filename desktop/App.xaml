@@ -4,76 +4,36 @@
   <FontFamily x:Key="AppFont">pack://application:,,,/GENLINK;component/Fonts/#Vazirmatn, Segoe UI, Tahoma</FontFamily>
   <FontFamily x:Key="MonoFont">Cascadia Code, Consolas, Courier New</FontFamily>
 
-  <!-- Base Obsidian Neutrals -->
-  <SolidColorBrush x:Key="CanvasBg" Color="#080B10"/>
-  <SolidColorBrush x:Key="Surface" Color="#101521"/>
-  <SolidColorBrush x:Key="SurfaceAlt" Color="#161D2C"/>
-  <SolidColorBrush x:Key="Inset" Color="#0A0E16"/>
-  <SolidColorBrush x:Key="BorderHairline" Color="#1D2638"/>
-  <SolidColorBrush x:Key="Emerald" Color="#34D399"/>
-  <SolidColorBrush x:Key="Amber" Color="#FBBF24"/>
-  <SolidColorBrush x:Key="Sky" Color="#60A5FA"/>
-  <SolidColorBrush x:Key="Rose" Color="#F87171"/>
-  <SolidColorBrush x:Key="TextMain" Color="#F4F7FC"/>
-  <SolidColorBrush x:Key="Dim" Color="#96A3BD"/>
-  <SolidColorBrush x:Key="Muted" Color="#65738D"/>
+  <!-- Disciplined Matte Charcoal Neutrals (Linear / Tailscale inspired) -->
+  <SolidColorBrush x:Key="CanvasBg" Color="#0E1014"/>
+  <SolidColorBrush x:Key="Surface" Color="#13161C"/>
+  <SolidColorBrush x:Key="SurfaceAlt" Color="#181C24"/>
+  <SolidColorBrush x:Key="Inset" Color="#0B0D11"/>
+  <SolidColorBrush x:Key="BorderHairline" Color="#20242E"/>
+  <SolidColorBrush x:Key="Emerald" Color="#2ECC8B"/>
+  <SolidColorBrush x:Key="Amber" Color="#E5A93B"/>
+  <SolidColorBrush x:Key="Sky" Color="#5B9CF6"/>
+  <SolidColorBrush x:Key="Rose" Color="#E56B6F"/>
+  <SolidColorBrush x:Key="TextMain" Color="#F2F4F8"/>
+  <SolidColorBrush x:Key="Dim" Color="#9AA3B2"/>
+  <SolidColorBrush x:Key="Muted" Color="#666F80"/>
 
-  <!-- Dynamic Faction Accent Tokens (updated live by Themes.Apply) -->
-  <SolidColorBrush x:Key="Orange" Color="#FF8A3D"/>
-  <SolidColorBrush x:Key="GoldLight" Color="#FFB76B"/>
-  <SolidColorBrush x:Key="OrangeSoft" Color="#261B14"/>
-  <SolidColorBrush x:Key="AccentFg" Color="#180C04"/>
-  <SolidColorBrush x:Key="AccentBorder" Color="#FFB870"/>
-  <SolidColorBrush x:Key="EmberPanelBorder" Color="#4E3422"/>
+  <!-- Dynamic Faction Accent Tokens (Flat Matte, updated by Themes.Apply) -->
+  <SolidColorBrush x:Key="Orange" Color="#E8762C"/>
+  <SolidColorBrush x:Key="GoldLight" Color="#F4A266"/>
+  <SolidColorBrush x:Key="OrangeSoft" Color="#241913"/>
+  <SolidColorBrush x:Key="AccentFg" Color="#160B04"/>
+  <SolidColorBrush x:Key="AccentBorder" Color="#F08C4B"/>
+  <SolidColorBrush x:Key="EmberPanelBorder" Color="#2C313E"/>
 
-  <!-- Soft Layered Gradients -->
-  <LinearGradientBrush x:Key="CardSurfaceGrad" StartPoint="0,0" EndPoint="0,1">
-   <GradientStop Color="#141A27" Offset="0"/>
-   <GradientStop Color="#0E131D" Offset="1"/>
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="CardBorderGrad" StartPoint="0,0" EndPoint="0,1">
-   <GradientStop Color="#273248" Offset="0"/>
-   <GradientStop Color="#1A2232" Offset="0.55"/>
-   <GradientStop Color="#161D2B" Offset="1"/>
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="EmberPanelGrad" StartPoint="0,0" EndPoint="1,1">
-   <GradientStop Color="#201813" Offset="0"/>
-   <GradientStop Color="#13151E" Offset="0.62"/>
-   <GradientStop Color="#0F141E" Offset="1"/>
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="AccentGrad" StartPoint="0,0" EndPoint="0,1">
-   <GradientStop Color="#FFB76B" Offset="0"/>
-   <GradientStop Color="#FF8A3D" Offset="0.52"/>
-   <GradientStop Color="#DC5A12" Offset="1"/>
-  </LinearGradientBrush>
-  <RadialGradientBrush x:Key="HeroGlowBrush" Center="0.5,-0.14" GradientOrigin="0.5,-0.14" RadiusX="0.72" RadiusY="0.44">
-   <GradientStop Color="#26FF8A3D" Offset="0"/>
-   <GradientStop Color="#0BFF8A3D" Offset="0.45"/>
-   <GradientStop Color="#00080B10" Offset="1"/>
-  </RadialGradientBrush>
-  <LinearGradientBrush x:Key="TopHairlineBrush" StartPoint="0,0" EndPoint="1,0">
-   <GradientStop Color="#00FF8A3D" Offset="0"/>
-   <GradientStop Color="#CCFF8A3D" Offset="0.5"/>
-   <GradientStop Color="#00FF8A3D" Offset="1"/>
-  </LinearGradientBrush>
-
-  <!-- Subtle Blueprint Micro-Dot Canvas Texture -->
-  <DrawingBrush x:Key="TacticalGridBrush" TileMode="Tile" Viewport="0,0,26,26" ViewportUnits="Absolute" Viewbox="0,0,26,26" ViewboxUnits="Absolute" Opacity="0.24">
-   <DrawingBrush.Drawing>
-    <DrawingGroup>
-     <GeometryDrawing Brush="Transparent">
-      <GeometryDrawing.Geometry>
-       <RectangleGeometry Rect="0,0,26,26"/>
-      </GeometryDrawing.Geometry>
-     </GeometryDrawing>
-     <GeometryDrawing Brush="#2A3854">
-      <GeometryDrawing.Geometry>
-       <EllipseGeometry Center="13,13" RadiusX="0.85" RadiusY="0.85"/>
-      </GeometryDrawing.Geometry>
-     </GeometryDrawing>
-    </DrawingGroup>
-   </DrawingBrush.Drawing>
-  </DrawingBrush>
+  <!-- Clean Flat Surface Brushes (kept under existing keys for zero breakage) -->
+  <SolidColorBrush x:Key="CardSurfaceGrad" Color="#13161C"/>
+  <SolidColorBrush x:Key="CardBorderGrad" Color="#20242E"/>
+  <SolidColorBrush x:Key="EmberPanelGrad" Color="#161921"/>
+  <SolidColorBrush x:Key="AccentGrad" Color="#E8762C"/>
+  <SolidColorBrush x:Key="HeroGlowBrush" Color="Transparent"/>
+  <SolidColorBrush x:Key="TopHairlineBrush" Color="Transparent"/>
+  <SolidColorBrush x:Key="TacticalGridBrush" Color="Transparent"/>
 
   <!-- Crisp 16x16 Vector Icon Geometries -->
   <Geometry x:Key="IconSettings">M8,5.2 A2.8,2.8 0 1,0 8,10.8 A2.8,2.8 0 1,0 8,5.2 M13.7,9.6 L14.9,8.7 L14.9,7.3 L13.7,6.4 L13.2,5.1 L13.8,3.7 L12.8,2.7 L11.4,3.3 L10.1,2.8 L9.2,1.5 L7.8,1.5 L6.9,2.8 L5.6,3.3 L4.2,2.7 L3.2,3.7 L3.8,5.1 L3.3,6.4 L2.1,7.3 L2.1,8.7 L3.3,9.6 L3.8,10.9 L3.2,12.3 L4.2,13.3 L5.6,12.7 L6.9,13.2 L7.8,14.5 L9.2,14.5 L10.1,13.2 L11.4,12.7 L12.8,13.3 L13.8,12.3 L13.2,10.9 Z</Geometry>
@@ -95,7 +55,7 @@
   <Geometry x:Key="IconSparkle">M8,1.6 L9.7,6.3 L14.4,8 L9.7,9.7 L8,14.4 L6.3,9.7 L1.6,8 L6.3,6.3 Z</Geometry>
   <Geometry x:Key="IconGitHub">M8,1.3 C4.3,1.3 1.3,4.3 1.3,8.1 C1.3,11.1 3.2,13.6 5.9,14.5 C6.2,14.6 6.3,14.4 6.3,14.2 L6.3,13.1 C4.4,13.5 4,12.2 4,12.2 C3.7,11.4 3.2,11.2 3.2,11.2 C2.6,10.8 3.3,10.8 3.3,10.8 C4,10.8 4.3,11.5 4.3,11.5 C4.9,12.5 5.9,12.2 6.3,12.1 C6.4,11.6 6.6,11.3 6.8,11.1 C5.3,10.9 3.7,10.3 3.7,7.7 C3.7,7 4,6.4 4.4,5.9 C4.3,5.7 4.1,5 4.5,4.1 C4.5,4.1 5.1,3.9 6.3,4.8 C6.9,4.6 7.4,4.5 8,4.5 C8.6,4.5 9.1,4.6 9.7,4.8 C10.9,3.9 11.5,4.1 11.5,4.1 C11.9,5 11.7,5.7 11.6,5.9 C12,6.4 12.3,7 12.3,7.7 C12.3,10.3 10.7,10.9 9.2,11.1 C9.4,11.3 9.7,11.7 9.7,12.4 L9.7,14.2 C9.7,14.4 9.8,14.6 10.1,14.5 C12.8,13.6 14.7,11.1 14.7,8.1 C14.7,4.3 11.7,1.3 8,1.3 Z</Geometry>
 
-  <!-- Custom Sleek Dark ScrollBar -->
+  <!-- Minimal Native ScrollBar -->
   <Style TargetType="ScrollBar">
    <Setter Property="Width" Value="6"/>
    <Setter Property="MinWidth" Value="6"/>
@@ -109,13 +69,13 @@
          <Thumb>
           <Thumb.Template>
            <ControlTemplate TargetType="Thumb">
-            <Border x:Name="Bar" Background="#253047" CornerRadius="3" Margin="0,2"/>
+            <Border x:Name="Bar" Background="#282D38" CornerRadius="3" Margin="0,2"/>
             <ControlTemplate.Triggers>
              <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Bar" Property="Background" Value="#3E4E70"/>
+              <Setter TargetName="Bar" Property="Background" Value="#3E4554"/>
              </Trigger>
              <Trigger Property="IsDragging" Value="True">
-              <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Orange}"/>
+              <Setter TargetName="Bar" Property="Background" Value="#545D70"/>
              </Trigger>
             </ControlTemplate.Triggers>
            </ControlTemplate>
@@ -129,7 +89,7 @@
    </Setter>
   </Style>
 
-  <!-- Base Typography (NoWrap default prevents dynamic EN/FA clipping) -->
+  <!-- Base Typography (Strict 4-size scale, NoWrap default prevents EN/FA clipping) -->
   <Style TargetType="TextBlock">
    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
    <Setter Property="VerticalAlignment" Value="Center"/>
@@ -141,43 +101,43 @@
   </Style>
 
   <Style x:Key="Label" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-   <Setter Property="FontWeight" Value="SemiBold"/>
-   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="FontSize" Value="11.5"/>
    <Setter Property="Foreground" Value="{StaticResource Dim}"/>
-   <Setter Property="Margin" Value="0,12,0,6"/>
+   <Setter Property="Margin" Value="0,12,0,5"/>
   </Style>
 
   <Style x:Key="SectionTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-   <Setter Property="FontWeight" Value="Bold"/>
-   <Setter Property="FontSize" Value="11.5"/>
-   <Setter Property="Foreground" Value="{DynamicResource Orange}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="Foreground" Value="{StaticResource Muted}"/>
    <Setter Property="Margin" Value="0,10,0,6"/>
   </Style>
 
-  <!-- Smooth Animated Input Fields -->
+  <!-- Crisp Flat Input Fields (8px radius, 38px height) -->
   <Style x:Key="Field" TargetType="Control">
    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
-   <Setter Property="FontSize" Value="13.5"/>
-   <Setter Property="Height" Value="42"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Height" Value="38"/>
    <Setter Property="Background" Value="{StaticResource Inset}"/>
    <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
    <Setter Property="VerticalContentAlignment" Value="Center"/>
-   <Setter Property="Padding" Value="12,4"/>
-   <Setter Property="BorderBrush" Value="#222D43"/>
+   <Setter Property="Padding" Value="11,4"/>
+   <Setter Property="BorderBrush" Value="#252A36"/>
    <Setter Property="BorderThickness" Value="1"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="Control">
-      <Border x:Name="Box" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="10" Background="{TemplateBinding Background}">
+      <Border x:Name="Box" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Background="{TemplateBinding Background}">
        <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="0"/>
       </Border>
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True">
-        <Setter TargetName="Box" Property="BorderBrush" Value="#394969"/>
+        <Setter TargetName="Box" Property="BorderBrush" Value="#363D4D"/>
        </Trigger>
        <Trigger Property="IsKeyboardFocused" Value="True">
         <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Orange}"/>
-        <Setter TargetName="Box" Property="Background" Value="#0D121D"/>
+        <Setter TargetName="Box" Property="Background" Value="#0E1117"/>
        </Trigger>
       </ControlTemplate.Triggers>
      </ControlTemplate>
@@ -186,80 +146,58 @@
   </Style>
 
   <Style TargetType="TextBox" BasedOn="{StaticResource Field}">
-   <Setter Property="CaretBrush" Value="{DynamicResource GoldLight}"/>
+   <Setter Property="CaretBrush" Value="{StaticResource TextMain}"/>
    <Setter Property="SelectionBrush" Value="{DynamicResource Orange}"/>
   </Style>
 
   <Style TargetType="PasswordBox" BasedOn="{StaticResource Field}">
-   <Setter Property="CaretBrush" Value="{DynamicResource GoldLight}"/>
+   <Setter Property="CaretBrush" Value="{StaticResource TextMain}"/>
    <Setter Property="SelectionBrush" Value="{DynamicResource Orange}"/>
   </Style>
 
-  <!-- Smooth Soft-Motion Buttons -->
+  <!-- Crisp Flat Native Buttons (Zero drop shadow, zero glossy sheen) -->
   <Style TargetType="Button">
    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
-   <Setter Property="FontSize" Value="13"/>
-   <Setter Property="Padding" Value="14,9"/>
+   <Setter Property="FontSize" Value="12.5"/>
+   <Setter Property="Padding" Value="12,7"/>
    <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
-   <Setter Property="FontWeight" Value="SemiBold"/>
-   <Setter Property="Background" Value="#182030"/>
-   <Setter Property="BorderBrush" Value="#27334A"/>
+   <Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Background" Value="#181C24"/>
+   <Setter Property="BorderBrush" Value="#282D3A"/>
    <Setter Property="BorderThickness" Value="1"/>
    <Setter Property="HorizontalContentAlignment" Value="Center"/>
    <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="Button">
-      <Border x:Name="Bg" RenderTransformOrigin="0.5,0.5" CornerRadius="10" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-       <Border.RenderTransform>
-        <ScaleTransform x:Name="BtnScale" ScaleX="1" ScaleY="1"/>
-       </Border.RenderTransform>
-       <VisualStateManager.VisualStateGroups>
-        <VisualStateGroup x:Name="CommonStates">
-         <VisualStateGroup.Transitions>
-          <VisualTransition GeneratedDuration="0:0:0.16">
-           <VisualTransition.GeneratedEasingFunction>
-            <CubicEase EasingMode="EaseOut"/>
-           </VisualTransition.GeneratedEasingFunction>
-          </VisualTransition>
-          <VisualTransition To="Pressed" GeneratedDuration="0:0:0.07"/>
-         </VisualStateGroup.Transitions>
-         <VisualState x:Name="Normal"/>
-         <VisualState x:Name="MouseOver">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="HoverVeil" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Pressed">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX" To="0.982" Duration="0"/>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY" To="0.982" Duration="0"/>
-           <DoubleAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="Opacity" To="0.86" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Disabled">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="Opacity" To="0.38" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-        </VisualStateGroup>
-       </VisualStateManager.VisualStateGroups>
+      <Border x:Name="Bg" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
        <Grid>
-        <Border x:Name="HoverVeil" CornerRadius="9" Background="#14FFFFFF" Opacity="0" IsHitTestVisible="False"/>
+        <Border x:Name="HoverVeil" CornerRadius="7" Background="#0FFFFFFF" Opacity="0" IsHitTestVisible="False"/>
         <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
        </Grid>
       </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="HoverVeil" Property="Opacity" Value="1"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="Bg" Property="Opacity" Value="0.82"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Bg" Property="Opacity" Value="0.38"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
      </ControlTemplate>
     </Setter.Value>
    </Setter>
   </Style>
 
   <Style x:Key="Ghost" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="Background" Value="#111724"/>
-   <Setter Property="BorderBrush" Value="#222D43"/>
-   <Setter Property="Padding" Value="12,7"/>
-   <Setter Property="FontSize" Value="12.5"/>
-   <Setter Property="Foreground" Value="#D6DFEE"/>
+   <Setter Property="Background" Value="#161A22"/>
+   <Setter Property="BorderBrush" Value="#252A36"/>
+   <Setter Property="Padding" Value="11,6"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Foreground" Value="#D4DAE5"/>
   </Style>
 
   <Style x:Key="LinkBtn" TargetType="Button">
@@ -269,7 +207,7 @@
    <Setter Property="Foreground" Value="{StaticResource Dim}"/>
    <Setter Property="Background" Value="Transparent"/>
    <Setter Property="BorderThickness" Value="0"/>
-   <Setter Property="Padding" Value="6,4"/>
+   <Setter Property="Padding" Value="7,4"/>
    <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template">
     <Setter.Value>
@@ -280,10 +218,13 @@
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True">
         <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
-        <Setter TargetName="Bg" Property="Background" Value="#14FFFFFF"/>
+        <Setter TargetName="Bg" Property="Background" Value="#12FFFFFF"/>
        </Trigger>
        <Trigger Property="IsPressed" Value="True">
         <Setter TargetName="Bg" Property="Opacity" Value="0.72"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Bg" Property="Opacity" Value="0.38"/>
        </Trigger>
       </ControlTemplate.Triggers>
      </ControlTemplate>
@@ -291,47 +232,30 @@
    </Setter>
   </Style>
 
-  <Style x:Key="TitleBtn" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+  <Style x:Key="TitleBtn" TargetType="Button">
+   <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
    <Setter Property="Background" Value="Transparent"/>
-   <Setter Property="BorderBrush" Value="Transparent"/>
-   <Setter Property="BorderThickness" Value="1"/>
-   <Setter Property="Padding" Value="10,6"/>
-   <Setter Property="FontSize" Value="12.5"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="8,5"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="FontWeight" Value="Medium"/>
    <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+   <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="Button">
-      <Border x:Name="Bg" RenderTransformOrigin="0.5,0.5" Padding="{TemplateBinding Padding}" CornerRadius="8" Background="#001A2233" BorderBrush="#002B374F" BorderThickness="1">
-       <Border.RenderTransform>
-        <ScaleTransform x:Name="BtnScale" ScaleX="1" ScaleY="1"/>
-       </Border.RenderTransform>
-       <VisualStateManager.VisualStateGroups>
-        <VisualStateGroup x:Name="CommonStates">
-         <VisualStateGroup.Transitions>
-          <VisualTransition GeneratedDuration="0:0:0.16">
-           <VisualTransition.GeneratedEasingFunction>
-            <CubicEase EasingMode="EaseOut"/>
-           </VisualTransition.GeneratedEasingFunction>
-          </VisualTransition>
-         </VisualStateGroup.Transitions>
-         <VisualState x:Name="Normal"/>
-         <VisualState x:Name="MouseOver">
-          <Storyboard>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#CC1A2233" Duration="0"/>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" To="#FF2A364E" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Pressed">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0"/>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0"/>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#FF212C40" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-        </VisualStateGroup>
-       </VisualStateManager.VisualStateGroups>
+      <Border x:Name="Bg" Padding="{TemplateBinding Padding}" CornerRadius="6" Background="Transparent">
        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
       </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+        <Setter TargetName="Bg" Property="Background" Value="#12FFFFFF"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="Bg" Property="Background" Value="#1CFFFFFF"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
      </ControlTemplate>
     </Setter.Value>
    </Setter>
@@ -339,7 +263,7 @@
 
   <Style x:Key="ChromeBtn" TargetType="Button">
    <Setter Property="Width" Value="38"/>
-   <Setter Property="Height" Value="32"/>
+   <Setter Property="Height" Value="30"/>
    <Setter Property="Background" Value="Transparent"/>
    <Setter Property="Foreground" Value="{StaticResource Dim}"/>
    <Setter Property="BorderThickness" Value="0"/>
@@ -347,27 +271,18 @@
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="Button">
-      <Border x:Name="Bg" CornerRadius="7" Background="#001D2638">
-       <VisualStateManager.VisualStateGroups>
-        <VisualStateGroup x:Name="CommonStates">
-         <VisualStateGroup.Transitions>
-          <VisualTransition GeneratedDuration="0:0:0.14"/>
-         </VisualStateGroup.Transitions>
-         <VisualState x:Name="Normal"/>
-         <VisualState x:Name="MouseOver">
-          <Storyboard>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#FF1D2638" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Pressed">
-          <Storyboard>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#FF28344B" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-        </VisualStateGroup>
-       </VisualStateManager.VisualStateGroups>
+      <Border x:Name="Bg" CornerRadius="6" Background="Transparent">
        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
       </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Bg" Property="Background" Value="#14FFFFFF"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="Bg" Property="Background" Value="#20FFFFFF"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
      </ControlTemplate>
     </Setter.Value>
    </Setter>
@@ -377,29 +292,16 @@
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="Button">
-      <Border x:Name="Bg" CornerRadius="7" Background="#00C82838">
-       <VisualStateManager.VisualStateGroups>
-        <VisualStateGroup x:Name="CommonStates">
-         <VisualStateGroup.Transitions>
-          <VisualTransition GeneratedDuration="0:0:0.14"/>
-         </VisualStateGroup.Transitions>
-         <VisualState x:Name="Normal"/>
-         <VisualState x:Name="MouseOver">
-          <Storyboard>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#FFC82838" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Pressed">
-          <Storyboard>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#FFA11E2C" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-        </VisualStateGroup>
-       </VisualStateManager.VisualStateGroups>
+      <Border x:Name="Bg" CornerRadius="6" Background="Transparent">
        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
       </Border>
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Bg" Property="Background" Value="#C82838"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="Bg" Property="Background" Value="#A11E2C"/>
         <Setter Property="Foreground" Value="#FFFFFF"/>
        </Trigger>
       </ControlTemplate.Triggers>
@@ -408,122 +310,64 @@
    </Setter>
   </Style>
 
-  <!-- Dynamic-Themed Hero CTA Button -->
-  <Style x:Key="Accent" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="Background" Value="{DynamicResource AccentGrad}"/>
-   <Setter Property="BorderBrush" Value="{DynamicResource AccentBorder}"/>
-   <Setter Property="BorderThickness" Value="1"/>
+  <!-- Flat Matte Solid Primary Action Button (Linear / Raycast style) -->
+  <Style x:Key="Accent" TargetType="Button">
+   <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+   <Setter Property="Background" Value="{DynamicResource Orange}"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
    <Setter Property="Foreground" Value="{DynamicResource AccentFg}"/>
-   <Setter Property="FontWeight" Value="Bold"/>
-   <Setter Property="FontSize" Value="14"/>
-   <Setter Property="Height" Value="46"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Height" Value="38"/>
+   <Setter Property="Padding" Value="14,0"/>
+   <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="Button">
-      <Border x:Name="Bg" RenderTransformOrigin="0.5,0.5" CornerRadius="11" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
-       <Border.RenderTransform>
-        <ScaleTransform x:Name="BtnScale" ScaleX="1" ScaleY="1"/>
-       </Border.RenderTransform>
-       <Border.Effect>
-        <DropShadowEffect Color="#000000" BlurRadius="18" ShadowDepth="4" Opacity="0.34"/>
-       </Border.Effect>
-       <VisualStateManager.VisualStateGroups>
-        <VisualStateGroup x:Name="CommonStates">
-         <VisualStateGroup.Transitions>
-          <VisualTransition GeneratedDuration="0:0:0.17">
-           <VisualTransition.GeneratedEasingFunction>
-            <CubicEase EasingMode="EaseOut"/>
-           </VisualTransition.GeneratedEasingFunction>
-          </VisualTransition>
-          <VisualTransition To="Pressed" GeneratedDuration="0:0:0.07"/>
-         </VisualStateGroup.Transitions>
-         <VisualState x:Name="Normal"/>
-         <VisualState x:Name="MouseOver">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="Sheen" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Pressed">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX" To="0.985" Duration="0"/>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY" To="0.985" Duration="0"/>
-           <DoubleAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="Opacity" To="0.90" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Disabled">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="Opacity" To="0.36" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-        </VisualStateGroup>
-       </VisualStateManager.VisualStateGroups>
+      <Border x:Name="Bg" CornerRadius="8" Background="{TemplateBinding Background}">
        <Grid>
-        <Border x:Name="Sheen" CornerRadius="10" Background="#22FFFFFF" Opacity="0" IsHitTestVisible="False"/>
+        <Border x:Name="HoverVeil" CornerRadius="8" Background="#16FFFFFF" Opacity="0" IsHitTestVisible="False"/>
         <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
        </Grid>
       </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="HoverVeil" Property="Opacity" Value="1"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="Bg" Property="Opacity" Value="0.86"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Bg" Property="Opacity" Value="0.35"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
      </ControlTemplate>
     </Setter.Value>
    </Setter>
   </Style>
 
   <Style x:Key="Danger" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="Background" Value="#251319"/>
-   <Setter Property="BorderBrush" Value="#572533"/>
-   <Setter Property="Foreground" Value="#FCA5A5"/>
-   <Setter Property="Height" Value="42"/>
-   <Setter Property="Template">
-    <Setter.Value>
-     <ControlTemplate TargetType="Button">
-      <Border x:Name="Bg" RenderTransformOrigin="0.5,0.5" Padding="{TemplateBinding Padding}" CornerRadius="10" Background="#FF251319" BorderBrush="#FF572533" BorderThickness="1">
-       <Border.RenderTransform>
-        <ScaleTransform x:Name="BtnScale" ScaleX="1" ScaleY="1"/>
-       </Border.RenderTransform>
-       <VisualStateManager.VisualStateGroups>
-        <VisualStateGroup x:Name="CommonStates">
-         <VisualStateGroup.Transitions>
-          <VisualTransition GeneratedDuration="0:0:0.15">
-           <VisualTransition.GeneratedEasingFunction>
-            <CubicEase EasingMode="EaseOut"/>
-           </VisualTransition.GeneratedEasingFunction>
-          </VisualTransition>
-         </VisualStateGroup.Transitions>
-         <VisualState x:Name="Normal"/>
-         <VisualState x:Name="MouseOver">
-          <Storyboard>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="#FF391C26" Duration="0"/>
-           <ColorAnimation Storyboard.TargetName="Bg" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" To="#FF88364A" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-         <VisualState x:Name="Pressed">
-          <Storyboard>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX" To="0.985" Duration="0"/>
-           <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY" To="0.985" Duration="0"/>
-          </Storyboard>
-         </VisualState>
-        </VisualStateGroup>
-       </VisualStateManager.VisualStateGroups>
-       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
-      </Border>
-     </ControlTemplate>
-    </Setter.Value>
-   </Setter>
+   <Setter Property="Background" Value="#1E1317"/>
+   <Setter Property="BorderBrush" Value="#3D222A"/>
+   <Setter Property="Foreground" Value="#F2A0A6"/>
+   <Setter Property="Height" Value="36"/>
   </Style>
 
-  <!-- Dynamic-Themed Silky Animated Pill Toggle Switch -->
+  <!-- Clean Matte Toggle Switch (34x18) -->
   <Style TargetType="CheckBox">
    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
-   <Setter Property="FontSize" Value="13"/>
-   <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+   <Setter Property="FontSize" Value="12.5"/>
+   <Setter Property="Foreground" Value="{StaticResource Dim}"/>
    <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="CheckBox">
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-       <Grid Width="38" Height="21" Margin="0,0,10,0" VerticalAlignment="Center" FlowDirection="LeftToRight">
-        <Border x:Name="TrackOff" CornerRadius="10.5" Background="#171E2E" BorderBrush="#2E3B56" BorderThickness="1"/>
-        <Border x:Name="TrackOn" CornerRadius="10.5" Background="{DynamicResource Orange}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" Opacity="0"/>
-        <Border x:Name="Knob" Width="15" Height="15" CornerRadius="7.5" Background="#97A4BE" HorizontalAlignment="Left" Margin="3,0,0,0" VerticalAlignment="Center">
+       <Grid Width="34" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" FlowDirection="LeftToRight">
+        <Border x:Name="TrackOff" CornerRadius="9" Background="#222631" BorderBrush="#2F3545" BorderThickness="1"/>
+        <Border x:Name="TrackOn" CornerRadius="9" Background="{DynamicResource Orange}" Opacity="0"/>
+        <Border x:Name="Knob" Width="12" Height="12" CornerRadius="6" Background="#B0B8C7" HorizontalAlignment="Left" Margin="3,0,0,0" VerticalAlignment="Center">
          <Border.RenderTransform>
           <TranslateTransform x:Name="KnobSlide" X="0"/>
          </Border.RenderTransform>
@@ -539,7 +383,7 @@
         <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
        </Trigger>
        <Trigger Property="IsMouseOver" Value="True">
-        <Setter TargetName="TrackOff" Property="BorderBrush" Value="{DynamicResource Orange}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
        </Trigger>
       </ControlTemplate.Triggers>
      </ControlTemplate>
@@ -547,17 +391,17 @@
    </Setter>
   </Style>
 
-  <!-- Flush Right/End Toggle Switch for Clean Settings Rows -->
+  <!-- Flush End Toggle Switch for Settings Rows -->
   <Style x:Key="SwitchOnly" TargetType="CheckBox">
    <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="VerticalAlignment" Value="Center"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="CheckBox">
-      <Grid Width="38" Height="21" VerticalAlignment="Center" FlowDirection="LeftToRight">
-       <Border x:Name="TrackOff" CornerRadius="10.5" Background="#171E2E" BorderBrush="#2E3B56" BorderThickness="1"/>
-       <Border x:Name="TrackOn" CornerRadius="10.5" Background="{DynamicResource Orange}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" Opacity="0"/>
-       <Border x:Name="Knob" Width="15" Height="15" CornerRadius="7.5" Background="#97A4BE" HorizontalAlignment="Left" Margin="3,0,0,0" VerticalAlignment="Center">
+      <Grid Width="34" Height="18" VerticalAlignment="Center" FlowDirection="LeftToRight">
+       <Border x:Name="TrackOff" CornerRadius="9" Background="#222631" BorderBrush="#2F3545" BorderThickness="1"/>
+       <Border x:Name="TrackOn" CornerRadius="9" Background="{DynamicResource Orange}" Opacity="0"/>
+       <Border x:Name="Knob" Width="12" Height="12" CornerRadius="6" Background="#B0B8C7" HorizontalAlignment="Left" Margin="3,0,0,0" VerticalAlignment="Center">
         <Border.RenderTransform>
          <TranslateTransform x:Name="KnobSlide" X="0"/>
         </Border.RenderTransform>
@@ -570,34 +414,26 @@
         <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
         <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
        </Trigger>
-       <Trigger Property="IsMouseOver" Value="True">
-        <Setter TargetName="TrackOff" Property="BorderBrush" Value="{DynamicResource Orange}"/>
-       </Trigger>
       </ControlTemplate.Triggers>
      </ControlTemplate>
     </Setter.Value>
    </Setter>
   </Style>
 
-  <!-- Soft Layered Cards -->
+  <!-- Flat Modal / Panel Surface (No drop-shadow bloat) -->
   <Style x:Key="Card" TargetType="Border">
-   <Setter Property="Background" Value="{StaticResource CardSurfaceGrad}"/>
-   <Setter Property="BorderBrush" Value="{StaticResource CardBorderGrad}"/>
-   <Setter Property="CornerRadius" Value="16"/>
+   <Setter Property="Background" Value="#13161C"/>
+   <Setter Property="BorderBrush" Value="#252A36"/>
+   <Setter Property="CornerRadius" Value="12"/>
    <Setter Property="Padding" Value="22,20"/>
    <Setter Property="BorderThickness" Value="1"/>
-   <Setter Property="Effect">
-    <Setter.Value>
-     <DropShadowEffect Color="#000000" BlurRadius="28" ShadowDepth="6" Opacity="0.28"/>
-    </Setter.Value>
-   </Setter>
   </Style>
 
   <Style x:Key="SubCard" TargetType="Border">
-   <Setter Property="Background" Value="{StaticResource Inset}"/>
-   <Setter Property="BorderBrush" Value="#1D2638"/>
-   <Setter Property="CornerRadius" Value="12"/>
-   <Setter Property="Padding" Value="14,12"/>
+   <Setter Property="Background" Value="#0E1014"/>
+   <Setter Property="BorderBrush" Value="#20242E"/>
+   <Setter Property="CornerRadius" Value="8"/>
+   <Setter Property="Padding" Value="12,10"/>
    <Setter Property="BorderThickness" Value="1"/>
   </Style>
  </Application.Resources>

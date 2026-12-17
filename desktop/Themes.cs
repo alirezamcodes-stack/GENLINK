@@ -100,40 +100,10 @@ static class Themes
         res["AccentFg"] = Brush(t.AccentFg);
         res["AccentBorder"] = Brush(t.AccentBorder);
         res["EmberPanelBorder"] = Brush(t.PanelBorder);
-
-        var accentGrad = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
-        accentGrad.GradientStops.Add(new GradientStop(t.Light, 0));
-        accentGrad.GradientStops.Add(new GradientStop(t.Primary, 0.52));
-        accentGrad.GradientStops.Add(new GradientStop(t.Deep, 1));
-        accentGrad.Freeze();
-        res["AccentGrad"] = accentGrad;
-
-        var panelGrad = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 1) };
-        panelGrad.GradientStops.Add(new GradientStop(t.PanelStart, 0));
-        panelGrad.GradientStops.Add(new GradientStop(Color.FromRgb(0x13, 0x15, 0x1E), 0.62));
-        panelGrad.GradientStops.Add(new GradientStop(Color.FromRgb(0x0F, 0x14, 0x1E), 1));
-        panelGrad.Freeze();
-        res["EmberPanelGrad"] = panelGrad;
-
-        var glow = new RadialGradientBrush
-        {
-            Center = new Point(0.5, -0.14),
-            GradientOrigin = new Point(0.5, -0.14),
-            RadiusX = 0.72,
-            RadiusY = 0.44
-        };
-        glow.GradientStops.Add(new GradientStop(Color.FromArgb(0x26, t.Primary.R, t.Primary.G, t.Primary.B), 0));
-        glow.GradientStops.Add(new GradientStop(Color.FromArgb(0x0B, t.Primary.R, t.Primary.G, t.Primary.B), 0.45));
-        glow.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x08, 0x0B, 0x10), 1));
-        glow.Freeze();
-        res["HeroGlowBrush"] = glow;
-
-        var hair = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
-        hair.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, t.Primary.R, t.Primary.G, t.Primary.B), 0));
-        hair.GradientStops.Add(new GradientStop(Color.FromArgb(0xCC, t.Primary.R, t.Primary.G, t.Primary.B), 0.5));
-        hair.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, t.Primary.R, t.Primary.G, t.Primary.B), 1));
-        hair.Freeze();
-        res["TopHairlineBrush"] = hair;
+        res["AccentGrad"] = Brush(t.Primary);
+        res["EmberPanelGrad"] = Brush(Color.FromRgb(0x16, 0x19, 0x21));
+        res["HeroGlowBrush"] = Brushes.Transparent;
+        res["TopHairlineBrush"] = Brushes.Transparent;
     }
 
     public static (string Tag, Brush Text, Brush Bg, Brush Border, Geometry Icon) BadgeFor(string? faction)
